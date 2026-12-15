@@ -1,10 +1,11 @@
-const cache = "betterme-v17-1",
+const cache = "betterme-v17-guest",
   files = [
     "./",
     "./index.html",
     "./BetterMe.svg",
     "./src/ui.css",
     "./src/app.js",
+    "./src/guest.js",
     "./src/engine.js",
     "./src/store.js",
     "./manifest.webmanifest",

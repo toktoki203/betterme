@@ -11,6 +11,12 @@ const { chromium } = require("playwright"),
     p.on("pageerror", (e) => errors.push(e.message));
     p.on("dialog", (d) => d.accept());
     await p.goto("http://127.0.0.1:8150/");
+    await p.click("#enter");
+    await p.waitForSelector("nav button");
+    await p.click("header .on");
+    await p.click("text=Thoát chế độ khách");
+    await p.click("#enter");
+    await p.waitForSelector("nav button");
     for (let width of [320, 390, 430, 768, 1280]) {
       await p.setViewportSize({ width, height: 844 });
       for (let i of [0, 1, 2, 3, 4])
@@ -57,6 +63,7 @@ const { chromium } = require("playwright"),
     await p.evaluate(() => navigator.serviceWorker.ready.then(() => true));
     await p.context().setOffline(true);
     await p.reload();
+    await p.waitForSelector("nav button");
     assert.equal(
       await p.evaluate(() => {
         start();

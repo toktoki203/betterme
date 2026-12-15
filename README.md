@@ -4,7 +4,7 @@
 
 <img src="Mobile.png" width="340" alt="Màn hình hôm nay với lịch tuần, buổi tập và tổng dinh dưỡng">
 
-1. Vào **Hồ sơ** để chọn ngày, quỹ thời gian, thiết bị, bài cần tránh và mục tiêu. Xem trước rồi xác nhận.
+1. Chọn **Tiếp tục với tư cách khách**. Vào **Hồ sơ** để chọn ngày, quỹ thời gian, thiết bị, bài cần tránh và mục tiêu. Xem trước rồi xác nhận.
 2. Trong **Tập luyện**, xem từng động tác và chạm bản đồ cơ. Thay bài khi có phương án cùng nhóm cơ phù hợp.
 3. Trong **Hôm nay**, bắt đầu buổi tập, chỉnh số lần hoặc giây trước khi lưu từng hiệp. Nghỉ giữa hiệp có thể kéo dài hoặc bỏ qua.
 4. Nhập dữ liệu trên 100 g theo nhãn trong **Dinh dưỡng**. Tên món gần đây mở lại biểu mẫu để chỉnh khẩu phần. Không dùng danh sách này để xác định dị ứng.
