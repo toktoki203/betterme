@@ -26,7 +26,7 @@ function restore(s) {
   let data = repo.read();
   Object.assign(
     s,
-    { plans: [], drinks: [], advice: [], flags: {}, waist: [] },
+    { plans: [], drinks: [], advice: [], flags: {}, waist: [], checkins: [] },
     data,
   );
   if (!data) {

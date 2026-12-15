@@ -1226,6 +1226,55 @@ function coachSessionReviewV2(log, profile, history = []) {
   };
 }
 
+function computeStreakV2(stateObj, refKey = dateKey()) {
+  const activeDates = new Set();
+  for (let k of stateObj?.checkins || []) if (k) activeDates.add(k);
+  for (let l of stateObj?.logs || []) {
+    if (l?.key && l.status !== "skipped" && (l.results?.length || l.count))
+      activeDates.add(l.key);
+  }
+  const refDate = new Date(refKey + "T12:00");
+  const checkedToday = activeDates.has(refKey);
+  let streak = 0;
+  let cursor = checkedToday ? 0 : -1;
+  while (cursor > -3660) {
+    const k = dateKey(cursor, refDate);
+    if (activeDates.has(k)) {
+      streak++;
+      cursor--;
+    } else {
+      break;
+    }
+  }
+  // Best streak across sorted dates
+  const sorted = [...activeDates].sort();
+  let best = streak,
+    run = 0,
+    prevMs = null;
+  for (let k of sorted) {
+    const ms = Date.parse(k + "T12:00");
+    if (prevMs != null && Math.round((ms - prevMs) / 86400000) === 1) {
+      run++;
+    } else {
+      run = 1;
+    }
+    if (run > best) best = run;
+    prevMs = ms;
+  }
+  const last7 = [];
+  for (let i = -6; i <= 0; i++) {
+    const k = dateKey(i, refDate);
+    last7.push({ key: k, active: activeDates.has(k), isToday: i === 0 });
+  }
+  return {
+    streak,
+    best,
+    checkedToday,
+    totalDays: activeDates.size,
+    last7,
+  };
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
     estimate,
@@ -1249,5 +1298,6 @@ if (typeof module !== "undefined") {
     replaceCandidatesV2,
     doubleProgressionV2,
     coachSessionReviewV2,
+    computeStreakV2,
   };
 }

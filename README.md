@@ -1,24 +1,34 @@
-# BetterMe • Mobile Lab V2 (Body Focus & Adaptive Workout Engine)
+# BetterMe • Mobile App V2 (Performance Minimalism × Native iOS)
 
-Ứng dụng web PWA tiếng Việt chạy hoàn toàn offline cho một người dùng trên trình duyệt (hỗ trợ **Guest Mode** không cần tài khoản). Mở trang qua HTTPS hoặc chạy `python3 -m http.server 8000` rồi truy cập http://localhost:8000.
+Ứng dụng PWA tiếng Việt tối ưu theo trải nghiệm **Native Mobile Fitness Product** (tham chiếu ngôn ngữ thiết kế của **Fitbod, Hevy, MacroFactor, Apple Health & Gentler Streak**). Chạy hoàn toàn offline trên trình duyệt với **Guest Mode** không cần tài khoản.
 
-<img src="Mobile.png" width="340" alt="Màn hình hôm nay với lịch tuần, buổi tập và tổng dinh dưỡng">
+Mở qua HTTPS hoặc chạy `python3 -m http.server 8000` rồi truy cập http://localhost:8000.
 
-## Tính năng chính
+<img src="Mobile.png" width="340" alt="BetterMe V2 Daily Agenda với lịch tuần, chuỗi điểm danh streak, buổi tập và dinh dưỡng">
 
-1. **Body Focus 5 bước — Cá nhân hóa hình thể**: Chọn mục tiêu (*Tăng cơ, Giảm mỡ, Tái cấu trúc hình thể, Tăng sức mạnh, Duy trì, Thể lực*), chọn dáng hình thể (*V-Taper, Vai rộng, Săn chắc cơ, Thể thao, Cân đối, Thân dưới, Mông, Tùy chọn*), chạm trực tiếp vào bản đồ cơ để ưu tiên tối đa 3 nhóm (`★★★`).
-2. **3 môi trường tập & Bộ lọc thiết bị chi tiết**: Chuyển nhanh giữa **Gym & Máy**, **Home Workout** và **Calisthenics** (`src/library.js` gồm 54 bài chuẩn hóa: 42 bài từ `BetterMe_Kit` + 12 bài Gym/Calisthenics cho V-Taper). Tách riêng dây đàn hồi với điểm neo ngang/cao; tự động cảnh báo nếu thiếu bài kéo ở nhà.
-3. **Lịch mẫu V-Taper 5 ngày & Rút gọn thời lượng thông minh**: Tích hợp lịch *Upper A / Lower A / Pull / Push / Lower B + Vai*, chu kỳ 8 tuần (RIR 1–3) và tùy chọn dời vai giữa Thứ 7 sang Thứ 4 khi vai còn mỏi. Hỗ trợ thu gọn quỹ thời gian (`60′ → 30′`) mà vẫn bảo toàn nhóm cơ ưu tiên.
-4. **Nhân vật 2D dạng người & Trình phát chi tiết bài tập**: Rig khung xương SVG (`src/rig.js`) và bộ asset đầy đủ cho toàn bộ 54 bài tại `media/{id}/v1/m/` (`loop.mp4` 1080×1350 30 FPS 4s, `poster.webp` 1080×1350, `plate.webp` 1800×1200; có thêm biến thể `-left`/`-right` cho các bài một bên). Hỗ trợ Phát/Dừng, xem chậm `0.5×`, thanh tua `0–4s`, đảo bên Trái/Phải, Toàn màn hình và chế độ Reduce Motion.
-5. **Ghi nhận hiệp, Double Progression & Coach Review**: Ghi `kg / reps / RIR` (lưu riêng hai bên cho bài một bên, idempotent khi reload giữa hiệp nghỉ), gợi ý tăng tải kép (*Giữ tạ / Xác nhận / Cân nhắc tăng*, không tự tăng) và **BetterMe Coach** tổng kết khối lượng tuần theo từng nhóm cơ ưu tiên.
-6. **Dinh dưỡng & Tiến độ**: Theo dõi năng lượng, P/C/F theo nhãn 100 g, ước tính BMI/REE/TDEE, nhật ký nước và biểu đồ cân nặng 7/30 ngày.
+## Kiến trúc giao diện & Tính năng V2
 
-## Tài liệu & Kiểm thử
+1. **Hôm nay — Daily Agenda & Check-in Streak**:
+   - Giao diện phẳng phân lớp nhẹ (`#F4F5F7` canvas, `#FFFFFF` surface, `#181A21` carbon, `#DE2036` brand red, xanh lá `#15803D` cho trạng thái hoàn thành), loại bỏ hero banner cồng kềnh để nhìn trọn cả buổi tập, dinh dưỡng, nước uống và cân nặng trên một luồng dọc.
+   - **Điểm danh & Chuỗi duy trì (Check-in Streak)**: Thanh theo dõi chuỗi ngày liên tiếp, kỷ lục cá nhân, dải chấm 7 ngày gần nhất và hiệu ứng burst hạt + nảy spring khi bấm điểm danh hoặc hoàn thành hiệp.
+2. **Tập luyện — Fitbod Inspired**:
+   - Thanh chuyển **Segmented Control** (*Kế hoạch / Thư viện 54 bài*), lịch tuần, dải chip nhanh (*30/45/60 phút · Gym & Máy / Home Workout / Calisthenics · Thiết bị*), sơ đồ giải phẫu trước/sau thu gọn được, danh sách bài đánh số thứ tự và nút **Bắt đầu tập luyện** cố định.
+   - **Body Focus 5 bước**: Cá nhân hóa mục tiêu, hình thể (*V-Taper, Vai rộng, Săn chắc cơ, Thể thao, Cân đối, Thân dưới, Mông, Tùy chọn*), chạm chọn tối đa 3 nhóm cơ ưu tiên.
+3. **Đang tập luyện — Full-Screen Hevy Flow & Mini-Player**:
+   - Màn hình tập toàn màn hình (tạm ẩn tab bar) với bảng nhập trực tiếp một tay (**SET · TRƯỚC · KG · REPS · RIR · ✓**), thêm hiệp tại chỗ, thanh **Rest Timer** nổi (`−15s / +15s / Bỏ qua`) và nút **Thu nhỏ** về **Mini-Player** cố định trên thanh điều hướng để chuyển qua tab khác mà không mất dữ liệu.
+4. **Dinh dưỡng — MacroFactor Food Timeline**:
+   - Khung tổng kết *Đã ghi nhận / Còn lại* kèm thanh P/C/F gọn, dòng thời gian 4 bữa (*07:30 Sáng · 12:15 Trưa · 15:30 Phụ · 18:45 Tối*), xóa nhanh kèm thanh **Hoàn tác (Undo)**, và khu vực tìm kiếm thực phẩm gợi ý riêng biệt.
+5. **Tiến độ (7 / 30 / 90 ngày) & Coach Insight Feed**:
+   - Thống kê theo từng section lớn kiểu Apple Health (*Chuỗi duy trì, Xu hướng cân nặng, Khối lượng tập & Vòng eo, Lịch sử buổi tập*).
+   - **Coach** hoạt động dạng **Insight Feed** thân thiện, không gây áp lực: tự động điều chỉnh khi báo mệt hoặc mỏi vai sau buổi Push, đánh giá buổi tập vừa xong và kết nối từng gợi ý tới hành động cụ thể trong app.
+6. **Asset Library đồng nhất**:
+   - 54/54 bài tập dùng chung hệ nhân vật 2D giải phẫu (`src/rig.js` + `media/{id}/v1/m/{loop.mp4, poster.webp, plate.webp}` và biến thể `-left`/`-right` cho 8 bài một bên).
 
-- [BetterMe_Kit](BetterMe_Kit/BRIEF.md) · [Studio tra cứu prompt](BetterMe_Kit/BetterMe_Studio.html) · [Đối chiếu V1](baseline/index.html) · [Quy tắc & giới hạn](knowledge/AUDIT.md)
+## Kiểm thử & Công cụ
+
 - Kiểm tra dữ liệu kit: `python3 BetterMe_Kit/check.py`
-- Kiểm tra unit engine (14 test): `node --test tests/core.cjs`
-- Kiểm tra E2E mobile (Playwright + Chromium): chạy server tại cổng `8150` và chạy `node tests/mobile.cjs`
-- Render lại toàn bộ asset video/ảnh: `node scripts/render-media.cjs [--force]`
+- Kiểm tra unit engine (15 test): `node --test tests/core.cjs`
+- Kiểm tra E2E mobile (Playwright + Chromium trên 320–1280px, offline SW, Active Workout, Mini-Player, Streak, Food Undo): chạy server cổng `8150` và chạy `node tests/mobile.cjs`
+- Render lại bộ media: `node scripts/render-media.cjs [--force]`
 
-> Không đưa dữ liệu sức khỏe thật lên repo. Nội dung 54 bài và bộ media đang ở trạng thái `review_status: "draft"` chờ duyệt chuyên môn trước khi phát hành chính thức.
+> Không đưa dữ liệu sức khỏe thật lên repo. Nội dung kỹ thuật 54 bài đang ở trạng thái `review_status: "draft"` chờ duyệt chuyên môn trước khi phát hành chính thức.

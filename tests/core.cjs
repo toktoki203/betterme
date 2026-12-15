@@ -297,3 +297,35 @@ test("V2 Double Progression & Coach Review", () => {
   assert.ok(rev.deltas[0].text.includes("tăng 2 reps"));
 });
 
+test("V2 Daily Check-in & Streak calculation", () => {
+  const { computeStreakV2 } = require("../src/engine");
+  const st0 = computeStreakV2({ checkins: [], logs: [] }, "2026-12-15");
+  assert.equal(st0.streak, 0);
+  assert.equal(st0.checkedToday, false);
+
+  // Yesterday + day-before-yesterday checked, today not yet checked -> streak preserved at 2
+  const stPending = computeStreakV2(
+    {
+      checkins: ["2026-12-13"],
+      logs: [{ key: "2026-12-14", status: "completed", count: 10 }],
+    },
+    "2026-12-15",
+  );
+  assert.equal(stPending.streak, 2);
+  assert.equal(stPending.checkedToday, false);
+
+  // Today also checked -> streak becomes 3, best = 3
+  const stChecked = computeStreakV2(
+    {
+      checkins: ["2026-12-10", "2026-12-13", "2026-12-15"],
+      logs: [{ key: "2026-12-14", status: "completed", count: 10 }],
+    },
+    "2026-12-15",
+  );
+  assert.equal(stChecked.streak, 3);
+  assert.equal(stChecked.best, 3);
+  assert.equal(stChecked.checkedToday, true);
+  assert.equal(stChecked.last7.length, 7);
+});
+
+

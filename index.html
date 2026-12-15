@@ -203,9 +203,8 @@
     dialog::backdrop {
       background: #0e121963;
     }
-    dialog[open],
-    main {
-      animation: up 0.29s ease-out;
+    dialog[open] {
+      animation: up 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes up {
       from {
@@ -344,6 +343,9 @@
     ><small><button onclick="config()">Hồ sơ</button> <button class="on" onclick="guestMenu()">Khách</button></small>
   </header>
   <main></main>
+  <div id="miniBar" hidden></div>
+  <div id="activeRoot" hidden></div>
+  <div id="toastRoot" aria-live="polite"></div>
   <nav></nav>
   <dialog></dialog>
   <script src="./src/rig.js"></script>

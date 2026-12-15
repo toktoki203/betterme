@@ -143,6 +143,67 @@ const { chromium } = require(process.env.PW || "playwright"),
     });
     assert.equal(await p.evaluate(() => !d.open), true);
 
+    // Native Mobile V2 checks: Check-in Streak, Hevy Active Workout + Mini-Player, Fitbod Segmented Library, Food Timeline Undo, 90d Progress
+    await p.evaluate(() => {
+      go(0);
+      state.checkins = [];
+      checkInToday();
+    });
+    assert.equal(
+      await p.evaluate(() => computeStreakV2(state, today).checkedToday),
+      true,
+    );
+
+    // Start single exercise -> Hevy full-screen Active Workout hides nav, minimize shows #miniBar
+    await p.evaluate(() => {
+      startSingle("incline_press");
+      addSetToActive("incline_press");
+    });
+    assert.equal(
+      await p.evaluate(
+        () =>
+          !$("#activeRoot").hidden &&
+          document.body.classList.contains("workout-fullscreen") &&
+          state.active.queue.length === 4,
+      ),
+      true,
+    );
+    await p.evaluate(() => minimizeWorkout());
+    assert.equal(
+      await p.evaluate(() => $("#activeRoot").hidden && !$("#miniBar").hidden),
+      true,
+    );
+    await p.evaluate(() => {
+      resumeWorkout();
+      toggleSetRow(0);
+      finish(true);
+    });
+    assert.equal(await p.evaluate(() => state.active), null);
+
+    // Fitbod Segmented Control (Plan vs Library), Food Timeline Undo, 90-day Progress
+    await p.evaluate(() => {
+      go(1);
+      workoutSubTab = "library";
+      render();
+    });
+    assert.ok(await p.evaluate(() => !!$("#libSearch")));
+
+    await p.evaluate(() => {
+      go(2);
+      const beforeCount = state.food.length;
+      removeRow("food", 0, true);
+      if (state.food.length !== beforeCount - 1) throw Error("removeFood");
+      undoRemove();
+      if (state.food.length !== beforeCount) throw Error("undoFood");
+      go(3);
+      range = 90;
+      render();
+    });
+    assert.equal(
+      await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      true,
+    );
+
     assert.deepEqual(errors, []);
     console.log("Mobile checks passed");
   } finally {
