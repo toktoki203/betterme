@@ -1,52 +1,352 @@
-<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BetterMe • Mobile Lab</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:520px;background:#f4f5f7;color:#181a21;font:15px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:env(safe-area-inset-top) 16px calc(116px + env(safe-area-inset-bottom))}button,input{font:inherit;border:none;border-radius:15px;padding:11px 13px;color:inherit;background:#eff0f4;min-height:45px;min-width:0;font-weight:600;transition:transform .22s cubic-bezier(.2,1.7,.4,1);cursor:pointer}button:active{transform:scale(.96)}input{width:100%}header,.row,nav,.flex{display:flex;align-items:center;gap:9px}header,.row{justify-content:space-between}header{padding:20px 0 12px}header svg{width:107px}small,label{font-size:13px;color:#636671}h1,h2,p{margin:5px 0 12px}h1{font-size:29px;letter-spacing:-1px}h2{font-size:20px;letter-spacing:-.6px}section,details{background:white;border-radius:24px;padding:17px;margin:12px 0;box-shadow:0 3px 12px #21273405}summary{cursor:pointer;padding:6px 0;font-weight:700}summary::marker{color:#de2036}nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(96%,510px);background:#ffffffdb;backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px);box-shadow:0 6px 35px #12213323;border:1px solid white;padding:5px;border-radius:30px;gap:0;z-index:2}nav button{background:none;padding:7px 0;font-size:clamp(10px,2.9vw,12px);border-radius:24px;flex:1}nav svg{display:block;width:23px;margin:0 auto 3px}.on{background:#ffebed;color:#bd142b}.hero{background:linear-gradient(120deg,#171920 25%,#343843);color:white;padding:18px;border-radius:28px}.hero small{color:#ced1db}.hero h1{line-height:1.08;margin:9px 0 12px}.red{background:#de2036;color:white}.wide{width:100%;margin-top:12px;min-height:50px}.hero button:not(.red){background:#ffffff19;color:white;font-size:14px}.hero .map{width:43%;flex:none}.map svg{display:block;width:100%;max-height:199px}.tag{font-size:11px;letter-spacing:1.6px;font-weight:bold;color:#ff909d}.dot{color:#ff5266}.flex>*{flex:1}.muted{color:#757884}.bar{background:#eeeef2;height:7px;border-radius:9px;margin:8px 0 13px}.bar i{display:block;height:100%;background:#e52840;border-radius:9px;transition:width .45s}dialog{margin:auto auto 0;width:min(100%,520px);border:0;border-radius:29px 29px 0 0;background:#fffffff5;color:inherit;padding:0 19px calc(24px + env(safe-area-inset-bottom));max-height:90dvh;backdrop-filter:blur(18px)}dialog::backdrop{background:#0e121963}dialog[open],main{animation:up .29s ease-out}@keyframes up{from{opacity:.2;translate:0 16px}}.handle{padding:12px;touch-action:none}.handle:before{content:'';display:block;margin:auto;width:44px;height:5px;border-radius:5px;background:#ccc}.sticky{position:sticky;top:0;background:white;z-index:1;padding-bottom:10px}.demo{background:#f4f5f7;border-radius:20px;touch-action:pan-y;margin:12px 0;text-align:center}.demo svg{width:100%;max-height:205px;display:block}.item{display:flex;align-items:center;text-align:left;width:100%;background:none;padding:10px 0;gap:12px;border-radius:0;border-bottom:1px solid #eee}.item span{flex:1}.item svg{width:65px;background:#f4f5f7;border-radius:12px}.item small{display:block;font-weight:400}.ring{transform:rotate(-90deg);width:78px;flex:none}.ring circle+circle{transition:stroke-dasharray .5s}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.grid button{font-size:14px;padding:8px 3px}.slide{animation:up .3s}button:disabled{opacity:.45}.done{background:#d7f8ea;color:#076a4b}.done:before{content:'✓ ';display:inline-block;animation:up .3s}body:has(dialog[open]){overflow:hidden}@media(max-width:360px){body{padding-inline:10px}.hero{padding:14px}.hero h1{font-size:24px}button{padding-inline:9px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 74"><rect width="220" height="74" rx="19" fill="#de2036"/><text x="106" y="53" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-style="italic" font-size="49" letter-spacing="-3" fill="white">BetterMe</text></svg><small>Mobile Lab · Bản thử</small></header><main></main><nav></nav><dialog></dialog>
-<script>
-const $=s=>document.querySelector(s),d=$('dialog'),m=$('main'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
-let state={min:45,time:'18:00',water:0,food:[],weights:[],logs:[],active:null},page=0,index=0,play=!reduce.matches,filter=-1
-try{Object.assign(state,JSON.parse(localStorage.betterLab||'{}'))}catch{}
-function save(){try{localStorage.betterLab=JSON.stringify(state)}catch{$('header small').textContent='Chỉ lưu trong phiên'}}
-const names=['Ngực','Vai','Tay trước','Bụng','Đùi trước','Bắp chân'],ex=['Ép ngực đứng','Nâng tay ngang','Cuốn tay trước','Gập bụng đứng','Squat','Nhón gót'],tabs=['Hôm nay','Tập luyện','Dinh dưỡng','Tiến độ','Coach'],icons=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M2 9V15M5 6V18M5 12H19M19 6V18M22 9V15','M4 3V9Q7 14 10 9V3M7 3V21M19 21V3Q14 6 15 13H19','M4 20V14M12 20V4M20 20V9','M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z']
-const plan=()=>state.active?.ids||[0,1,2,3,4,5].slice(0,Math.min(6,Math.ceil(state.min/8))),sets=()=>state.active?.sets||Math.max(1,Math.round(state.min/plan().length/2.5))
-function body(ids){return '<div class=map><svg viewBox="0 0 128 214" aria-label="Nhóm cơ nhìn từ trước" role=img><ellipse cx="64" cy="16" rx="12" ry="15" fill="#aab1bf"/>'+[1,-1].map(k=>'<g transform="translate(64 0) scale('+k+' 1)" stroke="#30343e" stroke-width="1.2" fill="#acb4c2"><path d="M-1 29L8 26L10 34L32 41L43 76L57 111L55 127L48 124L45 111L30 82L25 65L18 93L25 112L20 157L23 174L17 198L23 209L8 209L7 195L6 158L0 120Z"/>'+['M1 44Q14 37 26 47L22 61Q12 68 1 62Z','M23 42Q40 34 41 60L29 56Z','M30 58L41 62L43 83Q32 81 30 58','M1 66L13 66L10 96L1 101Z','M4 113L20 103Q28 127 16 152Q7 152 4 113','M9 162L20 161Q25 175 14 192Z'].map((p,i)=>'<path fill="'+(ids.includes(i)?'#ff4059':'#cbd1db')+'" d="'+p+'"/>').join('')+'</g>').join('')+'</svg></div>'}
-function figure(i,t=.7){
-let y=57+(i===4?26*t:i===5?-10*t:i===3?14*t:0),hip=i===4?106+24*t:106-(i===5?10*t:0)
-let line=(pts,c='#222733',w=12)=>'<polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'
-return '<svg viewBox="0 0 220 190" aria-hidden=true><ellipse cx="110" cy="177" rx="58" ry="5" fill="#dce0e6"/>'+line('110,'+y+' 110,'+hip,'#282e39',38)+'<circle cx="110" cy="'+(y-26)+'" r="14" fill="#343b49"/>'+[-1,1].map(k=>{
-let pt=(x,h)=>(110+k*x)+','+h+' ',el=[[47-37*t,y+4],[22+34*t,y+31*(1-t)],[23,y+31],[24,y+30],[28,y+23],[27,y+28]][i],hand=[[48-42*t,y-24],[25+64*t,y+60*(1-t)],[24+15*Math.sin(Math.PI*t),y+60-56*t],[22,y+58-21*t],[8,y+15],[28,y+55]][i],foot=i===4?34:17
-return line(pt(10,hip)+pt(i===4?22+20*t:15,(hip+171)/2)+pt(foot,170-(i===5?10*t:0))+pt(foot+9,172),'#343b49',15)+line(pt(17,y)+pt(...el)+pt(...hand),'#596270',10)+line([pt(4,y)+pt(14,y),pt(17,y)+pt(20,y+3),pt(20,y+9)+pt(22,y+20),pt(4,y+14)+pt(4,y+27),pt(12,hip+5)+pt(21+15*t,(hip+171)/2-4),pt(15,146-5*t)+pt(17,158-5*t)][i],'#ed2642',9)
-}).join('')+'</svg>'}
-function ring(n){return '<svg class=ring viewBox="0 0 80 80"><g fill="none" stroke-width="8"><circle cx="40" cy="40" r="34" stroke="#eeeef2"/><circle cx="40" cy="40" r="34" stroke="#de2036" pathLength="100" stroke-linecap="round" stroke-dasharray="'+Math.min(100,n*100)+' 100"/></g></svg>'}
-function show(title,html){d.innerHTML='<div class=sticky><div class=handle></div><div class=row><h2>'+title+'</h2><button aria-label="Đóng" onclick="d.close()">✕</button></div></div>'+html;if(!d.open)d.showModal();d.scrollTop=0;let h=$('.handle'),y;h.onpointerdown=e=>{y=e.clientY;h.setPointerCapture(e.pointerId)};h.onpointermove=e=>{if(h.hasPointerCapture(e.pointerId))d.style.transform='translateY('+Math.max(0,e.clientY-y)+'px)'};h.onpointerup=e=>{d.style.transform='';if(e.clientY-y>75)d.close()}}
-function config(){show('Thời gian tập',`<label>Giờ bắt đầu<input type=time id=at value="${state.time}"></label><div class=grid>${[15,20,30,45,60,90].map(n=>`<button onclick="document.querySelector('#mins').value=${n};preview()">${n} phút</button>`).join('')}</div><label>Thời lượng tùy chọn (10–90 phút)<input type=number id=mins min=10 max=90 value="${state.min}" oninput="preview()"></label><p id=hint></p><small>Thời lượng là mục tiêu ước tính. Giờ tập chỉ hiển thị trong lịch.</small><button class="wide red" onclick="apply()">Lưu lịch tập</button>`);preview()}
-function preview(){let n=+$('#mins').value,l=Math.min(6,Math.ceil(n/8));$('#hint').textContent=n>=10&&n<=90&&Number.isInteger(n)?l+' bài · '+Math.round(n/l/2.5)+' hiệp mỗi bài':'Nhập số phút nguyên từ 10 đến 90'}
-function apply(){if(!$('#mins').value||!$('#mins').reportValidity()||!$('#at').value)return;state.min=+$('#mins').value;state.time=$('#at').value;save();d.close();render()}
-const day=()=>new Date().toLocaleDateString('vi-VN')
-function start(){if(!state.active)state.active={ids:plan(),sets:sets(),count:0,start:Date.now(),rest:0};save();render();work()}
-function work(){let a=state.active,i=a.ids[Math.floor(a.count/a.sets)];if(a.rest>Date.now()){show('Nghỉ giữa hiệp','<center id=clock></center><button class=wide onclick="state.active.rest+=15000;save()">+15 giây</button><button class="wide red" onclick="state.active.rest=0;save();work()">Bỏ qua nghỉ</button>');tick();return}
-demo(i,true)}
-function tick(){if(!d.open||!$('#clock'))return;let s=Math.ceil((state.active.rest-Date.now())/1000);if(s<=0)return work();$('#clock').innerHTML=ring(s/45)+'<h1>'+s+' giây</h1>'}
-setInterval(tick,500)
-function complete(){let a=state.active;if(++a.count===a.ids.length*a.sets){state.logs.push({date:day(),count:a.count,min:Math.round((Date.now()-a.start)/60000)});state.active=null;show('Hoàn thành','<h1 class=done>'+a.count+' hiệp</h1><button class="wide red" onclick="d.close();go(3)">Xem tiến độ</button>')}else{a.rest=Date.now()+45000;work()}save();render()}
-function demo(i,live=false){index=i;let a=state.active;show(ex[i],`<div class=row><b class=dot>● ${names[i]}</b><small>${live?'Hiệp '+(a.count%a.sets+1)+' / '+a.sets:'Bài '+(i+1)+' / 6'}</small></div><div class=demo></div><div class=row>${live?'': '<button aria-label="Trước" onclick="demo(index-1)" '+(!i?'disabled':'')+'>←</button>'}<button id=pause onclick="play=!play;this.textContent=play?'Tạm dừng':'Phát mẫu'">${play?'Tạm dừng':'Phát mẫu'}</button>${live?'':'<button aria-label="Sau" onclick="demo(index+1)" '+(i===5?'disabled':'')+'>→</button>'}</div><p><small>Minh họa chuyển động · Vùng đỏ là nhóm cơ chính.</small></p>${live?'<button class="wide red" onclick="complete()">Hoàn thành hiệp</button><button class=wide onclick="if(confirm(\'Dừng và bỏ buổi tập này?\')){state.active=null;save();d.close();render()}">Hủy buổi tập</button>':''}`)
-let el=$('.demo'),x,t=0,last=0;el.innerHTML=figure(i,0);function frame(now){if(!d.open||!el.isConnected)return;if(play&&now-last>32){t+=Math.min(60,now-last);last=now;el.innerHTML=figure(i,(1-Math.cos(t/450))/2)}requestAnimationFrame(frame)}requestAnimationFrame(frame)
-if(!live){el.onpointerdown=e=>{x=e.clientX;el.setPointerCapture(e.pointerId)};el.onpointerup=e=>{if(Math.abs(e.clientX-x)>45)demo(Math.max(0,Math.min(5,i+Math.sign(x-e.clientX))))}}}
-function list(ids){return ids.map(i=>`<button class=item onclick="demo(${i})">${figure(i)}<span>${ex[i]}<small>${names[i]}</small></span>›</button>`).join('')}
-function hero(){return `<section class=hero><div class=row><div><div class=tag>${state.active?'ĐANG TẬP':'BUỔI TẬP HÔM NAY'}</div><h1>${plan().length<5?'Thân trên':'Toàn thân'}</h1><small>${plan().length} bài · ${sets()} hiệp/bài</small><p><button onclick="config()" ${state.active?'disabled':''}>${state.time} · ${state.min} phút ${state.active?'':'✎'}</button></p><small><span class=dot>●</span> ${plan().map(i=>names[i]).join(' · ')}</small></div>${body(plan())}</div><button class="wide red" onclick="start()">${state.active?'Tiếp tục':'Bắt đầu'} tập luyện　→</button></section>`}
-function water(){if(state.date!==day()){state.water=0;state.date=day()}return `<section class=row>${ring(state.water/2500)}<div><small>Nước hôm nay</small><h2 id=lit>${state.water/1000} L</h2><small>Mốc mẫu 2,5 L</small></div><button onclick="state.water+=250;save();render()">+250 ml</button></section>`}
-function add(weight){show(weight?'Ghi cân nặng':'Thêm món ăn',`<form id=entry>${weight?'':'<label>Tên món<input id=food required maxlength=55></label>'}<label>${weight?'Cân nặng (kg)':'Năng lượng (kcal)'}<input required type=number min=.1 max=${weight?600:20000} step=.1 id=num></label><button class="wide red">Lưu</button></form>`);$('#entry').onsubmit=e=>{e.preventDefault();state[weight?'weights':'food'].push({date:day(),value:+$('#num').value,name:weight?'':$('#food').value.replace(/[<>&]/g,'')});save();d.close();render()}}
-function progress(){let w=state.weights.slice(-7),v=w.map(x=>x.value),min=Math.min(...v),max=Math.max(...v);return `<section><h2>Cân nặng</h2>${w.length?'<div id=point>'+w.at(-1).date+' · '+v.at(-1)+' kg</div><div class=flex style="align-items:end;margin-top:14px">'+w.map((x,i)=>`<button class=red aria-label="${x.value} kg" style="padding:0;height:${45+90*(x.value-min)/(max-min||1)}px" onclick="document.querySelector('#point').textContent='${x.date} · ${x.value} kg'"></button>`).join('')+'</div><small>Chạm cột để xem số đo gần nhất (tối đa 7 lần).</small>':'Chưa có số đo.'}<button class=wide onclick="add(true)">+ Ghi cân nặng</button></section><section><h2>Lịch sử tập</h2>${state.logs.slice().reverse().map(x=>'<p>'+x.date+' · '+x.count+' hiệp · '+(x.min||'&lt;1')+' phút</p>').join('')||'Chưa có buổi hoàn thành.'}</section>`}
-function go(i){page=i;render();scrollTo(0,0);m.getAnimations().forEach(a=>a.cancel());if(!reduce.matches)m.animate([{opacity:.5,transform:'translateY(8px)'},{opacity:1,transform:'none'}],260)}
-function render(){
-$('nav').innerHTML=tabs.map((s,i)=>`<button class="${page===i?'on':''}" onclick="go(${i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[i]}"/></svg>${s}</button>`).join('')
-let f=state.food.filter(x=>x.date===day())
-m.innerHTML='<h1>'+tabs[page]+'</h1>'+[
-hero()+'<details open><summary>Động tác hôm nay</summary>'+list(plan())+'</details>'+water(),
-hero()+'<section><h2>Khám phá nhóm cơ</h2><div class=row>'+body(filter<0?plan():[filter])+'<div style="flex:1"><button onclick="filter=-1;render()">Tất cả</button><div class=grid style="grid-template-columns:1fr 1fr">'+names.map((s,i)=>`<button class="${filter===i?'on':''}" onclick="filter=${i};render()">${s}</button>`).join('')+'</div></div></div>'+list(filter<0?[0,1,2,3,4,5]:[filter])+'</section>',
-'<section><small>Năng lượng hôm nay</small><h1>'+Number(f.reduce((a,b)=>a+b.value,0).toFixed(1))+' kcal</h1>'+f.map(x=>'<p style="overflow-wrap:anywhere">'+x.name+' · '+x.value+' kcal</p>').join('')+'<button class="wide red" onclick="add(false)">+ Ghi món ăn</button></section>'+water(),progress(),
-'<section><h2>Bạn có bao nhiêu thời gian?</h2><p>Với '+state.min+' phút, lịch hiện tại có '+plan().length+' bài và '+sets()*plan().length+' hiệp. Bạn có thể xem trước lịch ngắn hơn.</p><small>Gợi ý theo thời lượng · Chưa kết nối AI hay Apple Health.</small><button class="wide red" onclick="'+(state.active?'start()':'config()')+'">'+(state.active?'Tiếp tục tập':'Điều chỉnh lịch')+'</button></section>'
-][page]+'<center><small>Dữ liệu thử lưu trên trình duyệt này.</small></center>'}
-render()
-</script></html>
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><title>BetterMe • Mobile Lab</title>
+  <link rel="manifest" href="./manifest.webmanifest" /><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 520px;
+      background: #f4f5f7;
+      color: #181a21;
+      font:
+        15px/1.45 -apple-system,
+        BlinkMacSystemFont,
+        Arial,
+        sans-serif;
+      padding: env(safe-area-inset-top) 16px
+        calc(116px + env(safe-area-inset-bottom));
+    }
+    button,
+    input {
+      font: inherit;
+      border: none;
+      border-radius: 15px;
+      padding: 11px 13px;
+      color: inherit;
+      background: #eff0f4;
+      min-height: 45px;
+      min-width: 0;
+      font-weight: 600;
+      transition: transform 0.22s cubic-bezier(0.2, 1.7, 0.4, 1);
+      cursor: pointer;
+    }
+    button:active {
+      transform: scale(0.96);
+    }
+    input {
+      width: 100%;
+    }
+    header,
+    .row,
+    nav,
+    .flex {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    header,
+    .row {
+      justify-content: space-between;
+    }
+    header {
+      padding: 20px 0 12px;
+    }
+    header svg {
+      width: 107px;
+    }
+    small,
+    label {
+      font-size: 13px;
+      color: #636671;
+    }
+    h1,
+    h2,
+    p {
+      margin: 5px 0 12px;
+    }
+    h1 {
+      font-size: 29px;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.6px;
+    }
+    section,
+    details {
+      background: white;
+      border-radius: 24px;
+      padding: 17px;
+      margin: 12px 0;
+      box-shadow: 0 3px 12px #21273405;
+    }
+    summary {
+      cursor: pointer;
+      padding: 6px 0;
+      font-weight: 700;
+    }
+    summary::marker {
+      color: #de2036;
+    }
+    nav {
+      position: fixed;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(96%, 510px);
+      background: #ffffffdb;
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 6px 35px #12213323;
+      border: 1px solid white;
+      padding: 5px;
+      border-radius: 30px;
+      gap: 0;
+      z-index: 2;
+    }
+    nav button {
+      background: none;
+      padding: 7px 0;
+      font-size: clamp(10px, 2.9vw, 12px);
+      border-radius: 24px;
+      flex: 1;
+    }
+    nav svg {
+      display: block;
+      width: 23px;
+      margin: 0 auto 3px;
+    }
+    .on {
+      background: #ffebed;
+      color: #bd142b;
+    }
+    .hero {
+      background: linear-gradient(120deg, #171920 25%, #343843);
+      color: white;
+      padding: 18px;
+      border-radius: 28px;
+    }
+    .hero small {
+      color: #ced1db;
+    }
+    .hero h1 {
+      line-height: 1.08;
+      margin: 9px 0 12px;
+    }
+    .red {
+      background: #de2036;
+      color: white;
+    }
+    .wide {
+      width: 100%;
+      margin-top: 12px;
+      min-height: 50px;
+    }
+    .hero button:not(.red) {
+      background: #ffffff19;
+      color: white;
+      font-size: 14px;
+    }
+    .hero .map {
+      width: 43%;
+      flex: none;
+    }
+    .map svg {
+      display: block;
+      width: 100%;
+      max-height: 199px;
+    }
+    .tag {
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      font-weight: bold;
+      color: #ff909d;
+    }
+    .dot {
+      color: #ff5266;
+    }
+    .flex > * {
+      flex: 1;
+    }
+    .muted {
+      color: #757884;
+    }
+    .bar {
+      background: #eeeef2;
+      height: 7px;
+      border-radius: 9px;
+      margin: 8px 0 13px;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      background: #e52840;
+      border-radius: 9px;
+      transition: width 0.45s;
+    }
+    dialog {
+      margin: auto auto 0;
+      width: min(100%, 520px);
+      border: 0;
+      border-radius: 29px 29px 0 0;
+      background: #fffffff5;
+      color: inherit;
+      padding: 0 19px calc(24px + env(safe-area-inset-bottom));
+      max-height: 90dvh;
+      backdrop-filter: blur(18px);
+    }
+    dialog::backdrop {
+      background: #0e121963;
+    }
+    dialog[open],
+    main {
+      animation: up 0.29s ease-out;
+    }
+    @keyframes up {
+      from {
+        opacity: 0.2;
+        translate: 0 16px;
+      }
+    }
+    .handle {
+      padding: 12px;
+      touch-action: none;
+    }
+    .handle:before {
+      content: "";
+      display: block;
+      margin: auto;
+      width: 44px;
+      height: 5px;
+      border-radius: 5px;
+      background: #ccc;
+    }
+    .sticky {
+      position: sticky;
+      top: 0;
+      background: white;
+      z-index: 1;
+      padding-bottom: 10px;
+    }
+    .demo {
+      background: #f4f5f7;
+      border-radius: 20px;
+      touch-action: pan-y;
+      margin: 12px 0;
+      text-align: center;
+    }
+    .demo svg {
+      width: 100%;
+      max-height: 205px;
+      display: block;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      width: 100%;
+      background: none;
+      padding: 10px 0;
+      gap: 12px;
+      border-radius: 0;
+      border-bottom: 1px solid #eee;
+    }
+    .item span {
+      flex: 1;
+    }
+    .item svg {
+      width: 65px;
+      background: #f4f5f7;
+      border-radius: 12px;
+    }
+    .item small {
+      display: block;
+      font-weight: 400;
+    }
+    .ring {
+      transform: rotate(-90deg);
+      width: 78px;
+      flex: none;
+    }
+    .ring circle + circle {
+      transition: stroke-dasharray 0.5s;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 12px 0;
+    }
+    .grid button {
+      font-size: 14px;
+      padding: 8px 3px;
+    }
+    .slide {
+      animation: up 0.3s;
+    }
+    button:disabled {
+      opacity: 0.45;
+    }
+    .done {
+      background: #d7f8ea;
+      color: #076a4b;
+    }
+    .done:before {
+      content: "✓ ";
+      display: inline-block;
+      animation: up 0.3s;
+    }
+    body:has(dialog[open]) {
+      overflow: hidden;
+    }
+    @media (max-width: 360px) {
+      body {
+        padding-inline: 10px;
+      }
+      .hero {
+        padding: 14px;
+      }
+      .hero h1 {
+        font-size: 24px;
+      }
+      button {
+        padding-inline: 9px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }</style
+  ><link rel="stylesheet" href="./src/ui.css" />
+  <header>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 74">
+      <rect width="220" height="74" rx="19" fill="#de2036" />
+      <text
+        x="106"
+        y="53"
+        text-anchor="middle"
+        font-family="Arial,sans-serif"
+        font-weight="900"
+        font-style="italic"
+        font-size="49"
+        letter-spacing="-3"
+        fill="white"
+      >
+        BetterMe
+      </text></svg
+    ><small><button onclick="config()">Hồ sơ</button></small>
+  </header>
+  <main></main>
+  <nav></nav>
+  <dialog></dialog>
+  <script src="./src/engine.js"></script>
+  <script src="./src/store.js"></script>
+  <script src="./src/app.js"></script>
+</html>

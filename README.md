@@ -1,14 +1,15 @@
-# BetterMe · Mobile UI Lab V1
+# BetterMe • Mobile Lab 1.7 preview
 
-Bản thử giao diện tập luyện tiếng Việt trên điện thoại. Tải mã nguồn và mở `index.html` trong trình duyệt. Không cần cài thư viện hay tạo tài khoản.
+Ứng dụng web tiếng Việt cho một người dùng trên một trình duyệt. Mở trang qua HTTPS hoặc chạy `python3 -m http.server 8000` rồi truy cập http://localhost:8000. Không cần cài thư viện để dùng app. Đợi tải xong lần đầu trước khi thử ngoại tuyến.
 
-## Thử một buổi tập
+<img src="Mobile.png" width="340" alt="Màn hình hôm nay với lịch tuần, buổi tập và tổng dinh dưỡng">
 
-1. Trong **Hôm nay**, chạm giờ tập để chọn thời lượng từ 10 đến 90 phút.
-2. Chạm tên bài để xem chuyển động minh họa và nhóm cơ chính.
-3. Chọn **Bắt đầu tập luyện**, ghi nhận từng hiệp và thử bộ đếm nghỉ.
-4. Xem lịch sử trong **Tiến độ**.
+1. Vào **Hồ sơ** để chọn ngày, quỹ thời gian, thiết bị, bài cần tránh và mục tiêu. Xem trước rồi xác nhận.
+2. Trong **Tập luyện**, xem từng động tác và chạm bản đồ cơ. Thay bài khi có phương án cùng nhóm cơ phù hợp.
+3. Trong **Hôm nay**, bắt đầu buổi tập, chỉnh số lần hoặc giây trước khi lưu từng hiệp. Nghỉ giữa hiệp có thể kéo dài hoặc bỏ qua.
+4. Nhập dữ liệu trên 100 g theo nhãn trong **Dinh dưỡng**. Tên món gần đây mở lại biểu mẫu để chỉnh khẩu phần. Không dùng danh sách này để xác định dị ứng.
+5. Xem **Tiến độ** và **Coach** để kiểm tra lịch sử và gợi ý theo quy tắc.
 
-Nhật ký tập, cân nặng và bữa ăn được lưu cục bộ nếu trình duyệt cho phép. Bản thử chưa kết nối Firebase, Apple Health hay AI. Hình động chỉ minh họa giao diện.
+[Đối chiếu V1](baseline/index.html) · [Bản gốc](https://github.com/toktoki203/betterme/tree/45c1003) · [Quy tắc và giới hạn](knowledge/AUDIT.md)
 
-<img src="Mobile.png" width="320" alt="Màn hình Hôm nay của BetterMe">
+Chạy `node --test tests/core.cjs`. Kiểm tra giao diện với Playwright và Chromium theo hướng dẫn trong tests/mobile.cjs. Không đưa dữ liệu sức khỏe thật lên repo.

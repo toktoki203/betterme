@@ -1,0 +1,100 @@
+// Start server from repo root on port 8150. Install playwright and Chromium before running with Node.
+const { chromium } = require("playwright"),
+  assert = require("node:assert/strict");
+(async () => {
+  const b = await chromium.launch({
+    executablePath: process.env.CHROME_BIN || undefined,
+  });
+  try {
+    const p = await b.newPage(),
+      errors = [];
+    p.on("pageerror", (e) => errors.push(e.message));
+    p.on("dialog", (d) => d.accept());
+    await p.goto("http://127.0.0.1:8150/");
+    for (let width of [320, 390, 430, 768, 1280]) {
+      await p.setViewportSize({ width, height: 844 });
+      for (let i of [0, 1, 2, 3, 4])
+        assert.equal(
+          await p.evaluate((i) => {
+            go(i);
+            return document.documentElement.scrollWidth <= innerWidth;
+          }, i),
+          true,
+        );
+    }
+    await p.setViewportSize({ width: 390, height: 844 });
+    await p.evaluate(() => {
+      go(0);
+      config();
+    });
+    await p.fill("#mins", "30");
+    await p.click("form button[type=submit],form button.red");
+    await p.waitForFunction(() => state.plans.length === 1);
+    await p.evaluate(() => {
+      config();
+      $("#goal").value = "Tăng cơ";
+      $("form").requestSubmit();
+    });
+    assert.equal(await p.evaluate(() => state.plans.length), 2);
+    await p.evaluate(() => {
+      add();
+      $("#food").value = "Demo";
+      $("#energy").value = "165";
+      $("#grams").value = 150;
+      $("form").requestSubmit();
+    });
+    assert.equal(await p.evaluate(() => meals()[0].value), 247.5);
+    await p.evaluate(() => {
+      water();
+      hydration();
+      d.close();
+      start();
+      complete(0);
+      complete(0);
+    });
+    assert.equal(await p.evaluate(() => state.active.count), 1);
+    let deadline = await p.evaluate(() => state.active.rest);
+    await p.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    await p.context().setOffline(true);
+    await p.reload();
+    assert.equal(
+      await p.evaluate(() => {
+        start();
+        return state.active.rest;
+      }),
+      deadline,
+    );
+    assert.equal(
+      await p.evaluate(() => {
+        undoSet();
+        complete(0);
+        finish(true);
+        return state.logs.at(-1).status;
+      }),
+      "partially_completed",
+    );
+    assert.equal(
+      await p.evaluate(() => {
+        start();
+        let a = state.active;
+        while (a.count < a.queue.length) {
+          a.rest = 0;
+          work();
+          if ($("#kg")) $("#kg").value = 10;
+          let c = a.count;
+          complete(c);
+          if (c === a.count) throw Error("set");
+        }
+        finish(false);
+        return !!daily(today);
+      }),
+      true,
+    );
+    await p.emulateMedia({ reducedMotion: "reduce" });
+    await p.waitForFunction(() => !play);
+    assert.deepEqual(errors, []);
+    console.log("Mobile checks passed");
+  } finally {
+    await b.close();
+  }
+})();
