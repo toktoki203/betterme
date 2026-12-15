@@ -1,5 +1,5 @@
 // Start server from repo root on port 8150. Install playwright and Chromium before running with Node.
-const { chromium } = require("playwright"),
+const { chromium } = require(process.env.PW || "playwright"),
   assert = require("node:assert/strict");
 (async () => {
   const b = await chromium.launch({
@@ -99,6 +99,45 @@ const { chromium } = require("playwright"),
     );
     await p.emulateMedia({ reducedMotion: "reduce" });
     await p.waitForFunction(() => !play);
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    await p.context().setOffline(false);
+
+    // V2 UI checks: environments, Body Focus wizard, Exercise Detail player & swap, Coach review
+    await p.evaluate(() => {
+      go(0);
+      setEnvQuick("calisthenics");
+    });
+    assert.equal(
+      await p.evaluate(() => normalizeProfileV2(profile()).environment),
+      "calisthenics",
+    );
+    await p.evaluate(() => {
+      setEnvQuick("gym");
+      setQuickMin(30);
+      go(1);
+    });
+    assert.equal(
+      await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      true,
+    );
+    await p.evaluate(() => {
+      demo("cable_lateral");
+      toggleSpeed();
+      toggleMirror();
+    });
+    assert.equal(await p.evaluate(() => speed), 0.5);
+    assert.equal(await p.evaluate(() => mirrorSide), true);
+    await p.evaluate(() => {
+      closeModal();
+      bodyFocusWizard(0);
+      bodyFocusWizard(2);
+      bodyFocusWizard(3);
+      bodyFocusWizard(4);
+      bodyFocusWizard(5);
+      saveWizardPlan();
+    });
+    assert.equal(await p.evaluate(() => !d.open), true);
+
     assert.deepEqual(errors, []);
     console.log("Mobile checks passed");
   } finally {

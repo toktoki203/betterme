@@ -332,3 +332,64 @@ dialog button {
 .poster p{color:#dddde4;line-height:1.5}
 #enter{margin:18px 0 10px;font-size:16px;min-height:56px;border-radius:18px}
 #welcome>p{text-align:center;padding:0 10px}
+
+/* ==================== V2 UI Optimization & Components ==================== */
+html,body{overflow-x:hidden;max-width:100%}
+header small{display:flex;gap:6px;align-items:center}
+header small button{min-height:38px;padding:7px 12px;border-radius:999px;font-size:13px}
+.env-bar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.env-bar button,.pill{border-radius:999px;padding:7px 12px;min-height:36px;font-size:13px;font-weight:600;border:1px solid #8882}
+.pill.on,.env-bar button.on{background:#de2036;color:#fff;border-color:#de2036}
+.subpill{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--sub);font-weight:600}
+.subpill.prio{background:#ffebee;color:#b3122b}
+.subpill.sec{background:#fff4e5;color:#995500}
+.subpill.ok{background:#d7f8ea;color:#076a4b}
+@media(prefers-color-scheme:dark){
+  .subpill.prio{background:#4d1620;color:#ff9aa6}
+  .subpill.sec{background:#4a3310;color:#ffd28a}
+  .subpill.ok{background:#0b3e2d;color:#7ee8bf}
+}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.alert-box{background:#fff3f4;color:#a01428;border:1px solid #f7c5cc;border-radius:16px;padding:11px 13px;margin:10px 0;font-size:13px;line-height:1.45}
+.info-box{background:var(--soft);border-radius:16px;padding:11px 13px;margin:10px 0;font-size:13px;line-height:1.45}
+@media(prefers-color-scheme:dark){
+  .alert-box{background:#34171c;color:#ffb4be;border-color:#692a33}
+}
+.player-wrap{background:#eceef1;border-radius:20px;margin:10px auto;width:min(100%,284px);aspect-ratio:4/5;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.player-wrap video,.player-wrap img,.player-wrap svg{width:100%;height:100%;object-fit:contain;display:block}
+.phase-pill{position:absolute;top:8px;left:8px;background:#181a21cc;color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+.scrub-row{display:flex;align-items:center;gap:8px;margin:6px 0 10px}
+.scrub-row input[type=range]{flex:1;padding:0;min-height:28px;background:transparent;accent-color:#de2036}
+.ctrl-bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px}
+.ctrl-bar button{flex:1;min-width:68px;min-height:40px;padding:7px 8px;font-size:13px}
+.steps-ol{margin:8px 0 12px;padding-left:20px}
+.steps-ol li{margin:6px 0;line-height:1.45}
+.item{padding:11px 0;gap:11px}
+.item .thumb{width:64px;height:80px;flex:none;background:#eceef1;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.item .thumb svg,.item .thumb img{width:100%;height:100%;object-fit:contain;display:block;border-radius:0;background:transparent}
+.item-meta{font-size:12px;color:var(--sub);margin-top:2px}
+.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.choice-card{text-align:left;padding:12px;border-radius:16px;background:var(--soft);border:2px solid transparent;display:flex;flex-direction:column;gap:3px;min-height:64px}
+.choice-card.on{border-color:#de2036;background:#ffebee;color:#991125}
+@media(prefers-color-scheme:dark){
+  .choice-card.on{background:#3b161d;color:#ffb4be}
+}
+.choice-card b{font-size:14px}
+.choice-card small{font-size:12px;font-weight:400;line-height:1.3}
+.body-dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center;margin:8px 0}
+.body-dual .map{max-width:140px;width:100%}
+.map path[data-m]{cursor:pointer;transition:fill .15s}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.tbl th,.tbl td{padding:7px 5px;border-bottom:1px solid #8882;text-align:left}
+.tbl th{color:var(--sub);font-weight:600;font-size:12px}
+.coach-card{border:1px solid #de203633}
+.coach-line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;font-size:13px;border-bottom:1px dashed #8882}
+.coach-line:last-child{border-bottom:none}
+.search-box{width:100%;margin:6px 0 10px}
+dialog:fullscreen{max-width:100%;width:100%;max-height:100dvh;border-radius:0;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:360px){
+  .card-grid{grid-template-columns:1fr}
+  .ctrl-bar button{font-size:12px;padding:6px}
+  .player-wrap{width:min(100%,240px)}
+}
+

@@ -84,3 +84,204 @@ test("volume and fatigue", () => {
   assert.equal(volume([{ kg: 10, reps: 8 }, { reps: 10 }]), 80);
   assert.equal(coach(p, [], true, false)[0], "W04");
 });
+
+const lib = require("../src/library"),
+  {
+    filterExercises,
+    planSessionV2,
+    planWeekV2,
+    replaceCandidatesV2,
+    doubleProgressionV2,
+    coachSessionReviewV2,
+  } = require("../src/engine");
+
+test("V2 library & rig coverage", () => {
+  const rig = require("../src/rig");
+  assert.equal(lib.EXERCISES.length, 54);
+  for (let e of lib.EXERCISES) {
+    assert.equal(rig.has(e.id), true, "missing rig for " + e.id);
+    assert.equal(e.phase_vi.length, 3);
+  }
+});
+
+test("V2 environments & separate band/anchor gate", () => {
+  const bandOnly = planSessionV2(
+    { environment: "home", equipment: ["band"], days: [0, 2, 4], min: 45, level: "Trung cấp" },
+    "F1",
+  );
+  assert.ok(!bandOnly.ids.includes("band_row"));
+  assert.ok(!bandOnly.ids.includes("band_pull"));
+  assert.equal(bandOnly.flags.missing_pull, true);
+
+  const bandAnchored = planSessionV2(
+    { environment: "home", equipment: ["band", "anchor", "high_anchor"], days: [0, 2, 4], min: 45, level: "Trung cấp" },
+    "F1",
+  );
+  assert.ok(bandAnchored.ids.includes("band_row"));
+  assert.equal(bandAnchored.flags.missing_pull, undefined);
+
+  const cali = planSessionV2(
+    { environment: "calisthenics", equipment: ["wall", "pullup_bar", "dip_bars", "low_bar"], days: [0, 2, 4], min: 45, level: "Trung cấp" },
+    "U1",
+  );
+  assert.ok(cali.ids.some((id) => ["pull_up", "chin_up", "dip", "inverted_row", "pushup"].includes(id)));
+});
+
+test("V2 safety gates, beginner level, avoidMuscles primary+secondary, strict approval", () => {
+  const special = planSessionV2({ specialCondition: true, min: 45 }, "F1");
+  assert.equal(special.blocked, true);
+  assert.equal(special.ids.length, 0);
+
+  const pain = planSessionV2({ abnormalPain: true, min: 45 }, "F1");
+  assert.equal(pain.blocked, true);
+
+  const strict = filterExercises(lib.EXERCISES, { allowDraft: false }, lib.RULES, { strictApproval: true });
+  assert.equal(strict.items.length, 0);
+
+  const beg = filterExercises(lib.EXERCISES, { level: "Mới tập", environment: "gym" });
+  assert.ok(beg.items.every((e) => e.difficulty === "beginner"));
+
+  const noQuads = filterExercises(lib.EXERCISES, { avoidMuscles: ["quads"], environment: "gym" });
+  assert.ok(
+    noQuads.items.every(
+      (e) => !e.primary_muscles.includes("quads") && !e.secondary_muscles.includes("quads"),
+    ),
+  );
+});
+
+test("V2 full body pull gap & time budgets 10..90 min + 60->30 compression", () => {
+  const noEquip = planSessionV2(
+    { environment: "home", equipment: ["wall"], days: [0, 2, 4], min: 45, level: "Trung cấp" },
+    "F1",
+  );
+  assert.equal(noEquip.flags.missing_pull, true);
+
+  for (let min of [10, 15, 30, 45, 60, 90]) {
+    const s = planSessionV2(
+      { environment: "gym", focus: "v_taper", days: [0, 1, 2, 4, 5], min, level: "Trung cấp" },
+      "U1",
+      [],
+      { minutes: min },
+    );
+    assert.ok(s.seconds <= min * 60 && s.queue.length > 0, `budget ${min}m failed: ${s.seconds}`);
+  }
+
+  const s60 = planSessionV2(
+    { environment: "gym", focus: "v_taper", days: [0, 1, 2, 4, 5], min: 60, level: "Trung cấp" },
+    "U1",
+    [],
+    { minutes: 60 },
+  );
+  const s30 = planSessionV2(
+    { environment: "gym", focus: "v_taper", days: [0, 1, 2, 4, 5], min: 30, level: "Trung cấp" },
+    "U1",
+    [],
+    { minutes: 30 },
+  );
+  assert.ok(s30.seconds <= 1800);
+  assert.ok(s30.deferredSets.length > 0);
+  // Priority V-Taper muscles remain represented in 30m session
+  assert.ok(s30.ids.some((id) => lib.BY_ID[id].primary_muscles.includes("side_delts")));
+  assert.ok(s30.queue.length < s60.queue.length);
+});
+
+test("V2 V-Taper 5-day shoulder fatigue shift & replace candidates", () => {
+  const normalW = planWeekV2({
+    environment: "gym",
+    focus: "v_taper",
+    days: [0, 1, 2, 4, 5],
+    min: 75,
+    level: "Nâng cao",
+    shoulderFatigued: false,
+  });
+  const satNormal = normalW.days[5];
+  assert.ok(satNormal.ids.includes("cable_lateral"));
+
+  const fatiguedW = planWeekV2({
+    environment: "gym",
+    focus: "v_taper",
+    days: [0, 1, 2, 4, 5],
+    min: 75,
+    level: "Nâng cao",
+    shoulderFatigued: true,
+  });
+  assert.ok(!fatiguedW.days[5].ids.includes("cable_lateral"));
+  assert.ok(fatiguedW.days[2].ids.includes("cable_lateral"));
+
+  const cands = replaceCandidatesV2("lateral", { ids: ["lateral"], counts: { lateral: 3 }, targetReps: { lateral: 12 }, rests: { lateral: 60 }, seconds: 600 }, { environment: "gym", min: 45 });
+  assert.ok(cands.some((c) => c.id === "cable_lateral"));
+});
+
+test("V2 Double Progression & Coach Review", () => {
+  const missingRir = doubleProgressionV2("incline_press", [
+    { key: "2026-12-10", status: "completed", results: [{ exerciseId: "incline_press", kg: 20, reps: 12 }] },
+  ]);
+  assert.equal(missingRir.state, "hold");
+
+  const oneSession = doubleProgressionV2("incline_press", [
+    {
+      key: "2026-12-10",
+      status: "completed",
+      results: [
+        { exerciseId: "incline_press", kg: 20, reps: 12, rir: 2 },
+        { exerciseId: "incline_press", kg: 20, reps: 12, rir: 2 },
+        { exerciseId: "incline_press", kg: 20, reps: 12, rir: 2 },
+      ],
+    },
+  ]);
+  assert.equal(oneSession.state, "confirm");
+
+  const twoSessions = doubleProgressionV2("incline_press", [
+    {
+      key: "2026-12-08",
+      status: "completed",
+      results: [
+        { exerciseId: "incline_press", kg: 20, reps: 12, rir: 2 },
+        { exerciseId: "incline_press", kg: 20, reps: 12, rir: 2 },
+        { exerciseId: "incline_press", kg: 20, reps: 12, rir: 2 },
+      ],
+    },
+    {
+      key: "2026-12-12",
+      status: "completed",
+      results: [
+        { exerciseId: "incline_press", kg: 20, reps: 12, rir: 2 },
+        { exerciseId: "incline_press", kg: 20, reps: 12, rir: 2 },
+        { exerciseId: "incline_press", kg: 20, reps: 12, rir: 2 },
+      ],
+    },
+  ]);
+  assert.equal(twoSessions.state, "consider_increase");
+  assert.equal(twoSessions.suggestedKg, 22);
+  assert.equal(twoSessions.autoIncrease, false);
+
+  assert.equal(doubleProgressionV2("incline_press", [], { pain: true }).state, "stop");
+  assert.equal(doubleProgressionV2("plank", []).state, "not_applicable");
+
+  const log1 = {
+    id: "l1",
+    key: "2026-12-10",
+    status: "completed",
+    queue: ["incline_press", "incline_press"],
+    results: [
+      { exerciseId: "incline_press", kg: 20, reps: 10, rir: 2 },
+      { exerciseId: "incline_press", kg: 20, reps: 10, rir: 2 },
+    ],
+  };
+  const log2 = {
+    id: "l2",
+    key: "2026-12-14",
+    status: "completed",
+    queue: ["incline_press", "incline_press", "cable_lateral", "cable_lateral"],
+    results: [
+      { exerciseId: "incline_press", kg: 20, reps: 11, rir: 2 },
+      { exerciseId: "incline_press", kg: 20, reps: 11, rir: 2 },
+      { exerciseId: "cable_lateral", kg: 7.5, reps: 15, rir: 2 },
+    ],
+  };
+  const rev = coachSessionReviewV2(log2, { environment: "gym", focus: "v_taper", days: [0, 1, 2, 4, 5], min: 60 }, [log1, log2]);
+  assert.equal(rev.setsDone, 3);
+  assert.equal(rev.setsPlanned, 4);
+  assert.ok(rev.deltas[0].text.includes("tăng 2 reps"));
+});
+

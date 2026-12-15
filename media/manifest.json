@@ -1,0 +1,265 @@
+{
+  "version": "v1",
+  "assets": {
+    "squat": {
+      "id": "squat",
+      "version": "v1",
+      "actor": "m",
+      "review_status": "draft",
+      "reviewer": null,
+      "reviewedAt": null,
+      "source": "BetterMe Rig v1",
+      "license_status": "original_first_party",
+      "createdAt": "2026-12-15T04:58:05.619Z",
+      "files": {
+        "loop": "media/squat/v1/m/loop.mp4",
+        "poster": "media/squat/v1/m/poster.webp",
+        "plate": "media/squat/v1/m/plate.webp"
+      },
+      "sha256": {
+        "loop": "24010aaaf85c315be6e1c511e6fd721181c23e1c60366936676990cf80d03a00",
+        "poster": "dbe6d2c9a8473654761fe74ba0ba15eaf92ae73e727f198125d13748dfcc0738",
+        "plate": "4723fb29e3736dd95c5cefc0a614933be13be9356f10f5711c0f26bbb8cd1682"
+      },
+      "bytes": {
+        "loop": 237581,
+        "poster": 10212,
+        "plate": 15684
+      }
+    },
+    "pushup": {
+      "id": "pushup",
+      "version": "v1",
+      "actor": "m",
+      "review_status": "draft",
+      "reviewer": null,
+      "reviewedAt": null,
+      "source": "BetterMe Rig v1",
+      "license_status": "original_first_party",
+      "createdAt": "2026-12-15T04:58:18.493Z",
+      "files": {
+        "loop": "media/pushup/v1/m/loop.mp4",
+        "poster": "media/pushup/v1/m/poster.webp",
+        "plate": "media/pushup/v1/m/plate.webp"
+      },
+      "sha256": {
+        "loop": "2f07ac20fcb9dd1a0b6d19a3d535814263f83d95374816c808f5bc5725650c10",
+        "poster": "d5d7afb82a4d8e5c193156c119a618819fb58d1d96da08ac3772bdf8c0d7b3e5",
+        "plate": "3b1d0938d289d0b6a5fd57b4ff0ae0bfbf2221eed724ac26ff49db867d7ec152"
+      },
+      "bytes": {
+        "loop": 181558,
+        "poster": 11056,
+        "plate": 18200
+      }
+    },
+    "incline_press": {
+      "id": "incline_press",
+      "version": "v1",
+      "actor": "m",
+      "review_status": "draft",
+      "reviewer": null,
+      "reviewedAt": null,
+      "source": "BetterMe Rig v1",
+      "license_status": "original_first_party",
+      "createdAt": "2026-12-15T04:58:31.559Z",
+      "files": {
+        "loop": "media/incline_press/v1/m/loop.mp4",
+        "poster": "media/incline_press/v1/m/poster.webp",
+        "plate": "media/incline_press/v1/m/plate.webp"
+      },
+      "sha256": {
+        "loop": "02a9f1d147b065c34916aa7977bf3ad881b61cb3de4e005eea066593dbeb3d5c",
+        "poster": "8dbfe11a079163d45dc8714ea262279be9e5bbbca4fd060de1b53bb3171edd6c",
+        "plate": "fdd92ce14baf75c538a3eb197313fdb9c77c026fee92095e6bade1a81c4c65ee"
+      },
+      "bytes": {
+        "loop": 125671,
+        "poster": 12794,
+        "plate": 20956
+      }
+    },
+    "lateral": {
+      "id": "lateral",
+      "version": "v1",
+      "actor": "m",
+      "review_status": "draft",
+      "reviewer": null,
+      "reviewedAt": null,
+      "source": "BetterMe Rig v1",
+      "license_status": "original_first_party",
+      "createdAt": "2026-12-15T04:58:45.139Z",
+      "files": {
+        "loop": "media/lateral/v1/m/loop.mp4",
+        "poster": "media/lateral/v1/m/poster.webp",
+        "plate": "media/lateral/v1/m/plate.webp"
+      },
+      "sha256": {
+        "loop": "a2aa5f84c6dd67aa3feb423eeb3647eca7c1f66a945bf0c1618be7535b7a7b98",
+        "poster": "2c82b77d83960c4e9bd9c3f2163771af845f24c539e0686b1f11d11d93d86d6b",
+        "plate": "299ede6ae1c7bf6c6848ecc429b31e0ae479c2e12286a9e64da38d9910789e57"
+      },
+      "bytes": {
+        "loop": 188069,
+        "poster": 12596,
+        "plate": 20230
+      }
+    },
+    "db_press": {
+      "id": "db_press",
+      "version": "v1",
+      "actor": "m",
+      "review_status": "draft",
+      "reviewer": null,
+      "reviewedAt": null,
+      "source": "BetterMe Rig v1",
+      "license_status": "original_first_party",
+      "createdAt": "2026-12-15T04:58:58.130Z",
+      "files": {
+        "loop": "media/db_press/v1/m/loop.mp4",
+        "poster": "media/db_press/v1/m/poster.webp",
+        "plate": "media/db_press/v1/m/plate.webp"
+      },
+      "sha256": {
+        "loop": "2a8a3ff108b65582b290a655f89a70e0ac0e52a86d3b798489bd1e01305c5b17",
+        "poster": "52c149530418cca4a77884283042ee6e3ab045533fe9916892b188ce03361066",
+        "plate": "aadb4c5dedeba13a78013e487c1ad18dc53bbedde1bd20767876a00c615e971f"
+      },
+      "bytes": {
+        "loop": 109284,
+        "poster": 10194,
+        "plate": 16668
+      }
+    },
+    "pulldown": {
+      "id": "pulldown",
+      "version": "v1",
+      "actor": "m",
+      "review_status": "draft",
+      "reviewer": null,
+      "reviewedAt": null,
+      "source": "BetterMe Rig v1",
+      "license_status": "original_first_party",
+      "createdAt": "2026-12-15T04:59:12.190Z",
+      "files": {
+        "loop": "media/pulldown/v1/m/loop.mp4",
+        "poster": "media/pulldown/v1/m/poster.webp",
+        "plate": "media/pulldown/v1/m/plate.webp"
+      },
+      "sha256": {
+        "loop": "062c66847bc297cf90751ac27d3ed3bd1b5144923ea9350319659b56a3943574",
+        "poster": "d8aa69a08c403ef85d2364087563be36a30de61631927970e7c635707d4e6a6c",
+        "plate": "ac768e1561646cee42bfbd9f8ca92b1caddea85384e879a8d918e702ec407204"
+      },
+      "bytes": {
+        "loop": 167042,
+        "poster": 14466,
+        "plate": 22362
+      }
+    },
+    "cable_row": {
+      "id": "cable_row",
+      "version": "v1",
+      "actor": "m",
+      "review_status": "draft",
+      "reviewer": null,
+      "reviewedAt": null,
+      "source": "BetterMe Rig v1",
+      "license_status": "original_first_party",
+      "createdAt": "2026-12-15T04:59:25.067Z",
+      "files": {
+        "loop": "media/cable_row/v1/m/loop.mp4",
+        "poster": "media/cable_row/v1/m/poster.webp",
+        "plate": "media/cable_row/v1/m/plate.webp"
+      },
+      "sha256": {
+        "loop": "477b72375956304eeeee3b3f0fb1a852b13a927623cb67da565db41c2327f5e6",
+        "poster": "672e626220651856b2d569386d20d75b05a31a4d9dbb86194e3caac0b3b3aaa9",
+        "plate": "e29fa94b184c905dc80fec75c84efc71d60245f3e74e07974ce873c1afb97cb3"
+      },
+      "bytes": {
+        "loop": 156266,
+        "poster": 13372,
+        "plate": 21006
+      }
+    },
+    "db_rdl": {
+      "id": "db_rdl",
+      "version": "v1",
+      "actor": "m",
+      "review_status": "draft",
+      "reviewer": null,
+      "reviewedAt": null,
+      "source": "BetterMe Rig v1",
+      "license_status": "original_first_party",
+      "createdAt": "2026-12-15T04:59:38.172Z",
+      "files": {
+        "loop": "media/db_rdl/v1/m/loop.mp4",
+        "poster": "media/db_rdl/v1/m/poster.webp",
+        "plate": "media/db_rdl/v1/m/plate.webp"
+      },
+      "sha256": {
+        "loop": "d328f9234d4117e985671e4453c342d9197467d0ccec2974ddde4c89491c4bc1",
+        "poster": "11710eb20c017dbd8ee804c48cc3ad92937615b895a3b452de483436d6779c43",
+        "plate": "10631d07613de499fbd292ed45271791f7c1d8cd950e5507386b72c823d23314"
+      },
+      "bytes": {
+        "loop": 208232,
+        "poster": 11294,
+        "plate": 17044
+      }
+    },
+    "hip_thrust": {
+      "id": "hip_thrust",
+      "version": "v1",
+      "actor": "m",
+      "review_status": "draft",
+      "reviewer": null,
+      "reviewedAt": null,
+      "source": "BetterMe Rig v1",
+      "license_status": "original_first_party",
+      "createdAt": "2026-12-15T04:59:50.113Z",
+      "files": {
+        "loop": "media/hip_thrust/v1/m/loop.mp4",
+        "poster": "media/hip_thrust/v1/m/poster.webp",
+        "plate": "media/hip_thrust/v1/m/plate.webp"
+      },
+      "sha256": {
+        "loop": "6b14ec89f31b882477ec9655119f00d16e5c27c4c52d227a9d2fc0e056acef6e",
+        "poster": "73a993dcd16a2c9d392f6e293ee346bb6949aebd74cfb2348d888bdeb450c004",
+        "plate": "47aa5b98d307548aaa84a24a0b7194b1836a9b3b3f97558df448e547ca93a15d"
+      },
+      "bytes": {
+        "loop": 169762,
+        "poster": 10028,
+        "plate": 17494
+      }
+    },
+    "plank": {
+      "id": "plank",
+      "version": "v1",
+      "actor": "m",
+      "review_status": "draft",
+      "reviewer": null,
+      "reviewedAt": null,
+      "source": "BetterMe Rig v1",
+      "license_status": "original_first_party",
+      "createdAt": "2026-12-15T05:00:02.288Z",
+      "files": {
+        "loop": "media/plank/v1/m/loop.mp4",
+        "poster": "media/plank/v1/m/poster.webp",
+        "plate": "media/plank/v1/m/plate.webp"
+      },
+      "sha256": {
+        "loop": "5793128875db5688b80127b245e8e44b2394714f46d93975b0e90c98d4d3ff7f",
+        "poster": "d11877b4b25fb9e2e05943102d87bc6ad41975f0285a915c620227f9bd3b441d",
+        "plate": "1d0a4f4f71db99227bc250c067dd5d289875429656661a24e0c829316be80233"
+      },
+      "bytes": {
+        "loop": 80380,
+        "poster": 10952,
+        "plate": 17400
+      }
+    }
+  }
+}
