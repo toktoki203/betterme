@@ -1,0 +1,25 @@
+{
+ "version":"1.0-draft",
+ "goals":{
+ "hypertrophy":"Ưu tiên hiệp sức mạnh có thể phục hồi và tiến bộ reps",
+ "fat_loss":"Giữ buổi kháng lực, thêm hoạt động phù hợp sở thích",
+ "strength":"Ưu tiên bài chính quen thuộc, nghỉ dài hơn",
+ "maintenance":"Giữ bài quen, ưu tiên lịch có thể duy trì",
+ "recomposition":"So sánh tải, vòng eo và xu hướng cân nặng",
+ "fitness":"Tăng dần thời gian vận động theo khả năng"
+ },
+ "focus":{"balanced":[],"v_taper":["side_delts","lats","rear_delts"],"shoulders":["side_delts","rear_delts"],"lower":["quads","hamstrings","glutes"],"glutes":["glutes","glute_med"],"custom_max":3},
+ "weekly":{"1":["F1"],"2":["F1","F2"],"3":["F1","F2","F3"],"4":["U1","L1","U2","L2"],"5":["U1","L1","Push","Pull","L2"],"6":["Push","Pull","L1","Push","Pull","L2"]},
+ "slots":{
+ "F1":["squat","row","push","hinge","raise","brace"],
+ "F2":["bridge","push","vertical","lunge","rear","brace"],
+ "F3":["squat","vertical","push","hinge","raise","curl"],
+ "U1":["push","row","vertical","raise","rear","curl"],
+ "U2":["vertical","push","row","raise","triceps","rear"],
+ "L1":["squat","hinge","lunge","calf","brace"],
+ "L2":["bridge","squat","knee_flex","abduction","calf","brace"],
+ "Push":["push","overhead","raise","triceps"],
+ "Pull":["vertical","row","rear","curl"]},
+ "draft_defaults":{"beginner_sets":1,"intermediate_sets":2,"main_reps":[8,12],"accessory_reps":[10,15],"main_rest_s":120,"accessory_rest_s":75,"side_switch_s":15,"station_change_including_rest_s":120,"working_rep_budget_s":4,"hold_s":20,"cardio_minutes":5,"warm_and_cool_s":420,"short_session_warm_and_cool_s":180,"rir":[2,3],"auto_increase":false},
+ "gates":{"require_approved":true,"require_all_equipment":true,"abnormal_pain":"stop","missing_pull":"flag_missing_pattern","unknown_recovery":"do_not_increase","no_candidate":"report_gap","auto_change_confirmed_plan":false}
+}

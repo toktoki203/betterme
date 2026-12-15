@@ -1,0 +1,1931 @@
+[
+  {
+    "id": "squat",
+    "name_vi": "Squat không tạ",
+    "name_en": "Air squat",
+    "primary_muscles": [
+      "quads"
+    ],
+    "secondary_muscles": [
+      "glutes",
+      "core"
+    ],
+    "equipment_all": [],
+    "movement_pattern": "squat",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "reps",
+    "per_side": false,
+    "phase_vi": [
+      "Đứng vững cả bàn chân, mũi chân hơi mở theo tư thế tự nhiên",
+      "Hạ hông xuống giữa hai chân, gối hướng theo mũi chân",
+      "Đạp sàn đứng lên, giữ thân ổn định"
+    ],
+    "mistakes_vi": "Nhấc gót, gối sụp vào trong",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Air squat. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Đứng vững cả bàn chân, mũi chân hơi mở theo tư thế tự nhiên. RIGHT • Hạ hông xuống giữa hai chân, gối hướng theo mũi chân. No extra poses. Do not depict these errors • Nhấc gót, gối sụp vào trong.",
+    "motion_prompt": "BetterMe • Air squat. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Đứng vững cả bàn chân, mũi chân hơi mở theo tư thế tự nhiên. At 1.5s • Hạ hông xuống giữa hai chân, gối hướng theo mũi chân. Hold to 2s, subtle breathing. By 4s • Đạp sàn đứng lên, giữ thân ổn định. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Nhấc gót, gối sụp vào trong.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "chair_squat",
+      "goblet",
+      "leg_press"
+    ]
+  },
+  {
+    "id": "chair_squat",
+    "name_vi": "Đứng lên từ ghế",
+    "name_en": "Chair sit to stand",
+    "primary_muscles": [
+      "quads"
+    ],
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "equipment_all": [
+      "chair"
+    ],
+    "movement_pattern": "squat",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "reps",
+    "per_side": false,
+    "phase_vi": [
+      "Ngồi sát mép ghế chắc kê sát tường, bàn chân đặt phẳng",
+      "Nghiêng thân nhẹ, ấn chân xuống để đứng thẳng",
+      "Đưa hông về sau, ngồi lại chậm rãi"
+    ],
+    "mistakes_vi": "Thả rơi người xuống ghế",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Chair sit to stand. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only chair. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Ngồi sát mép ghế chắc kê sát tường, bàn chân đặt phẳng. RIGHT • Nghiêng thân nhẹ, ấn chân xuống để đứng thẳng. No extra poses. Do not depict these errors • Thả rơi người xuống ghế.",
+    "motion_prompt": "BetterMe • Chair sit to stand. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only chair. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Ngồi sát mép ghế chắc kê sát tường, bàn chân đặt phẳng. At 1.5s • Nghiêng thân nhẹ, ấn chân xuống để đứng thẳng. Hold to 2s, subtle breathing. By 4s • Đưa hông về sau, ngồi lại chậm rãi. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Thả rơi người xuống ghế.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "squat",
+      "goblet",
+      "leg_press"
+    ]
+  },
+  {
+    "id": "goblet",
+    "name_vi": "Squat ôm tạ",
+    "name_en": "Goblet squat",
+    "primary_muscles": [
+      "quads"
+    ],
+    "secondary_muscles": [
+      "glutes",
+      "core"
+    ],
+    "equipment_all": [
+      "db"
+    ],
+    "movement_pattern": "squat",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Đứng hai chân rộng vừa, ôm một tạ đơn trước ngực bằng hai tay",
+      "Gập gối và hông, hạ đến độ sâu còn kiểm soát",
+      "Đẩy sàn, nâng vai và hông cùng lúc"
+    ],
+    "mistakes_vi": "Để tạ rời xa thân",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "front45",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Goblet squat. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Đứng hai chân rộng vừa, ôm một tạ đơn trước ngực bằng hai tay. RIGHT • Gập gối và hông, hạ đến độ sâu còn kiểm soát. No extra poses. Do not depict these errors • Để tạ rời xa thân.",
+    "motion_prompt": "BetterMe • Goblet squat. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Đứng hai chân rộng vừa, ôm một tạ đơn trước ngực bằng hai tay. At 1.5s • Gập gối và hông, hạ đến độ sâu còn kiểm soát. Hold to 2s, subtle breathing. By 4s • Đẩy sàn, nâng vai và hông cùng lúc. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Để tạ rời xa thân.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "squat",
+      "chair_squat",
+      "leg_press"
+    ]
+  },
+  {
+    "id": "leg_press",
+    "name_vi": "Đạp chân máy",
+    "name_en": "Leg press",
+    "primary_muscles": [
+      "quads"
+    ],
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "equipment_all": [
+      "leg_press"
+    ],
+    "movement_pattern": "squat",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Tựa lưng và chậu vào đệm, chân trên bàn đạp, gối còn hơi mềm",
+      "Hạ bàn đạp đến trước khi chậu cuộn lên",
+      "Ấn đều hai chân để đẩy bàn đạp ra"
+    ],
+    "mistakes_vi": "Khóa gối mạnh, nhấc chậu",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Leg press. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only leg_press. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Tựa lưng và chậu vào đệm, chân trên bàn đạp, gối còn hơi mềm. RIGHT • Hạ bàn đạp đến trước khi chậu cuộn lên. No extra poses. Do not depict these errors • Khóa gối mạnh, nhấc chậu.",
+    "motion_prompt": "BetterMe • Leg press. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only leg_press. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Tựa lưng và chậu vào đệm, chân trên bàn đạp, gối còn hơi mềm. At 1.5s • Hạ bàn đạp đến trước khi chậu cuộn lên. Hold to 2s, subtle breathing. By 4s • Ấn đều hai chân để đẩy bàn đạp ra. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Khóa gối mạnh, nhấc chậu.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "squat",
+      "chair_squat",
+      "goblet"
+    ]
+  },
+  {
+    "id": "reverse_lunge",
+    "name_vi": "Chùng chân lùi",
+    "name_en": "Reverse lunge",
+    "primary_muscles": [
+      "quads"
+    ],
+    "secondary_muscles": [
+      "glutes",
+      "core"
+    ],
+    "equipment_all": [],
+    "movement_pattern": "lunge",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "reps",
+    "per_side": true,
+    "phase_vi": [
+      "Đứng thẳng, hai chân rộng bằng hông",
+      "Lùi chân phải và hạ gối phải gần sàn, bàn chân trái bám sàn",
+      "Đẩy chân trái để trở về đứng hai chân"
+    ],
+    "mistakes_vi": "Hai chân nằm trên một đường hẹp",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "front45",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Reverse lunge. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Đứng thẳng, hai chân rộng bằng hông. RIGHT • Lùi chân phải và hạ gối phải gần sàn, bàn chân trái bám sàn. No extra poses. Do not depict these errors • Hai chân nằm trên một đường hẹp.",
+    "motion_prompt": "BetterMe • Reverse lunge. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Đứng thẳng, hai chân rộng bằng hông. At 1.5s • Lùi chân phải và hạ gối phải gần sàn, bàn chân trái bám sàn. Hold to 2s, subtle breathing. By 4s • Đẩy chân trái để trở về đứng hai chân. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Hai chân nằm trên một đường hẹp. Show only the specified side. Render opposite side separately with every left/right cue and equipment anchor exchanged.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "split_squat"
+    ]
+  },
+  {
+    "id": "split_squat",
+    "name_vi": "Squat tách chân",
+    "name_en": "Static split squat",
+    "primary_muscles": [
+      "quads"
+    ],
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "equipment_all": [],
+    "movement_pattern": "lunge",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "reps",
+    "per_side": true,
+    "phase_vi": [
+      "Đặt chân trái trước, chân phải sau, gót sau nâng",
+      "Gập cả hai gối, hạ thân giữa hai chân",
+      "Ấn chân trước và đứng lên, giữ nguyên vị trí chân"
+    ],
+    "mistakes_vi": "Đổ gối trước vào trong",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Static split squat. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Đặt chân trái trước, chân phải sau, gót sau nâng. RIGHT • Gập cả hai gối, hạ thân giữa hai chân. No extra poses. Do not depict these errors • Đổ gối trước vào trong.",
+    "motion_prompt": "BetterMe • Static split squat. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Đặt chân trái trước, chân phải sau, gót sau nâng. At 1.5s • Gập cả hai gối, hạ thân giữa hai chân. Hold to 2s, subtle breathing. By 4s • Ấn chân trước và đứng lên, giữ nguyên vị trí chân. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Đổ gối trước vào trong. Show only the specified side. Render opposite side separately with every left/right cue and equipment anchor exchanged.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "reverse_lunge"
+    ]
+  },
+  {
+    "id": "hinge",
+    "name_vi": "Gập hông không tạ",
+    "name_en": "Bodyweight hip hinge",
+    "primary_muscles": [
+      "hamstrings"
+    ],
+    "secondary_muscles": [
+      "glutes",
+      "core"
+    ],
+    "equipment_all": [],
+    "movement_pattern": "hinge",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "reps",
+    "per_side": false,
+    "phase_vi": [
+      "Đứng gối hơi mềm, tay đặt nếp hông",
+      "Đẩy hông ra sau, nghiêng thân từ khớp hông, lưng giữ đường cong tự nhiên",
+      "Ấn chân xuống và đưa hông về vị trí đứng"
+    ],
+    "mistakes_vi": "Biến thành squat, gù lưng",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Bodyweight hip hinge. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Đứng gối hơi mềm, tay đặt nếp hông. RIGHT • Đẩy hông ra sau, nghiêng thân từ khớp hông, lưng giữ đường cong tự nhiên. No extra poses. Do not depict these errors • Biến thành squat, gù lưng.",
+    "motion_prompt": "BetterMe • Bodyweight hip hinge. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Đứng gối hơi mềm, tay đặt nếp hông. At 1.5s • Đẩy hông ra sau, nghiêng thân từ khớp hông, lưng giữ đường cong tự nhiên. Hold to 2s, subtle breathing. By 4s • Ấn chân xuống và đưa hông về vị trí đứng. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Biến thành squat, gù lưng.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "db_rdl"
+    ]
+  },
+  {
+    "id": "db_rdl",
+    "name_vi": "Romanian deadlift tạ đơn",
+    "name_en": "Dumbbell Romanian deadlift",
+    "primary_muscles": [
+      "hamstrings"
+    ],
+    "secondary_muscles": [
+      "glutes",
+      "core"
+    ],
+    "equipment_all": [
+      "db"
+    ],
+    "movement_pattern": "hinge",
+    "difficulty": "intermediate",
+    "exercise_type": "main",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Đứng giữ hai tạ sát đùi, gối hơi gập",
+      "Đẩy hông ra sau và trượt tạ sát chân, dừng khi đùi sau căng vừa",
+      "Duỗi hông đứng lên, tạ theo cùng đường"
+    ],
+    "mistakes_vi": "Cố chạm sàn, ngửa lưng cuối lần",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Dumbbell Romanian deadlift. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Đứng giữ hai tạ sát đùi, gối hơi gập. RIGHT • Đẩy hông ra sau và trượt tạ sát chân, dừng khi đùi sau căng vừa. No extra poses. Do not depict these errors • Cố chạm sàn, ngửa lưng cuối lần.",
+    "motion_prompt": "BetterMe • Dumbbell Romanian deadlift. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Đứng giữ hai tạ sát đùi, gối hơi gập. At 1.5s • Đẩy hông ra sau và trượt tạ sát chân, dừng khi đùi sau căng vừa. Hold to 2s, subtle breathing. By 4s • Duỗi hông đứng lên, tạ theo cùng đường. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Cố chạm sàn, ngửa lưng cuối lần.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "hinge"
+    ]
+  },
+  {
+    "id": "bridge",
+    "name_vi": "Nâng hông trên sàn",
+    "name_en": "Glute bridge",
+    "primary_muscles": [
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "core"
+    ],
+    "equipment_all": [],
+    "movement_pattern": "bridge",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "reps",
+    "per_side": false,
+    "phase_vi": [
+      "Nằm ngửa, gối gập, hai chân đặt phẳng, tay dọc thân",
+      "Ấn chân và nâng chậu đến khi vai, hông, gối gần thẳng hàng",
+      "Hạ chậu có kiểm soát xuống thảm"
+    ],
+    "mistakes_vi": "Ưỡn lưng thay vì duỗi hông",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Glute bridge. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Nằm ngửa, gối gập, hai chân đặt phẳng, tay dọc thân. RIGHT • Ấn chân và nâng chậu đến khi vai, hông, gối gần thẳng hàng. No extra poses. Do not depict these errors • Ưỡn lưng thay vì duỗi hông.",
+    "motion_prompt": "BetterMe • Glute bridge. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Nằm ngửa, gối gập, hai chân đặt phẳng, tay dọc thân. At 1.5s • Ấn chân và nâng chậu đến khi vai, hông, gối gần thẳng hàng. Hold to 2s, subtle breathing. By 4s • Hạ chậu có kiểm soát xuống thảm. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Ưỡn lưng thay vì duỗi hông.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "hip_thrust"
+    ]
+  },
+  {
+    "id": "hip_thrust",
+    "name_vi": "Đẩy hông tựa ghế",
+    "name_en": "Bodyweight hip thrust",
+    "primary_muscles": [
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "hamstrings"
+    ],
+    "equipment_all": [
+      "bench"
+    ],
+    "movement_pattern": "bridge",
+    "difficulty": "intermediate",
+    "exercise_type": "main",
+    "logging_type": "reps",
+    "per_side": false,
+    "phase_vi": [
+      "Tựa phần dưới bả vai vào ghế cố định, gối gập, hông hạ thấp",
+      "Đạp chân, nâng hông đến khi thân gần ngang, giữ cằm nhẹ",
+      "Hạ hông quanh điểm tựa ở lưng trên"
+    ],
+    "mistakes_vi": "Ghế trượt, ưỡn thắt lưng",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Bodyweight hip thrust. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bench. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Tựa phần dưới bả vai vào ghế cố định, gối gập, hông hạ thấp. RIGHT • Đạp chân, nâng hông đến khi thân gần ngang, giữ cằm nhẹ. No extra poses. Do not depict these errors • Ghế trượt, ưỡn thắt lưng.",
+    "motion_prompt": "BetterMe • Bodyweight hip thrust. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bench. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Tựa phần dưới bả vai vào ghế cố định, gối gập, hông hạ thấp. At 1.5s • Đạp chân, nâng hông đến khi thân gần ngang, giữ cằm nhẹ. Hold to 2s, subtle breathing. By 4s • Hạ hông quanh điểm tựa ở lưng trên. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Ghế trượt, ưỡn thắt lưng.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "bridge"
+    ]
+  },
+  {
+    "id": "kickback",
+    "name_vi": "Duỗi hông đứng",
+    "name_en": "Standing hip extension",
+    "primary_muscles": [
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "hamstrings"
+    ],
+    "equipment_all": [
+      "wall"
+    ],
+    "movement_pattern": "extension",
+    "difficulty": "beginner",
+    "exercise_type": "accessory",
+    "logging_type": "reps",
+    "per_side": true,
+    "phase_vi": [
+      "Đứng tay tựa tường, trọng tâm trên chân trái",
+      "Đưa chân phải ra sau một đoạn nhỏ, chậu vẫn hướng trước",
+      "Thu chân về cạnh chân trụ"
+    ],
+    "mistakes_vi": "Nghiêng thân, xoay chậu",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Standing hip extension. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only wall. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Đứng tay tựa tường, trọng tâm trên chân trái. RIGHT • Đưa chân phải ra sau một đoạn nhỏ, chậu vẫn hướng trước. No extra poses. Do not depict these errors • Nghiêng thân, xoay chậu.",
+    "motion_prompt": "BetterMe • Standing hip extension. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only wall. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Đứng tay tựa tường, trọng tâm trên chân trái. At 1.5s • Đưa chân phải ra sau một đoạn nhỏ, chậu vẫn hướng trước. Hold to 2s, subtle breathing. By 4s • Thu chân về cạnh chân trụ. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Nghiêng thân, xoay chậu. Show only the specified side. Render opposite side separately with every left/right cue and equipment anchor exchanged.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": []
+  },
+  {
+    "id": "abduction",
+    "name_vi": "Nâng chân nằm nghiêng",
+    "name_en": "Side lying hip abduction",
+    "primary_muscles": [
+      "glute_med"
+    ],
+    "secondary_muscles": [
+      "core"
+    ],
+    "equipment_all": [],
+    "movement_pattern": "abduction",
+    "difficulty": "beginner",
+    "exercise_type": "accessory",
+    "logging_type": "reps",
+    "per_side": true,
+    "phase_vi": [
+      "Nằm nghiêng trái, chân dưới gập, chân trên duỗi thẳng",
+      "Nâng chân trên vừa phải, mũi chân hướng trước",
+      "Hạ chậm đến gần chân dưới"
+    ],
+    "mistakes_vi": "Lăn hông ngửa ra sau",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "front",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Side lying hip abduction. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at straight front, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Nằm nghiêng trái, chân dưới gập, chân trên duỗi thẳng. RIGHT • Nâng chân trên vừa phải, mũi chân hướng trước. No extra poses. Do not depict these errors • Lăn hông ngửa ra sau.",
+    "motion_prompt": "BetterMe • Side lying hip abduction. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at straight front, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Nằm nghiêng trái, chân dưới gập, chân trên duỗi thẳng. At 1.5s • Nâng chân trên vừa phải, mũi chân hướng trước. Hold to 2s, subtle breathing. By 4s • Hạ chậm đến gần chân dưới. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Lăn hông ngửa ra sau. Show only the specified side. Render opposite side separately with every left/right cue and equipment anchor exchanged.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": []
+  },
+  {
+    "id": "leg_curl",
+    "name_vi": "Cuốn chân máy ngồi",
+    "name_en": "Seated leg curl",
+    "primary_muscles": [
+      "hamstrings"
+    ],
+    "secondary_muscles": [],
+    "equipment_all": [
+      "leg_curl"
+    ],
+    "movement_pattern": "knee_flex",
+    "difficulty": "beginner",
+    "exercise_type": "accessory",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Ngồi tựa lưng, trục máy ngang gối, đệm sau cẳng chân",
+      "Gập gối kéo đệm xuống dưới ghế",
+      "Duỗi gối chậm về vị trí đầu"
+    ],
+    "mistakes_vi": "Nhấc hông khỏi ghế",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Seated leg curl. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only leg_curl. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Ngồi tựa lưng, trục máy ngang gối, đệm sau cẳng chân. RIGHT • Gập gối kéo đệm xuống dưới ghế. No extra poses. Do not depict these errors • Nhấc hông khỏi ghế.",
+    "motion_prompt": "BetterMe • Seated leg curl. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only leg_curl. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Ngồi tựa lưng, trục máy ngang gối, đệm sau cẳng chân. At 1.5s • Gập gối kéo đệm xuống dưới ghế. Hold to 2s, subtle breathing. By 4s • Duỗi gối chậm về vị trí đầu. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Nhấc hông khỏi ghế.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": []
+  },
+  {
+    "id": "leg_extension",
+    "name_vi": "Duỗi gối máy",
+    "name_en": "Leg extension",
+    "primary_muscles": [
+      "quads"
+    ],
+    "secondary_muscles": [],
+    "equipment_all": [
+      "leg_extension"
+    ],
+    "movement_pattern": "knee_ext",
+    "difficulty": "beginner",
+    "exercise_type": "accessory",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Ngồi tựa lưng, gối ngang trục, đệm trên cổ chân",
+      "Duỗi gối nâng đệm lên trong biên độ thoải mái",
+      "Hạ đệm chậm, giữ hông trên ghế"
+    ],
+    "mistakes_vi": "Đá văng tạ",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Leg extension. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only leg_extension. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Ngồi tựa lưng, gối ngang trục, đệm trên cổ chân. RIGHT • Duỗi gối nâng đệm lên trong biên độ thoải mái. No extra poses. Do not depict these errors • Đá văng tạ.",
+    "motion_prompt": "BetterMe • Leg extension. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only leg_extension. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Ngồi tựa lưng, gối ngang trục, đệm trên cổ chân. At 1.5s • Duỗi gối nâng đệm lên trong biên độ thoải mái. Hold to 2s, subtle breathing. By 4s • Hạ đệm chậm, giữ hông trên ghế. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Đá văng tạ.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": []
+  },
+  {
+    "id": "calf",
+    "name_vi": "Nhón gót",
+    "name_en": "Standing calf raise",
+    "primary_muscles": [
+      "calves"
+    ],
+    "secondary_muscles": [],
+    "equipment_all": [],
+    "movement_pattern": "calf",
+    "difficulty": "beginner",
+    "exercise_type": "accessory",
+    "logging_type": "reps",
+    "per_side": false,
+    "phase_vi": [
+      "Đứng thẳng, chân song song trên sàn phẳng",
+      "Nâng hai gót, giữ lực đều ở phần trước bàn chân",
+      "Hạ hai gót nhẹ nhàng chạm sàn"
+    ],
+    "mistakes_vi": "Nảy người, lật cổ chân",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Standing calf raise. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Đứng thẳng, chân song song trên sàn phẳng. RIGHT • Nâng hai gót, giữ lực đều ở phần trước bàn chân. No extra poses. Do not depict these errors • Nảy người, lật cổ chân.",
+    "motion_prompt": "BetterMe • Standing calf raise. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Đứng thẳng, chân song song trên sàn phẳng. At 1.5s • Nâng hai gót, giữ lực đều ở phần trước bàn chân. Hold to 2s, subtle breathing. By 4s • Hạ hai gót nhẹ nhàng chạm sàn. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Nảy người, lật cổ chân.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": []
+  },
+  {
+    "id": "wall_push",
+    "name_vi": "Chống đẩy tường",
+    "name_en": "Wall push up",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "front_delts"
+    ],
+    "equipment_all": [
+      "wall"
+    ],
+    "movement_pattern": "push",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "reps",
+    "per_side": false,
+    "phase_vi": [
+      "Tay chống tường ngang ngực, chân lùi, thân thành một đường",
+      "Gập khuỷu đưa ngực về tường, khuỷu chếch về sau",
+      "Đẩy tường để đưa toàn thân về vị trí đầu"
+    ],
+    "mistakes_vi": "Rướn cằm, võng hông",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Wall push up. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only wall. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Tay chống tường ngang ngực, chân lùi, thân thành một đường. RIGHT • Gập khuỷu đưa ngực về tường, khuỷu chếch về sau. No extra poses. Do not depict these errors • Rướn cằm, võng hông.",
+    "motion_prompt": "BetterMe • Wall push up. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only wall. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Tay chống tường ngang ngực, chân lùi, thân thành một đường. At 1.5s • Gập khuỷu đưa ngực về tường, khuỷu chếch về sau. Hold to 2s, subtle breathing. By 4s • Đẩy tường để đưa toàn thân về vị trí đầu. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Rướn cằm, võng hông.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "incline_push",
+      "pushup",
+      "floor_press",
+      "chest_press"
+    ]
+  },
+  {
+    "id": "incline_push",
+    "name_vi": "Chống đẩy tựa ghế",
+    "name_en": "Incline push up",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "front_delts"
+    ],
+    "equipment_all": [
+      "bench"
+    ],
+    "movement_pattern": "push",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "reps",
+    "per_side": false,
+    "phase_vi": [
+      "Tay chống ghế cố định, thân thẳng từ đầu tới gót",
+      "Hạ ngực gần mép ghế, khuỷu chếch về sau",
+      "Đẩy ghế và nâng thân thành một khối"
+    ],
+    "mistakes_vi": "Dùng ghế dễ trượt",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Incline push up. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bench. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Tay chống ghế cố định, thân thẳng từ đầu tới gót. RIGHT • Hạ ngực gần mép ghế, khuỷu chếch về sau. No extra poses. Do not depict these errors • Dùng ghế dễ trượt.",
+    "motion_prompt": "BetterMe • Incline push up. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bench. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Tay chống ghế cố định, thân thẳng từ đầu tới gót. At 1.5s • Hạ ngực gần mép ghế, khuỷu chếch về sau. Hold to 2s, subtle breathing. By 4s • Đẩy ghế và nâng thân thành một khối. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Dùng ghế dễ trượt.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "wall_push",
+      "pushup",
+      "floor_press",
+      "chest_press"
+    ]
+  },
+  {
+    "id": "pushup",
+    "name_vi": "Chống đẩy",
+    "name_en": "Push up",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "front_delts",
+      "core"
+    ],
+    "equipment_all": [],
+    "movement_pattern": "push",
+    "difficulty": "intermediate",
+    "exercise_type": "main",
+    "logging_type": "reps",
+    "per_side": false,
+    "phase_vi": [
+      "Chống tay rộng hơn vai nhẹ, chân duỗi, siết thân",
+      "Gập khuỷu chếch về sau để hạ ngực gần sàn",
+      "Đẩy sàn đến khi tay duỗi, hông đi cùng vai"
+    ],
+    "mistakes_vi": "Xòe khuỷu ngang vai, võng lưng",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Push up. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Chống tay rộng hơn vai nhẹ, chân duỗi, siết thân. RIGHT • Gập khuỷu chếch về sau để hạ ngực gần sàn. No extra poses. Do not depict these errors • Xòe khuỷu ngang vai, võng lưng.",
+    "motion_prompt": "BetterMe • Push up. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Chống tay rộng hơn vai nhẹ, chân duỗi, siết thân. At 1.5s • Gập khuỷu chếch về sau để hạ ngực gần sàn. Hold to 2s, subtle breathing. By 4s • Đẩy sàn đến khi tay duỗi, hông đi cùng vai. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Xòe khuỷu ngang vai, võng lưng.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "wall_push",
+      "incline_push",
+      "floor_press",
+      "chest_press"
+    ]
+  },
+  {
+    "id": "floor_press",
+    "name_vi": "Đẩy tạ nằm sàn",
+    "name_en": "Dumbbell floor press",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "front_delts"
+    ],
+    "equipment_all": [
+      "db"
+    ],
+    "movement_pattern": "push",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Nằm ngửa gối gập, mỗi tay giữ một tạ trên ngực",
+      "Hạ tạ, cẳng tay gần thẳng đứng, tay trên chạm nhẹ sàn",
+      "Đẩy tạ lên trên ngực theo cùng đường"
+    ],
+    "mistakes_vi": "Dội khuỷu xuống sàn",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "front45",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Dumbbell floor press. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Nằm ngửa gối gập, mỗi tay giữ một tạ trên ngực. RIGHT • Hạ tạ, cẳng tay gần thẳng đứng, tay trên chạm nhẹ sàn. No extra poses. Do not depict these errors • Dội khuỷu xuống sàn.",
+    "motion_prompt": "BetterMe • Dumbbell floor press. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Nằm ngửa gối gập, mỗi tay giữ một tạ trên ngực. At 1.5s • Hạ tạ, cẳng tay gần thẳng đứng, tay trên chạm nhẹ sàn. Hold to 2s, subtle breathing. By 4s • Đẩy tạ lên trên ngực theo cùng đường. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Dội khuỷu xuống sàn.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "wall_push",
+      "incline_push",
+      "pushup",
+      "chest_press"
+    ]
+  },
+  {
+    "id": "incline_press",
+    "name_vi": "Đẩy ngực trên ghế dốc",
+    "name_en": "Low incline dumbbell press",
+    "primary_muscles": [
+      "upper_chest"
+    ],
+    "secondary_muscles": [
+      "chest",
+      "triceps",
+      "front_delts"
+    ],
+    "equipment_all": [
+      "db",
+      "incline_bench"
+    ],
+    "movement_pattern": "push",
+    "difficulty": "intermediate",
+    "exercise_type": "main",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Tựa ghế dốc thấp, chân bám sàn, hai tạ trên ngực trên",
+      "Hạ tạ về hai bên ngực trên, cổ tay trên khuỷu",
+      "Đẩy hai tạ lên, giữ bả vai ổn định trên ghế"
+    ],
+    "mistakes_vi": "Ưỡn lưng quá mức, va hai tạ",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "front45",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Low incline dumbbell press. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db,incline_bench. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Tựa ghế dốc thấp, chân bám sàn, hai tạ trên ngực trên. RIGHT • Hạ tạ về hai bên ngực trên, cổ tay trên khuỷu. No extra poses. Do not depict these errors • Ưỡn lưng quá mức, va hai tạ.",
+    "motion_prompt": "BetterMe • Low incline dumbbell press. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db,incline_bench. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Tựa ghế dốc thấp, chân bám sàn, hai tạ trên ngực trên. At 1.5s • Hạ tạ về hai bên ngực trên, cổ tay trên khuỷu. Hold to 2s, subtle breathing. By 4s • Đẩy hai tạ lên, giữ bả vai ổn định trên ghế. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Ưỡn lưng quá mức, va hai tạ.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": []
+  },
+  {
+    "id": "chest_press",
+    "name_vi": "Đẩy ngực máy",
+    "name_en": "Machine chest press",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "front_delts"
+    ],
+    "equipment_all": [
+      "chest_machine"
+    ],
+    "movement_pattern": "push",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Ngồi tựa lưng, tay cầm ngang ngực, khuỷu gập",
+      "Đẩy tay cầm ra trước, cổ tay thẳng",
+      "Thu tay theo quỹ đạo máy trong tầm thoải mái"
+    ],
+    "mistakes_vi": "Rướn vai khỏi đệm",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Machine chest press. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only chest_machine. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Ngồi tựa lưng, tay cầm ngang ngực, khuỷu gập. RIGHT • Đẩy tay cầm ra trước, cổ tay thẳng. No extra poses. Do not depict these errors • Rướn vai khỏi đệm.",
+    "motion_prompt": "BetterMe • Machine chest press. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only chest_machine. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Ngồi tựa lưng, tay cầm ngang ngực, khuỷu gập. At 1.5s • Đẩy tay cầm ra trước, cổ tay thẳng. Hold to 2s, subtle breathing. By 4s • Thu tay theo quỹ đạo máy trong tầm thoải mái. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Rướn vai khỏi đệm.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "wall_push",
+      "incline_push",
+      "pushup",
+      "floor_press"
+    ]
+  },
+  {
+    "id": "db_press",
+    "name_vi": "Đẩy vai tạ đơn ngồi",
+    "name_en": "Seated dumbbell shoulder press",
+    "primary_muscles": [
+      "front_delts"
+    ],
+    "secondary_muscles": [
+      "side_delts",
+      "triceps"
+    ],
+    "equipment_all": [
+      "db",
+      "bench"
+    ],
+    "movement_pattern": "overhead",
+    "difficulty": "intermediate",
+    "exercise_type": "main",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Ngồi vững, tạ ngang vai, khuỷu chếch trước",
+      "Đẩy tạ lên cao trong tầm thoải mái, giữ sườn ổn định",
+      "Hạ hai tạ về ngang vai"
+    ],
+    "mistakes_vi": "Ngửa lưng để đẩy tạ",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "front45",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Seated dumbbell shoulder press. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db,bench. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Ngồi vững, tạ ngang vai, khuỷu chếch trước. RIGHT • Đẩy tạ lên cao trong tầm thoải mái, giữ sườn ổn định. No extra poses. Do not depict these errors • Ngửa lưng để đẩy tạ.",
+    "motion_prompt": "BetterMe • Seated dumbbell shoulder press. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db,bench. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Ngồi vững, tạ ngang vai, khuỷu chếch trước. At 1.5s • Đẩy tạ lên cao trong tầm thoải mái, giữ sườn ổn định. Hold to 2s, subtle breathing. By 4s • Hạ hai tạ về ngang vai. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Ngửa lưng để đẩy tạ.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": []
+  },
+  {
+    "id": "lateral",
+    "name_vi": "Nâng vai ngang tạ đơn",
+    "name_en": "Dumbbell lateral raise",
+    "primary_muscles": [
+      "side_delts"
+    ],
+    "secondary_muscles": [
+      "upper_traps"
+    ],
+    "equipment_all": [
+      "db"
+    ],
+    "movement_pattern": "raise",
+    "difficulty": "beginner",
+    "exercise_type": "accessory",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Đứng thẳng, mỗi tay giữ một tạ sát đùi, khuỷu hơi mềm",
+      "Nâng cánh tay chếch trước thân đến gần ngang vai, ngón cái trung tính",
+      "Hạ theo cung cũ, giữ thân yên"
+    ],
+    "mistakes_vi": "Vung hông, nhún vai để lấy đà",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "front",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Dumbbell lateral raise. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at straight front, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Đứng thẳng, mỗi tay giữ một tạ sát đùi, khuỷu hơi mềm. RIGHT • Nâng cánh tay chếch trước thân đến gần ngang vai, ngón cái trung tính. No extra poses. Do not depict these errors • Vung hông, nhún vai để lấy đà.",
+    "motion_prompt": "BetterMe • Dumbbell lateral raise. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at straight front, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Đứng thẳng, mỗi tay giữ một tạ sát đùi, khuỷu hơi mềm. At 1.5s • Nâng cánh tay chếch trước thân đến gần ngang vai, ngón cái trung tính. Hold to 2s, subtle breathing. By 4s • Hạ theo cung cũ, giữ thân yên. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Vung hông, nhún vai để lấy đà.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "cable_lateral",
+      "band_lateral"
+    ]
+  },
+  {
+    "id": "cable_lateral",
+    "name_vi": "Nâng vai ngang cáp",
+    "name_en": "Single arm low cable lateral raise",
+    "primary_muscles": [
+      "side_delts"
+    ],
+    "secondary_muscles": [
+      "upper_traps"
+    ],
+    "equipment_all": [
+      "cable"
+    ],
+    "movement_pattern": "raise",
+    "difficulty": "intermediate",
+    "exercise_type": "accessory",
+    "logging_type": "kg_reps",
+    "per_side": true,
+    "phase_vi": [
+      "Đứng bên phải ròng rọc thấp, tay phải giữ tay cầm trước đùi, dây chạy trước thân",
+      "Nâng tay phải sang phải hơi chếch trước đến gần ngang vai",
+      "Hạ tay theo cung cũ, dây luôn căng"
+    ],
+    "mistakes_vi": "Kéo lệch người, gập khuỷu quá nhiều",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "front",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Single arm low cable lateral raise. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at straight front, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only cable. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Đứng bên phải ròng rọc thấp, tay phải giữ tay cầm trước đùi, dây chạy trước thân. RIGHT • Nâng tay phải sang phải hơi chếch trước đến gần ngang vai. No extra poses. Do not depict these errors • Kéo lệch người, gập khuỷu quá nhiều.",
+    "motion_prompt": "BetterMe • Single arm low cable lateral raise. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at straight front, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only cable. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Đứng bên phải ròng rọc thấp, tay phải giữ tay cầm trước đùi, dây chạy trước thân. At 1.5s • Nâng tay phải sang phải hơi chếch trước đến gần ngang vai. Hold to 2s, subtle breathing. By 4s • Hạ tay theo cung cũ, dây luôn căng. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Kéo lệch người, gập khuỷu quá nhiều. Show only the specified side. Render opposite side separately with every left/right cue and equipment anchor exchanged.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "lateral",
+      "band_lateral"
+    ]
+  },
+  {
+    "id": "band_lateral",
+    "name_vi": "Nâng vai ngang dây đàn hồi",
+    "name_en": "Band lateral raise",
+    "primary_muscles": [
+      "side_delts"
+    ],
+    "secondary_muscles": [
+      "upper_traps"
+    ],
+    "equipment_all": [
+      "band"
+    ],
+    "movement_pattern": "raise",
+    "difficulty": "beginner",
+    "exercise_type": "accessory",
+    "logging_type": "reps",
+    "per_side": false,
+    "phase_vi": [
+      "Đứng lên giữa dây dài nguyên vẹn, hai tay giữ hai đầu dây",
+      "Nâng tay sang hai bên hơi chếch trước đến độ cao thoải mái",
+      "Hạ chậm, giữ dây dưới hai chân"
+    ],
+    "mistakes_vi": "Buông tay khi dây còn căng",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "front",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Band lateral raise. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at straight front, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only band. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Đứng lên giữa dây dài nguyên vẹn, hai tay giữ hai đầu dây. RIGHT • Nâng tay sang hai bên hơi chếch trước đến độ cao thoải mái. No extra poses. Do not depict these errors • Buông tay khi dây còn căng.",
+    "motion_prompt": "BetterMe • Band lateral raise. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at straight front, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only band. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Đứng lên giữa dây dài nguyên vẹn, hai tay giữ hai đầu dây. At 1.5s • Nâng tay sang hai bên hơi chếch trước đến độ cao thoải mái. Hold to 2s, subtle breathing. By 4s • Hạ chậm, giữ dây dưới hai chân. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Buông tay khi dây còn căng.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "lateral",
+      "cable_lateral"
+    ]
+  },
+  {
+    "id": "rear_fly",
+    "name_vi": "Dang tay vai sau tựa ghế",
+    "name_en": "Chest supported reverse fly",
+    "primary_muscles": [
+      "rear_delts"
+    ],
+    "secondary_muscles": [
+      "mid_back"
+    ],
+    "equipment_all": [
+      "db",
+      "incline_bench"
+    ],
+    "movement_pattern": "rear",
+    "difficulty": "intermediate",
+    "exercise_type": "accessory",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Nằm sấp ngực tựa ghế dốc, chân vững, hai tay cầm tạ thả xuống",
+      "Dang hai cánh tay ra ngoài, khuỷu hơi mềm, dừng gần mặt phẳng thân",
+      "Khép tay chậm về dưới vai"
+    ],
+    "mistakes_vi": "Nhấc ngực, biến thành kéo khuỷu",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "rear45",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Chest supported reverse fly. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at rear three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db,incline_bench. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Nằm sấp ngực tựa ghế dốc, chân vững, hai tay cầm tạ thả xuống. RIGHT • Dang hai cánh tay ra ngoài, khuỷu hơi mềm, dừng gần mặt phẳng thân. No extra poses. Do not depict these errors • Nhấc ngực, biến thành kéo khuỷu.",
+    "motion_prompt": "BetterMe • Chest supported reverse fly. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at rear three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db,incline_bench. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Nằm sấp ngực tựa ghế dốc, chân vững, hai tay cầm tạ thả xuống. At 1.5s • Dang hai cánh tay ra ngoài, khuỷu hơi mềm, dừng gần mặt phẳng thân. Hold to 2s, subtle breathing. By 4s • Khép tay chậm về dưới vai. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Nhấc ngực, biến thành kéo khuỷu.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "reverse_machine"
+    ]
+  },
+  {
+    "id": "reverse_machine",
+    "name_vi": "Mở vai sau máy",
+    "name_en": "Reverse pec deck",
+    "primary_muscles": [
+      "rear_delts"
+    ],
+    "secondary_muscles": [
+      "mid_back"
+    ],
+    "equipment_all": [
+      "pec_deck"
+    ],
+    "movement_pattern": "rear",
+    "difficulty": "beginner",
+    "exercise_type": "accessory",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Ngồi hướng mặt vào máy, ngực trên đệm, hai tay vươn trước ngang vai",
+      "Mở tay ra hai bên đến ngang thân, khuỷu giữ hơi mềm",
+      "Khép tay theo đường máy"
+    ],
+    "mistakes_vi": "Giật người rời đệm",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "rear45",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Reverse pec deck. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at rear three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only pec_deck. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Ngồi hướng mặt vào máy, ngực trên đệm, hai tay vươn trước ngang vai. RIGHT • Mở tay ra hai bên đến ngang thân, khuỷu giữ hơi mềm. No extra poses. Do not depict these errors • Giật người rời đệm.",
+    "motion_prompt": "BetterMe • Reverse pec deck. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at rear three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only pec_deck. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Ngồi hướng mặt vào máy, ngực trên đệm, hai tay vươn trước ngang vai. At 1.5s • Mở tay ra hai bên đến ngang thân, khuỷu giữ hơi mềm. Hold to 2s, subtle breathing. By 4s • Khép tay theo đường máy. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Giật người rời đệm.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "rear_fly"
+    ]
+  },
+  {
+    "id": "prone_w",
+    "name_vi": "Nâng tay chữ W nằm sấp",
+    "name_en": "Prone W raise",
+    "primary_muscles": [
+      "mid_back"
+    ],
+    "secondary_muscles": [
+      "rear_delts"
+    ],
+    "equipment_all": [],
+    "movement_pattern": "scapular",
+    "difficulty": "beginner",
+    "exercise_type": "accessory",
+    "logging_type": "reps",
+    "per_side": false,
+    "phase_vi": [
+      "Nằm sấp, cổ thẳng, hai tay tạo chữ W, ngón cái hướng lên",
+      "Nâng nhẹ tay và khuỷu khỏi sàn, kéo bả vai nhẹ về sau",
+      "Hạ tay, giữ ngực và chậu ổn định"
+    ],
+    "mistakes_vi": "Ngửa cổ và ưỡn lưng",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "rear45",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Prone W raise. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at rear three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Nằm sấp, cổ thẳng, hai tay tạo chữ W, ngón cái hướng lên. RIGHT • Nâng nhẹ tay và khuỷu khỏi sàn, kéo bả vai nhẹ về sau. No extra poses. Do not depict these errors • Ngửa cổ và ưỡn lưng.",
+    "motion_prompt": "BetterMe • Prone W raise. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at rear three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Nằm sấp, cổ thẳng, hai tay tạo chữ W, ngón cái hướng lên. At 1.5s • Nâng nhẹ tay và khuỷu khỏi sàn, kéo bả vai nhẹ về sau. Hold to 2s, subtle breathing. By 4s • Hạ tay, giữ ngực và chậu ổn định. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Ngửa cổ và ưỡn lưng.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": []
+  },
+  {
+    "id": "db_row",
+    "name_vi": "Kéo tạ đơn một tay",
+    "name_en": "Supported one arm dumbbell row",
+    "primary_muscles": [
+      "lats"
+    ],
+    "secondary_muscles": [
+      "mid_back",
+      "biceps"
+    ],
+    "equipment_all": [
+      "db",
+      "bench"
+    ],
+    "movement_pattern": "row",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "kg_reps",
+    "per_side": true,
+    "phase_vi": [
+      "Tay trái tựa ghế chắc, chân bám sàn, gập hông, tay phải cầm tạ thả thẳng",
+      "Kéo khuỷu phải về hông, giữ vai và chậu cân bằng",
+      "Hạ tạ dưới vai có kiểm soát"
+    ],
+    "mistakes_vi": "Vặn thân để nâng tạ",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "rear45",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Supported one arm dumbbell row. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at rear three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db,bench. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Tay trái tựa ghế chắc, chân bám sàn, gập hông, tay phải cầm tạ thả thẳng. RIGHT • Kéo khuỷu phải về hông, giữ vai và chậu cân bằng. No extra poses. Do not depict these errors • Vặn thân để nâng tạ.",
+    "motion_prompt": "BetterMe • Supported one arm dumbbell row. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at rear three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db,bench. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Tay trái tựa ghế chắc, chân bám sàn, gập hông, tay phải cầm tạ thả thẳng. At 1.5s • Kéo khuỷu phải về hông, giữ vai và chậu cân bằng. Hold to 2s, subtle breathing. By 4s • Hạ tạ dưới vai có kiểm soát. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Vặn thân để nâng tạ. Show only the specified side. Render opposite side separately with every left/right cue and equipment anchor exchanged.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": []
+  },
+  {
+    "id": "cable_row",
+    "name_vi": "Kéo cáp ngồi",
+    "name_en": "Seated cable row",
+    "primary_muscles": [
+      "mid_back"
+    ],
+    "secondary_muscles": [
+      "lats",
+      "biceps"
+    ],
+    "equipment_all": [
+      "row_station"
+    ],
+    "movement_pattern": "row",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Ngồi chân tựa bàn đạp, hai tay duỗi giữ tay cầm, thân cao",
+      "Kéo tay cầm về bụng trên, khuỷu đi sát hai bên",
+      "Duỗi tay về trước, thân vẫn ổn định"
+    ],
+    "mistakes_vi": "Ngả người để giật cáp",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Seated cable row. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only row_station. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Ngồi chân tựa bàn đạp, hai tay duỗi giữ tay cầm, thân cao. RIGHT • Kéo tay cầm về bụng trên, khuỷu đi sát hai bên. No extra poses. Do not depict these errors • Ngả người để giật cáp.",
+    "motion_prompt": "BetterMe • Seated cable row. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only row_station. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Ngồi chân tựa bàn đạp, hai tay duỗi giữ tay cầm, thân cao. At 1.5s • Kéo tay cầm về bụng trên, khuỷu đi sát hai bên. Hold to 2s, subtle breathing. By 4s • Duỗi tay về trước, thân vẫn ổn định. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Ngả người để giật cáp.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "band_row"
+    ]
+  },
+  {
+    "id": "band_row",
+    "name_vi": "Kéo dây ngang",
+    "name_en": "Standing band row",
+    "primary_muscles": [
+      "mid_back"
+    ],
+    "secondary_muscles": [
+      "lats",
+      "biceps"
+    ],
+    "equipment_all": [
+      "band",
+      "anchor"
+    ],
+    "movement_pattern": "row",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "reps",
+    "per_side": false,
+    "phase_vi": [
+      "Dây gắn điểm neo chắc ngang ngực, hai tay giữ dây, chân đứng vững",
+      "Kéo khuỷu ra sau, đưa tay về hai bên sườn",
+      "Duỗi tay chậm về trước, dây còn căng"
+    ],
+    "mistakes_vi": "Dùng điểm neo lỏng",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Standing band row. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only band,anchor. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Dây gắn điểm neo chắc ngang ngực, hai tay giữ dây, chân đứng vững. RIGHT • Kéo khuỷu ra sau, đưa tay về hai bên sườn. No extra poses. Do not depict these errors • Dùng điểm neo lỏng.",
+    "motion_prompt": "BetterMe • Standing band row. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only band,anchor. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Dây gắn điểm neo chắc ngang ngực, hai tay giữ dây, chân đứng vững. At 1.5s • Kéo khuỷu ra sau, đưa tay về hai bên sườn. Hold to 2s, subtle breathing. By 4s • Duỗi tay chậm về trước, dây còn căng. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Dùng điểm neo lỏng.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "cable_row"
+    ]
+  },
+  {
+    "id": "pulldown",
+    "name_vi": "Kéo xô trước ngực",
+    "name_en": "Lat pulldown",
+    "primary_muscles": [
+      "lats"
+    ],
+    "secondary_muscles": [
+      "biceps",
+      "mid_back"
+    ],
+    "equipment_all": [
+      "pulldown"
+    ],
+    "movement_pattern": "vertical",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Ngồi đùi dưới đệm, giữ thanh phía trên đầu, thân hơi nghiêng sau",
+      "Kéo khuỷu xuống hai bên, thanh về phía ngực trên",
+      "Đưa thanh lên cao có kiểm soát"
+    ],
+    "mistakes_vi": "Kéo sau gáy, ngả người quá xa",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "front45",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Lat pulldown. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only pulldown. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Ngồi đùi dưới đệm, giữ thanh phía trên đầu, thân hơi nghiêng sau. RIGHT • Kéo khuỷu xuống hai bên, thanh về phía ngực trên. No extra poses. Do not depict these errors • Kéo sau gáy, ngả người quá xa.",
+    "motion_prompt": "BetterMe • Lat pulldown. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only pulldown. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Ngồi đùi dưới đệm, giữ thanh phía trên đầu, thân hơi nghiêng sau. At 1.5s • Kéo khuỷu xuống hai bên, thanh về phía ngực trên. Hold to 2s, subtle breathing. By 4s • Đưa thanh lên cao có kiểm soát. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Kéo sau gáy, ngả người quá xa.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "band_pull"
+    ]
+  },
+  {
+    "id": "band_pull",
+    "name_vi": "Kéo xô dây quỳ",
+    "name_en": "Kneeling band pulldown",
+    "primary_muscles": [
+      "lats"
+    ],
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "equipment_all": [
+      "band",
+      "high_anchor"
+    ],
+    "movement_pattern": "vertical",
+    "difficulty": "beginner",
+    "exercise_type": "main",
+    "logging_type": "reps",
+    "per_side": false,
+    "phase_vi": [
+      "Quỳ đối diện điểm neo cao chắc chắn, hai tay giữ dây trên đầu",
+      "Kéo hai khuỷu xuống cạnh sườn, giữ thân ổn định",
+      "Duỗi tay lên theo lực dây có kiểm soát"
+    ],
+    "mistakes_vi": "Giật dây, dùng neo không chắc",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "front45",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Kneeling band pulldown. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only band,high_anchor. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Quỳ đối diện điểm neo cao chắc chắn, hai tay giữ dây trên đầu. RIGHT • Kéo hai khuỷu xuống cạnh sườn, giữ thân ổn định. No extra poses. Do not depict these errors • Giật dây, dùng neo không chắc.",
+    "motion_prompt": "BetterMe • Kneeling band pulldown. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only band,high_anchor. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Quỳ đối diện điểm neo cao chắc chắn, hai tay giữ dây trên đầu. At 1.5s • Kéo hai khuỷu xuống cạnh sườn, giữ thân ổn định. Hold to 2s, subtle breathing. By 4s • Duỗi tay lên theo lực dây có kiểm soát. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Giật dây, dùng neo không chắc.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "pulldown"
+    ]
+  },
+  {
+    "id": "curl",
+    "name_vi": "Cuốn tay trước tạ đơn",
+    "name_en": "Dumbbell biceps curl",
+    "primary_muscles": [
+      "biceps"
+    ],
+    "secondary_muscles": [
+      "forearms"
+    ],
+    "equipment_all": [
+      "db"
+    ],
+    "movement_pattern": "curl",
+    "difficulty": "beginner",
+    "exercise_type": "accessory",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Đứng thẳng, hai tay giữ tạ cạnh thân, lòng bàn tay hướng trước",
+      "Gập khuỷu đưa tạ lên gần vai, cánh tay trên giữ yên",
+      "Duỗi khuỷu chậm về cạnh thân"
+    ],
+    "mistakes_vi": "Đung đưa người",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "front45",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Dumbbell biceps curl. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Đứng thẳng, hai tay giữ tạ cạnh thân, lòng bàn tay hướng trước. RIGHT • Gập khuỷu đưa tạ lên gần vai, cánh tay trên giữ yên. No extra poses. Do not depict these errors • Đung đưa người.",
+    "motion_prompt": "BetterMe • Dumbbell biceps curl. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Đứng thẳng, hai tay giữ tạ cạnh thân, lòng bàn tay hướng trước. At 1.5s • Gập khuỷu đưa tạ lên gần vai, cánh tay trên giữ yên. Hold to 2s, subtle breathing. By 4s • Duỗi khuỷu chậm về cạnh thân. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Đung đưa người.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "hammer"
+    ]
+  },
+  {
+    "id": "hammer",
+    "name_vi": "Cuốn tạ tay trung tính",
+    "name_en": "Hammer curl",
+    "primary_muscles": [
+      "biceps"
+    ],
+    "secondary_muscles": [
+      "forearms"
+    ],
+    "equipment_all": [
+      "db"
+    ],
+    "movement_pattern": "curl",
+    "difficulty": "beginner",
+    "exercise_type": "accessory",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Đứng cầm hai tạ, lòng bàn tay hướng vào nhau",
+      "Gập hai khuỷu, giữ ngón cái hướng lên",
+      "Hạ chậm về điểm đầu"
+    ],
+    "mistakes_vi": "Bẻ cổ tay, vung vai",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Hammer curl. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Đứng cầm hai tạ, lòng bàn tay hướng vào nhau. RIGHT • Gập hai khuỷu, giữ ngón cái hướng lên. No extra poses. Do not depict these errors • Bẻ cổ tay, vung vai.",
+    "motion_prompt": "BetterMe • Hammer curl. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only db. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Đứng cầm hai tạ, lòng bàn tay hướng vào nhau. At 1.5s • Gập hai khuỷu, giữ ngón cái hướng lên. Hold to 2s, subtle breathing. By 4s • Hạ chậm về điểm đầu. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Bẻ cổ tay, vung vai.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "curl"
+    ]
+  },
+  {
+    "id": "pushdown",
+    "name_vi": "Duỗi tay sau cáp",
+    "name_en": "Rope triceps pushdown",
+    "primary_muscles": [
+      "triceps"
+    ],
+    "secondary_muscles": [],
+    "equipment_all": [
+      "cable",
+      "rope"
+    ],
+    "movement_pattern": "triceps",
+    "difficulty": "beginner",
+    "exercise_type": "accessory",
+    "logging_type": "kg_reps",
+    "per_side": false,
+    "phase_vi": [
+      "Đứng trước cáp cao, giữ dây thừng, khuỷu gập sát thân",
+      "Duỗi hai khuỷu đưa hai đầu dây xuống cạnh đùi",
+      "Gập khuỷu có kiểm soát, tay trên đứng yên"
+    ],
+    "mistakes_vi": "Dùng thân đè dây",
+    "breathing_vi": "Thở ra khi dùng sức, hít vào khi trở về. Không nín thở.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Rope triceps pushdown. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only cable,rope. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Đứng trước cáp cao, giữ dây thừng, khuỷu gập sát thân. RIGHT • Duỗi hai khuỷu đưa hai đầu dây xuống cạnh đùi. No extra poses. Do not depict these errors • Dùng thân đè dây.",
+    "motion_prompt": "BetterMe • Rope triceps pushdown. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only cable,rope. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Đứng trước cáp cao, giữ dây thừng, khuỷu gập sát thân. At 1.5s • Duỗi hai khuỷu đưa hai đầu dây xuống cạnh đùi. Hold to 2s, subtle breathing. By 4s • Gập khuỷu có kiểm soát, tay trên đứng yên. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Dùng thân đè dây.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": []
+  },
+  {
+    "id": "plank",
+    "name_vi": "Plank cẳng tay",
+    "name_en": "Forearm plank",
+    "primary_muscles": [
+      "core"
+    ],
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "equipment_all": [],
+    "movement_pattern": "brace",
+    "difficulty": "beginner",
+    "exercise_type": "core",
+    "logging_type": "seconds",
+    "per_side": false,
+    "phase_vi": [
+      "Tựa cẳng tay, khuỷu dưới vai, gối chạm sàn, mũi chân chống",
+      "Nâng gối, giữ đầu vai hông gót thành đường thẳng, thở đều",
+      "Hạ hai gối nhẹ nhàng trước khi thả lỏng"
+    ],
+    "mistakes_vi": "Võng lưng, nín thở",
+    "breathing_vi": "Thở đều suốt động tác.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1,
+      5,
+      6
+    ],
+    "illustration_prompt": "BetterMe • Forearm plank. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Tựa cẳng tay, khuỷu dưới vai, gối chạm sàn, mũi chân chống. RIGHT • Nâng gối, giữ đầu vai hông gót thành đường thẳng, thở đều. No extra poses. Do not depict these errors • Võng lưng, nín thở.",
+    "motion_prompt": "BetterMe • Forearm plank. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 6s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Tựa cẳng tay, khuỷu dưới vai, gối chạm sàn, mũi chân chống. At 1s • Nâng gối, giữ đầu vai hông gót thành đường thẳng, thở đều. Hold to 5s, subtle breathing. By 6s • Hạ hai gối nhẹ nhàng trước khi thả lỏng. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Võng lưng, nín thở.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "dead_bug",
+      "bird_dog"
+    ]
+  },
+  {
+    "id": "dead_bug",
+    "name_vi": "Duỗi tay chân đối bên",
+    "name_en": "Dead bug",
+    "primary_muscles": [
+      "core"
+    ],
+    "secondary_muscles": [],
+    "equipment_all": [],
+    "movement_pattern": "brace",
+    "difficulty": "beginner",
+    "exercise_type": "core",
+    "logging_type": "reps",
+    "per_side": true,
+    "phase_vi": [
+      "Nằm ngửa, tay hướng lên, hông và gối gập vuông góc",
+      "Vươn tay trái qua đầu và duỗi chân phải thấp dần trong tầm kiểm soát",
+      "Thu về vị trí đầu, giữ chậu yên"
+    ],
+    "mistakes_vi": "Lưng dưới nhấc mạnh khỏi thảm",
+    "breathing_vi": "Thở đều suốt động tác.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Dead bug. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Nằm ngửa, tay hướng lên, hông và gối gập vuông góc. RIGHT • Vươn tay trái qua đầu và duỗi chân phải thấp dần trong tầm kiểm soát. No extra poses. Do not depict these errors • Lưng dưới nhấc mạnh khỏi thảm.",
+    "motion_prompt": "BetterMe • Dead bug. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Nằm ngửa, tay hướng lên, hông và gối gập vuông góc. At 1.5s • Vươn tay trái qua đầu và duỗi chân phải thấp dần trong tầm kiểm soát. Hold to 2s, subtle breathing. By 4s • Thu về vị trí đầu, giữ chậu yên. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Lưng dưới nhấc mạnh khỏi thảm. Show only the specified side. Render opposite side separately with every left/right cue and equipment anchor exchanged.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "plank",
+      "bird_dog"
+    ]
+  },
+  {
+    "id": "bird_dog",
+    "name_vi": "Duỗi đối bên bốn điểm",
+    "name_en": "Bird dog",
+    "primary_muscles": [
+      "core"
+    ],
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "equipment_all": [],
+    "movement_pattern": "brace",
+    "difficulty": "beginner",
+    "exercise_type": "core",
+    "logging_type": "reps",
+    "per_side": true,
+    "phase_vi": [
+      "Chống tay dưới vai và gối dưới hông",
+      "Vươn tay trái trước và chân phải sau đến ngang thân",
+      "Thu tay và chân về sàn cùng lúc"
+    ],
+    "mistakes_vi": "Xoay chậu, đá chân quá cao",
+    "breathing_vi": "Thở đều suốt động tác.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      1.5,
+      2,
+      4
+    ],
+    "illustration_prompt": "BetterMe • Bird dog. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Chống tay dưới vai và gối dưới hông. RIGHT • Vươn tay trái trước và chân phải sau đến ngang thân. No extra poses. Do not depict these errors • Xoay chậu, đá chân quá cao.",
+    "motion_prompt": "BetterMe • Bird dog. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 4s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Chống tay dưới vai và gối dưới hông. At 1.5s • Vươn tay trái trước và chân phải sau đến ngang thân. Hold to 2s, subtle breathing. By 4s • Thu tay và chân về sàn cùng lúc. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Xoay chậu, đá chân quá cao. Show only the specified side. Render opposite side separately with every left/right cue and equipment anchor exchanged.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "plank",
+      "dead_bug"
+    ]
+  },
+  {
+    "id": "walk",
+    "name_vi": "Đi bộ tại chỗ",
+    "name_en": "March in place",
+    "primary_muscles": [
+      "cardio"
+    ],
+    "secondary_muscles": [
+      "calves",
+      "quads"
+    ],
+    "equipment_all": [],
+    "movement_pattern": "cardio",
+    "difficulty": "beginner",
+    "exercise_type": "cardio",
+    "logging_type": "minutes",
+    "per_side": false,
+    "phase_vi": [
+      "Đứng thẳng, hai chân dưới hông",
+      "Nhấc gối phải vừa phải, tay trái đưa trước",
+      "Đặt chân phải xuống rồi đổi chân, trở lại nhịp đầu"
+    ],
+    "mistakes_vi": "Dậm mạnh, nín thở",
+    "breathing_vi": "Thở đều suốt động tác.",
+    "camera": "front45",
+    "keyframes_seconds": [
+      0,
+      0.5,
+      0.5,
+      1
+    ],
+    "illustration_prompt": "BetterMe • March in place. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Đứng thẳng, hai chân dưới hông. RIGHT • Nhấc gối phải vừa phải, tay trái đưa trước. No extra poses. Do not depict these errors • Dậm mạnh, nín thở.",
+    "motion_prompt": "BetterMe • March in place. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at front three-quarter, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 1s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Đứng thẳng, hai chân dưới hông. At 0.5s • Nhấc gối phải vừa phải, tay trái đưa trước. Continuous movement, no pause. By 1s • Đặt chân phải xuống rồi đổi chân, trở lại nhịp đầu. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Dậm mạnh, nín thở.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "cycle"
+    ]
+  },
+  {
+    "id": "cycle",
+    "name_vi": "Đạp xe tại chỗ",
+    "name_en": "Stationary cycling",
+    "primary_muscles": [
+      "cardio"
+    ],
+    "secondary_muscles": [
+      "quads",
+      "glutes"
+    ],
+    "equipment_all": [
+      "bike"
+    ],
+    "movement_pattern": "cardio",
+    "difficulty": "beginner",
+    "exercise_type": "cardio",
+    "logging_type": "minutes",
+    "per_side": false,
+    "phase_vi": [
+      "Ngồi xe cố định, chân phải ở điểm cao, tay tựa nhẹ ghi đông",
+      "Đạp chân phải xuống, gối vẫn hơi gập ở điểm thấp",
+      "Đạp tiếp nửa vòng để chân phải về điểm cao"
+    ],
+    "mistakes_vi": "Lắc chậu, duỗi cứng gối",
+    "breathing_vi": "Thở đều suốt động tác.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      0.5,
+      0.5,
+      1
+    ],
+    "illustration_prompt": "BetterMe • Stationary cycling. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bike. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Ngồi xe cố định, chân phải ở điểm cao, tay tựa nhẹ ghi đông. RIGHT • Đạp chân phải xuống, gối vẫn hơi gập ở điểm thấp. No extra poses. Do not depict these errors • Lắc chậu, duỗi cứng gối.",
+    "motion_prompt": "BetterMe • Stationary cycling. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bike. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 1s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Ngồi xe cố định, chân phải ở điểm cao, tay tựa nhẹ ghi đông. At 0.5s • Đạp chân phải xuống, gối vẫn hơi gập ở điểm thấp. Continuous movement, no pause. By 1s • Đạp tiếp nửa vòng để chân phải về điểm cao. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Lắc chậu, duỗi cứng gối.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": [
+      "walk"
+    ]
+  },
+  {
+    "id": "cat_cow",
+    "name_vi": "Cuộn và mở lưng nhẹ",
+    "name_en": "Cat cow",
+    "primary_muscles": [
+      "mobility"
+    ],
+    "secondary_muscles": [
+      "core"
+    ],
+    "equipment_all": [],
+    "movement_pattern": "mobility",
+    "difficulty": "beginner",
+    "exercise_type": "mobility",
+    "logging_type": "reps",
+    "per_side": false,
+    "phase_vi": [
+      "Chống bốn điểm, vai trên tay, hông trên gối, lưng trung tính",
+      "Thở ra cuộn lưng nhẹ, đầu đi theo cột sống",
+      "Hít vào mở ngực nhẹ rồi về trung tính"
+    ],
+    "mistakes_vi": "Ép cổ quá tầm",
+    "breathing_vi": "Thở đều suốt động tác.",
+    "camera": "side",
+    "keyframes_seconds": [
+      0,
+      3,
+      3,
+      6
+    ],
+    "illustration_prompt": "BetterMe • Cat cow. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Render ONE landscape 3:2 plate, two equal columns, same athlete at identical scale and camera. LEFT • Chống bốn điểm, vai trên tay, hông trên gối, lưng trung tính. RIGHT • Thở ra cuộn lưng nhẹ, đầu đi theo cột sống. No extra poses. Do not depict these errors • Ép cổ quá tầm.",
+    "motion_prompt": "BetterMe • Cat cow. Original fitness education render, realistic stylized 3D adult athlete, charcoal training top, red shorts over graphite leggings, white trainers. Neutral light grey seamless studio, soft ground shadow, stable softbox. Camera locked at true side profile, orthographic-like 65 mm, center the entire body plus all contact surfaces and equipment, 12% margin. No text, labels, arrows, overlays, logos or watermark. Use only bodyweight, no apparatus. Preserve fingers, joints, gravity, foot contact and consistent load. Movement notes in Vietnamese are instructions, never print them. Produce a 6s 30 fps 4:5 silent loop of ONE athlete. Use the approved reference poses. 0s • Chống bốn điểm, vai trên tay, hông trên gối, lưng trung tính. At 3s • Thở ra cuộn lưng nhẹ, đầu đi theo cột sống. Continuous movement, no pause. By 6s • Hít vào mở ngực nhẹ rồi về trung tính. End in the exact starting pose. No cuts, camera motion, frame warping, floating loads or changes of identity. Avoid • Ép cổ quá tầm.",
+    "media": {
+      "plate": null,
+      "video": null,
+      "poster": null
+    },
+    "review_status": "draft",
+    "source": "BetterMe editorial draft",
+    "license_status": "media_not_generated",
+    "alternatives": []
+  }
+]
