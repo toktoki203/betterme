@@ -949,12 +949,14 @@ nav svg {
 }
 
 .aw-ex-head .thumb {
-  width: 48px;
-  height: 60px;
-  border-radius: 9px;
+  width: 52px;
+  height: 65px;
+  border-radius: 10px;
   background: #eceef1;
   flex: none;
   overflow: hidden;
+  position: relative;
+  cursor: pointer;
 }
 
 .aw-ex-head .thumb svg,
@@ -962,6 +964,61 @@ nav svg {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.thumb {
+  position: relative;
+}
+
+.play-badge {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(24, 26, 33, 0.78);
+  color: #ffffff;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.aw-video-stage {
+  background: #eceef1;
+  border-radius: 14px;
+  margin: 4px auto 12px;
+  width: min(100%, 228px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.aw-video-stage video,
+.aw-video-stage img,
+.aw-video-stage svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.aw-video-pill {
+  position: absolute;
+  bottom: 7px;
+  right: 7px;
+  background: rgba(24, 26, 33, 0.76);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
 }
 
 .aw-ex-head .aw-ex-meta {

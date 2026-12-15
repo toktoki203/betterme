@@ -154,7 +154,7 @@ const { chromium } = require(process.env.PW || "playwright"),
       true,
     );
 
-    // Start single exercise -> Hevy full-screen Active Workout hides nav, minimize shows #miniBar
+    // Start single exercise -> Hevy full-screen Active Workout hides nav, shows inline loop.mp4 video, minimize shows #miniBar
     await p.evaluate(() => {
       startSingle("incline_press");
       addSetToActive("incline_press");
@@ -164,7 +164,8 @@ const { chromium } = require(process.env.PW || "playwright"),
         () =>
           !$("#activeRoot").hidden &&
           document.body.classList.contains("workout-fullscreen") &&
-          state.active.queue.length === 4,
+          state.active.queue.length === 4 &&
+          $("#awLiveVideo")?.getAttribute("src")?.includes("incline_press/v1/m/loop.mp4"),
       ),
       true,
     );

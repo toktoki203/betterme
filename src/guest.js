@@ -52,5 +52,12 @@ function welcomeGuest() {
   document.querySelector("#enter").onclick = openGuest;
 }
 welcomeGuest();
-if ("serviceWorker" in navigator && location.protocol !== "file:")
-  navigator.serviceWorker.register("./sw.js");
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (refreshing) return;
+    refreshing = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register("./sw.js").then((reg) => reg.update?.()).catch(() => {});
+}

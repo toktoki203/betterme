@@ -379,11 +379,12 @@ function resolveEx(idOrIdx) {
 }
 
 function renderThumb(exObj) {
+  const badge = exObj?.media?.video ? `<i class="play-badge" aria-hidden="true">▶</i>` : "";
   if (typeof RIG !== "undefined" && RIG.has(exObj.id)) {
-    return `<div class="thumb">${RIG.render(exObj.id, 1.5, { width: 58, height: 72, label: exObj.name_vi })}</div>`;
+    return `<div class="thumb">${RIG.render(exObj.id, 1.5, { width: 58, height: 72, label: exObj.name_vi })}${badge}</div>`;
   }
   if (exObj.media?.poster) {
-    return `<div class="thumb"><img src="${exObj.media.poster}" alt="${esc(exObj.name_vi)}" loading="lazy"/></div>`;
+    return `<div class="thumb"><img src="${exObj.media.poster}" alt="${esc(exObj.name_vi)}" loading="lazy"/>${badge}</div>`;
   }
   return `<div class="thumb">${RIG.render("_default", 0, { width: 58, height: 72 })}</div>`;
 }
@@ -438,6 +439,8 @@ function closeModal() {
 d.addEventListener("close", () => {
   const v = $("#exVideo");
   if (v) v.pause();
+  const awV = $("#awLiveVideo");
+  if (awV && play && !reduce.matches) awV.play().catch(() => {});
 });
 
 function muscleLabel(m) {
@@ -586,13 +589,16 @@ function mountPlayer(exObj, hasRig, hasVideo) {
     (!mirrorSide || !!exObj.media?.video_right) &&
     !reduce.matches;
   if (useVideo) {
-    stage.innerHTML = `<video id="exVideo" src="${esc(videoSrc)}" poster="${esc(posterSrc || "")}" muted loop playsinline preload="metadata"></video>`;
+    stage.innerHTML = `<video id="exVideo" src="${esc(videoSrc)}" poster="${esc(posterSrc || "")}" muted loop playsinline autoplay preload="auto"></video>`;
     const v = $("#exVideo");
+    const awV = $("#awLiveVideo");
+    if (awV) awV.pause();
     v.playbackRate = speed;
     v.onerror = () => {
       mountPlayer(exObj, hasRig, false);
     };
     if (play) v.play().catch(() => {});
+    else v.pause();
     v.ontimeupdate = () => {
       if (!v.isConnected) return;
       animTime = v.currentTime || 0;
@@ -1576,6 +1582,12 @@ function renderActiveOverlay() {
   const nextUndoneIdx = a.queue.findIndex(
     (_, idx) => !a.results.some((r) => r.qIdx === idx),
   );
+  const currentEid =
+    a.videoEid !== undefined
+      ? a.videoEid
+      : nextUndoneIdx >= 0
+        ? resolveEx(a.queue[nextUndoneIdx]).id
+        : groups[0]?.eid || null;
 
   const blocksHtml = groups
     .map((g) => {
@@ -1592,6 +1604,29 @@ function renderActiveOverlay() {
         ? `${last.kg != null ? last.kg + "×" : ""}${last.reps}`
         : "—";
       const restS = a.rests?.[g.eid] || (exObj.exercise_type === "main" ? 120 : 75);
+      const showInlineVideo = currentEid === g.eid;
+      const vidUrl = exObj.media?.video;
+      const posterUrl = exObj.media?.poster || "";
+
+      let inlineStageHtml = "";
+      if (showInlineVideo) {
+        if (vidUrl && !reduce.matches && !forceRig) {
+          inlineStageHtml = `<div class="aw-video-stage" onclick="demo('${esc(exObj.id)}')" title="Chạm để mở toàn bộ hướng dẫn & chậm 0.5×">
+            <video id="awLiveVideo" src="${esc(vidUrl)}" poster="${esc(posterUrl)}" muted loop playsinline autoplay preload="auto"></video>
+            <span class="aw-video-pill">0.5× · Kỹ thuật ↗</span>
+          </div>`;
+        } else if (posterUrl) {
+          inlineStageHtml = `<div class="aw-video-stage" onclick="demo('${esc(exObj.id)}')">
+            <img src="${esc(posterUrl)}" alt="${esc(exObj.name_vi)}"/>
+            <span class="aw-video-pill">Kỹ thuật ↗</span>
+          </div>`;
+        } else if (typeof RIG !== "undefined" && RIG.has(exObj.id)) {
+          inlineStageHtml = `<div class="aw-video-stage" onclick="demo('${esc(exObj.id)}')">
+            ${RIG.render(exObj.id, 1.5, { label: exObj.name_vi })}
+            <span class="aw-video-pill">Kỹ thuật ↗</span>
+          </div>`;
+        }
+      }
 
       const rowsHtml = g.rows
         .map((qIdx, sNum) => {
@@ -1620,13 +1655,14 @@ function renderActiveOverlay() {
 
       return `<div class="aw-ex-block">
         <div class="aw-ex-head">
-          ${renderThumb(exObj)}
+          <div onclick="toggleAwVideo('${esc(exObj.id)}')">${renderThumb(exObj)}</div>
           <div class="aw-ex-meta">
             <b onclick="demo('${esc(exObj.id)}')">${esc(exObj.name_vi)}</b>
             <small>${esc(exObj.primary_muscles.map(muscleLabel).join(", "))} · Nghỉ ${restS}s${exObj.per_side ? " · Mỗi bên" : ""}</small>
           </div>
-          <button type="button" class="ghost" onclick="demo('${esc(exObj.id)}')">Chi tiết</button>
+          <button type="button" class="ghost" onclick="toggleAwVideo('${esc(exObj.id)}')">${showInlineVideo ? "Ẩn video" : "▶ Video"}</button>
         </div>
+        ${inlineStageHtml}
         <table class="set-table">
           <thead>
             <tr>
@@ -1686,6 +1722,36 @@ function renderActiveOverlay() {
         : ""
     }
   `;
+  const awV = $("#awLiveVideo");
+  if (awV) {
+    awV.onerror = () => {
+      const box = awV.parentElement;
+      if (box && typeof RIG !== "undefined" && RIG.has(currentEid)) {
+        box.innerHTML =
+          RIG.render(currentEid, 1.5, {}) +
+          `<span class="aw-video-pill">Kỹ thuật ↗</span>`;
+      }
+    };
+    if (play && !reduce.matches && !d.open) awV.play().catch(() => {});
+    else awV.pause();
+  }
+}
+
+function toggleAwVideo(eid) {
+  const a = state.active;
+  if (!a) return;
+  const nextUndoneIdx = a.queue.findIndex(
+    (_, idx) => !a.results.some((r) => r.qIdx === idx),
+  );
+  const cur =
+    a.videoEid !== undefined
+      ? a.videoEid
+      : nextUndoneIdx >= 0
+        ? resolveEx(a.queue[nextUndoneIdx]).id
+        : null;
+  a.videoEid = cur === eid ? null : eid;
+  save();
+  renderActiveOverlay();
 }
 
 function tick() {
@@ -2856,6 +2922,8 @@ reduce.onchange = () => {
   if ($("#pause")) $("#pause").textContent = play ? "Tạm dừng" : "Phát mẫu";
   const v = $("#exVideo");
   if (v && reduce.matches) v.pause();
+  const awV = $("#awLiveVideo");
+  if (awV && reduce.matches) awV.pause();
 };
 d.onpointercancel = () => (d.style.transform = "");
 
@@ -2870,7 +2938,7 @@ document.addEventListener("visibilitychange", sync);
 setInterval(sync, 500);
 render();
 if ("serviceWorker" in navigator && location.protocol !== "file:")
-  navigator.serviceWorker.register("./sw.js");
+  navigator.serviceWorker.register("./sw.js").then((reg) => reg.update?.()).catch(() => {});
 
 function planned(p, k, opts = {}) {
   let r = planSessionV2(p, k, state.logs, opts);
