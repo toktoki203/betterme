@@ -453,13 +453,25 @@ function mountPlayer(exObj, hasRig, hasVideo) {
   const phaseTag = $("#phaseTag");
   if (!stage) return;
 
-  const useVideo = hasVideo && !mirrorSide && !reduce.matches;
+  const videoSrc =
+    exObj.per_side && mirrorSide && exObj.media?.video_right
+      ? exObj.media.video_right
+      : exObj.per_side && exObj.media?.video_left
+        ? exObj.media.video_left
+        : exObj.media?.video;
+  const posterSrc =
+    exObj.per_side && mirrorSide && exObj.media?.poster_right
+      ? exObj.media.poster_right
+      : exObj.per_side && exObj.media?.poster_left
+        ? exObj.media.poster_left
+        : exObj.media?.poster;
+
+  const useVideo = hasVideo && !!videoSrc && (!mirrorSide || !!exObj.media?.video_right) && !reduce.matches;
   if (useVideo) {
-    stage.innerHTML = `<video id="exVideo" src="${esc(exObj.media.video)}" poster="${esc(exObj.media.poster)}" muted loop playsinline preload="metadata"></video>`;
+    stage.innerHTML = `<video id="exVideo" src="${esc(videoSrc)}" poster="${esc(posterSrc || "")}" muted loop playsinline preload="metadata"></video>`;
     const v = $("#exVideo");
     v.playbackRate = speed;
     v.onerror = () => {
-      forceRig = true;
       mountPlayer(exObj, hasRig, false);
     };
     if (play) v.play().catch(() => {});
@@ -482,8 +494,8 @@ function mountPlayer(exObj, hasRig, hasVideo) {
 
   // Reduce motion static poster / frame OR live SVG rig animation
   if (reduce.matches) {
-    if (exObj.media?.poster && !mirrorSide) {
-      stage.innerHTML = `<img src="${esc(exObj.media.poster)}" alt="${esc(exObj.name_vi)}"/>`;
+    if (posterSrc && (!mirrorSide || !!exObj.media?.poster_right)) {
+      stage.innerHTML = `<img src="${esc(posterSrc)}" alt="${esc(exObj.name_vi)}"/>`;
     } else if (hasRig) {
       stage.innerHTML = RIG.render(exObj.id, 1.5, { mirror: mirrorSide, label: exObj.name_vi });
     } else if (exObj.legacyIdx != null) {

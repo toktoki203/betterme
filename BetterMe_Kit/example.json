@@ -1,0 +1,11 @@
+{
+ "mode":"editorial_preview_only",
+ "profile":{"goal":"hypertrophy","focus":"v_taper","experience":"intermediate","days":["Mon","Tue","Thu","Sat"],"minutes":45,"equipment":["db","bench","incline_bench","pulldown","row_station","pec_deck","leg_curl","chest_machine"],"avoid":[]},
+ "week":[
+ {"day":"Mon","slot":"U1","work":[["incline_press",3,10],["cable_row",3,10],["pulldown",2,10],["lateral",3,12],["reverse_machine",2,12]]},
+ {"day":"Tue","slot":"L1","work":[["goblet",3,10],["db_rdl",3,10],["split_squat",2,8],["calf",2,12],["plank",2,20]]},
+ {"day":"Thu","slot":"U2","work":[["pulldown",3,10],["chest_press",3,10],["db_row",2,8],["lateral",3,12],["rear_fly",2,12]]},
+ {"day":"Sat","slot":"L2","work":[["hip_thrust",3,10],["goblet",3,10],["leg_curl",2,12],["abduction",2,10],["dead_bug",2,8]]}],
+ "short_option":{"day":"Mon","minutes":30,"work":[["incline_press",2,10],["cable_row",2,10],["pulldown",2,10],["lateral",2,12]]},
+ "legend":"[id, sets, reps or seconds per side if applicable]. Edited example, no automatic prescription."
+}

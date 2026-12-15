@@ -127,6 +127,11 @@ const { chromium } = require(process.env.PW || "playwright"),
     });
     assert.equal(await p.evaluate(() => speed), 0.5);
     assert.equal(await p.evaluate(() => mirrorSide), true);
+    assert.ok(
+      await p.evaluate(() =>
+        $("#exVideo")?.getAttribute("src")?.includes("loop-right.mp4"),
+      ),
+    );
     await p.evaluate(() => {
       closeModal();
       bodyFocusWizard(0);

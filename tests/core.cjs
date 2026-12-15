@@ -96,11 +96,23 @@ const lib = require("../src/library"),
   } = require("../src/engine");
 
 test("V2 library & rig coverage", () => {
-  const rig = require("../src/rig");
+  const fs = require("fs"),
+    path = require("path"),
+    rig = require("../src/rig");
   assert.equal(lib.EXERCISES.length, 54);
   for (let e of lib.EXERCISES) {
     assert.equal(rig.has(e.id), true, "missing rig for " + e.id);
     assert.equal(e.phase_vi.length, 3);
+    assert.ok(e.media && e.media.video && e.media.poster && e.media.plate);
+    for (let k of ["video", "poster", "plate"]) {
+      assert.ok(fs.existsSync(path.join(__dirname, "..", e.media[k])), "missing file " + e.media[k]);
+    }
+    if (e.per_side) {
+      assert.ok(e.media.video_left && e.media.video_right && e.media.poster_left && e.media.poster_right);
+      for (let k of ["video_left", "video_right", "poster_left", "poster_right"]) {
+        assert.ok(fs.existsSync(path.join(__dirname, "..", e.media[k])), "missing file " + e.media[k]);
+      }
+    }
   }
 });
 

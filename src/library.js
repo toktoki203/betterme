@@ -80,9 +80,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/chair_squat/v1/m/plate.webp",
+      "poster": "./media/chair_squat/v1/m/poster.webp",
+      "video": "./media/chair_squat/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -127,9 +127,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/goblet/v1/m/plate.webp",
+      "poster": "./media/goblet/v1/m/poster.webp",
+      "video": "./media/goblet/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -173,9 +173,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/leg_press/v1/m/plate.webp",
+      "poster": "./media/leg_press/v1/m/poster.webp",
+      "video": "./media/leg_press/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -218,9 +218,13 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/reverse_lunge/v1/m/plate.webp",
+      "poster": "./media/reverse_lunge/v1/m/poster.webp",
+      "video": "./media/reverse_lunge/v1/m/loop.mp4",
+      "video_left": "./media/reverse_lunge/v1/m/loop-left.mp4",
+      "video_right": "./media/reverse_lunge/v1/m/loop-right.mp4",
+      "poster_left": "./media/reverse_lunge/v1/m/poster-left.webp",
+      "poster_right": "./media/reverse_lunge/v1/m/poster-right.webp"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -260,9 +264,13 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/split_squat/v1/m/plate.webp",
+      "poster": "./media/split_squat/v1/m/poster.webp",
+      "video": "./media/split_squat/v1/m/loop.mp4",
+      "video_left": "./media/split_squat/v1/m/loop-left.mp4",
+      "video_right": "./media/split_squat/v1/m/loop-right.mp4",
+      "poster_left": "./media/split_squat/v1/m/poster-left.webp",
+      "poster_right": "./media/split_squat/v1/m/poster-right.webp"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -303,9 +311,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/hinge/v1/m/plate.webp",
+      "poster": "./media/hinge/v1/m/poster.webp",
+      "video": "./media/hinge/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -391,9 +399,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/bridge/v1/m/plate.webp",
+      "poster": "./media/bridge/v1/m/poster.webp",
+      "video": "./media/bridge/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -479,9 +487,13 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/kickback/v1/m/plate.webp",
+      "poster": "./media/kickback/v1/m/poster.webp",
+      "video": "./media/kickback/v1/m/loop.mp4",
+      "video_left": "./media/kickback/v1/m/loop-left.mp4",
+      "video_right": "./media/kickback/v1/m/loop-right.mp4",
+      "poster_left": "./media/kickback/v1/m/poster-left.webp",
+      "poster_right": "./media/kickback/v1/m/poster-right.webp"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -519,9 +531,13 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/abduction/v1/m/plate.webp",
+      "poster": "./media/abduction/v1/m/poster.webp",
+      "video": "./media/abduction/v1/m/loop.mp4",
+      "video_left": "./media/abduction/v1/m/loop-left.mp4",
+      "video_right": "./media/abduction/v1/m/loop-right.mp4",
+      "poster_left": "./media/abduction/v1/m/poster-left.webp",
+      "poster_right": "./media/abduction/v1/m/poster-right.webp"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -559,9 +575,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/leg_curl/v1/m/plate.webp",
+      "poster": "./media/leg_curl/v1/m/poster.webp",
+      "video": "./media/leg_curl/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -599,9 +615,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/leg_extension/v1/m/plate.webp",
+      "poster": "./media/leg_extension/v1/m/poster.webp",
+      "video": "./media/leg_extension/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -637,9 +653,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/calf/v1/m/plate.webp",
+      "poster": "./media/calf/v1/m/poster.webp",
+      "video": "./media/calf/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -680,9 +696,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/wall_push/v1/m/plate.webp",
+      "poster": "./media/wall_push/v1/m/poster.webp",
+      "video": "./media/wall_push/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -728,9 +744,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/incline_push/v1/m/plate.webp",
+      "poster": "./media/incline_push/v1/m/poster.webp",
+      "video": "./media/incline_push/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -823,9 +839,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/floor_press/v1/m/plate.webp",
+      "poster": "./media/floor_press/v1/m/poster.webp",
+      "video": "./media/floor_press/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -916,9 +932,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/chest_press/v1/m/plate.webp",
+      "poster": "./media/chest_press/v1/m/poster.webp",
+      "video": "./media/chest_press/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1052,9 +1068,13 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/cable_lateral/v1/m/plate.webp",
+      "poster": "./media/cable_lateral/v1/m/poster.webp",
+      "video": "./media/cable_lateral/v1/m/loop.mp4",
+      "video_left": "./media/cable_lateral/v1/m/loop-left.mp4",
+      "video_right": "./media/cable_lateral/v1/m/loop-right.mp4",
+      "poster_left": "./media/cable_lateral/v1/m/poster-left.webp",
+      "poster_right": "./media/cable_lateral/v1/m/poster-right.webp"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1097,9 +1117,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/band_lateral/v1/m/plate.webp",
+      "poster": "./media/band_lateral/v1/m/poster.webp",
+      "video": "./media/band_lateral/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1143,9 +1163,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/rear_fly/v1/m/plate.webp",
+      "poster": "./media/rear_fly/v1/m/poster.webp",
+      "video": "./media/rear_fly/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1187,9 +1207,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/reverse_machine/v1/m/plate.webp",
+      "poster": "./media/reverse_machine/v1/m/poster.webp",
+      "video": "./media/reverse_machine/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1229,9 +1249,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/prone_w/v1/m/plate.webp",
+      "poster": "./media/prone_w/v1/m/poster.webp",
+      "video": "./media/prone_w/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1273,9 +1293,13 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/db_row/v1/m/plate.webp",
+      "poster": "./media/db_row/v1/m/poster.webp",
+      "video": "./media/db_row/v1/m/loop.mp4",
+      "video_left": "./media/db_row/v1/m/loop-left.mp4",
+      "video_right": "./media/db_row/v1/m/loop-right.mp4",
+      "poster_left": "./media/db_row/v1/m/poster-left.webp",
+      "poster_right": "./media/db_row/v1/m/poster-right.webp"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1362,9 +1386,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/band_row/v1/m/plate.webp",
+      "poster": "./media/band_row/v1/m/poster.webp",
+      "video": "./media/band_row/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1452,9 +1476,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/band_pull/v1/m/plate.webp",
+      "poster": "./media/band_pull/v1/m/poster.webp",
+      "video": "./media/band_pull/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1496,9 +1520,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/curl/v1/m/plate.webp",
+      "poster": "./media/curl/v1/m/poster.webp",
+      "video": "./media/curl/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1540,9 +1564,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/hammer/v1/m/plate.webp",
+      "poster": "./media/hammer/v1/m/poster.webp",
+      "video": "./media/hammer/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1583,9 +1607,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/pushdown/v1/m/plate.webp",
+      "poster": "./media/pushdown/v1/m/poster.webp",
+      "video": "./media/pushdown/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1664,9 +1688,13 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/dead_bug/v1/m/plate.webp",
+      "poster": "./media/dead_bug/v1/m/poster.webp",
+      "video": "./media/dead_bug/v1/m/loop.mp4",
+      "video_left": "./media/dead_bug/v1/m/loop-left.mp4",
+      "video_right": "./media/dead_bug/v1/m/loop-right.mp4",
+      "poster_left": "./media/dead_bug/v1/m/poster-left.webp",
+      "poster_right": "./media/dead_bug/v1/m/poster-right.webp"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1707,9 +1735,13 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/bird_dog/v1/m/plate.webp",
+      "poster": "./media/bird_dog/v1/m/poster.webp",
+      "video": "./media/bird_dog/v1/m/loop.mp4",
+      "video_left": "./media/bird_dog/v1/m/loop-left.mp4",
+      "video_right": "./media/bird_dog/v1/m/loop-right.mp4",
+      "poster_left": "./media/bird_dog/v1/m/poster-left.webp",
+      "poster_right": "./media/bird_dog/v1/m/poster-right.webp"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1751,9 +1783,9 @@
       1
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/walk/v1/m/plate.webp",
+      "poster": "./media/walk/v1/m/poster.webp",
+      "video": "./media/walk/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1796,9 +1828,9 @@
       1
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/cycle/v1/m/plate.webp",
+      "poster": "./media/cycle/v1/m/poster.webp",
+      "video": "./media/cycle/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1838,9 +1870,9 @@
       6
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/cat_cow/v1/m/plate.webp",
+      "poster": "./media/cat_cow/v1/m/poster.webp",
+      "video": "./media/cat_cow/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe editorial draft",
@@ -1882,9 +1914,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/pull_up/v1/m/plate.webp",
+      "poster": "./media/pull_up/v1/m/poster.webp",
+      "video": "./media/pull_up/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe V2 Calisthenics/V-Taper",
@@ -1930,9 +1962,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/chin_up/v1/m/plate.webp",
+      "poster": "./media/chin_up/v1/m/poster.webp",
+      "video": "./media/chin_up/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe V2 Calisthenics",
@@ -1977,9 +2009,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/dip/v1/m/plate.webp",
+      "poster": "./media/dip/v1/m/poster.webp",
+      "video": "./media/dip/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe V2 Calisthenics",
@@ -2023,9 +2055,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/pike_pushup/v1/m/plate.webp",
+      "poster": "./media/pike_pushup/v1/m/poster.webp",
+      "video": "./media/pike_pushup/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe V2 Calisthenics",
@@ -2067,9 +2099,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/diamond_pushup/v1/m/plate.webp",
+      "poster": "./media/diamond_pushup/v1/m/poster.webp",
+      "video": "./media/diamond_pushup/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe V2 Calisthenics",
@@ -2113,9 +2145,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/inverted_row/v1/m/plate.webp",
+      "poster": "./media/inverted_row/v1/m/poster.webp",
+      "video": "./media/inverted_row/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe V2 Calisthenics",
@@ -2158,9 +2190,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/hanging_knee_raise/v1/m/plate.webp",
+      "poster": "./media/hanging_knee_raise/v1/m/poster.webp",
+      "video": "./media/hanging_knee_raise/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe V2 Calisthenics/V-Taper",
@@ -2203,9 +2235,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/hack_squat/v1/m/plate.webp",
+      "poster": "./media/hack_squat/v1/m/poster.webp",
+      "video": "./media/hack_squat/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe V2 Gym/V-Taper",
@@ -2250,9 +2282,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/machine_shoulder_press/v1/m/plate.webp",
+      "poster": "./media/machine_shoulder_press/v1/m/poster.webp",
+      "video": "./media/machine_shoulder_press/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe V2 Gym/V-Taper",
@@ -2297,9 +2329,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/straight_arm_pulldown/v1/m/plate.webp",
+      "poster": "./media/straight_arm_pulldown/v1/m/poster.webp",
+      "video": "./media/straight_arm_pulldown/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe V2 Gym/V-Taper",
@@ -2345,9 +2377,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/face_pull/v1/m/plate.webp",
+      "poster": "./media/face_pull/v1/m/poster.webp",
+      "video": "./media/face_pull/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe V2 Gym/V-Taper",
@@ -2390,9 +2422,9 @@
       4
     ],
     "media": {
-      "plate": null,
-      "video": null,
-      "poster": null
+      "plate": "./media/cable_curl/v1/m/plate.webp",
+      "poster": "./media/cable_curl/v1/m/poster.webp",
+      "video": "./media/cable_curl/v1/m/loop.mp4"
     },
     "review_status": "draft",
     "source": "BetterMe V2 Gym",
@@ -2575,7 +2607,7 @@
     "auto_change_confirmed_plan": false
   }
 };
-  const LEGACY_MAP = {"0": null, "1": null, "2": null, "3": null, "4": "squat", "5": "calf", "6": null, "7": "hinge", "8": null, "9": "goblet", "10": "plank", "11": null};
+  const LEGACY_MAP = {"0":null,"1":null,"2":null,"3":null,"4":"squat","5":"calf","6":null,"7":"hinge","8":null,"9":"goblet","10":"plank","11":null};
   const META = {
   "MUSCLES_VI": {
     "quads": "Đùi trước",
