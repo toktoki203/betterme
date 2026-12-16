@@ -74,3 +74,26 @@ test("open session, failed save or revision conflict never replaces existing pro
   assert.equal(f.writes.length,1);assert.equal(f.c.state,f.state);assert.equal(f.c.state.plans.length,1);
  }
 });
+test("custom weekday ticks and available gym equipment survive preview and save",async()=>{
+ const f=fixture();
+ f.draft({...baseline,goal:"hypertrophy",env:"gym",schedule:null,days:[2,4,6],minutes:"30",equipment:["db","bench","cable"]});
+ f.quickPreview(false);
+ assert.match(f.reads.at(-1).body,/× \d+ hiệp/);
+ await f.confirmQuick();
+ const plan=f.c.state.plans.at(-1);
+ assert.deepEqual([...plan.days],[2,4,6]);
+ assert.deepEqual([...plan.equipment],["db","bench","cable"]);
+ assert.equal(plan.min,30);
+ for(const day of engine.planWeekV2(plan).days.filter(day=>!day.isRestDay)){
+   assert.ok(day.seconds<=1800);
+   for(const id of day.ids)assert.ok(lib.BY_ID[id].equipment_all.every(e=>plan.equipment.includes(e)));
+ }
+});
+test("reject duplicate, invalid, too few or too many weekdays and invalid durations",async()=>{
+ for(const days of [[0],[0,0],[1,7],[1,2,3,4,5],[0,2]]){
+   const f=fixture();
+   f.draft({...baseline,days,minutes:days[1]===2&&days.length===2?"0":"30"});
+   f.quickPreview(false);await f.confirmQuick();
+   assert.equal(f.writes.length,0);
+ }
+});
