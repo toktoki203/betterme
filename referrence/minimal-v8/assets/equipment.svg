@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 150">
+<symbol id="db" viewBox="0 0 60 40"><path d="M5 20h50M9 13v14m5-17v20m5-23v26m22-26v26m5-23v20m5-17v14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/></symbol>
+<use href="#db" x="5" y="5" width="60" height="40"/>
+<symbol id="bench" viewBox="0 0 60 40"><path d="M6 14h47v6H6zm9 6L9 35m32-15 6 15M5 35h12m23 0h12M14 27h30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<use href="#bench" x="75" y="5" width="60" height="40"/>
+<symbol id="cable" viewBox="0 0 60 40"><path d="M6 36h48M10 36V4h40v32M17 4v32m26-32v32M10 21h7m-7 4h7m-7 4h7m26-8h7m-7 4h7m-7 4h7M17 7l7 10m19-10-7 10M21 20l6-5m6 0 6 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<use href="#cable" x="145" y="5" width="60" height="40"/>
+<symbol id="pulldown" viewBox="0 0 60 40"><path d="M6 35h47M14 35V5h7v30M14 15h7m-7 4h7m-7 4h7m-7 4h7M21 5h19v5m-11 4 4-3h14l4 3M32 26h12v3H32zm6 3v6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<use href="#pulldown" x="5" y="55" width="60" height="40"/>
+<symbol id="leg_press" viewBox="0 0 60 40"><path d="M7 35h46M16 35l-1-15h5l3 9h11M34 29l14-18m-5-2 10 8M32 35l16-22M18 24l9 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<use href="#leg_press" x="75" y="55" width="60" height="40"/>
+<symbol id="pullup_bar" viewBox="0 0 60 40"><path d="M6 12l6-5h36l6 5M16 7v26h-6m34-26v26h6M16 14h28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<use href="#pullup_bar" x="145" y="55" width="60" height="40"/>
+<symbol id="rope" viewBox="0 0 60 40"><path d="M30 6v8m0 0L16 30m14-16 14 16M14 28l4 4-4 4-4-4zm29 0 5 3-3 5-5-3z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<use href="#rope" x="5" y="105" width="60" height="40"/>
+<symbol id="chest_machine" viewBox="0 0 60 40"><path d="M7 35h46M15 35V6h7v29M29 32h10v-4H29zM39 35l9-19M44 13l8 3M15 8h18l6 8m-11-8v13h6M15 26h7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<use href="#chest_machine" x="75" y="105" width="60" height="40"/>
+<symbol id="bike" viewBox="0 0 60 40"><path d="M6 35h14m21 0h14M12 35l9-19h18L49 35M24 16l-4-8h-6m24 8 3-10h6M21 16l8 9 10-9M34 25a5 5 0 1 1-10 0 5 5 0 1 1 10 0M34 25h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<use href="#bike" x="145" y="105" width="60" height="40"/>
+</svg>
