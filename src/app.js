@@ -19,6 +19,7 @@ let state = {
     logs: [],
     checkins: [],
     waist: [],
+    planExceptions: {},
     active: null,
   },
   page = 0,
@@ -37,7 +38,10 @@ let state = {
   searchQuery = "",
   atlasBack = false,
   undoStash = null,
-  toastTimer = null;
+  toastTimer = null,
+  durationDraft = null,
+  lastToggleAt = {},
+  openRirRows = {};
 
 const names = ["Ngực", "Vai", "Tay trước", "Bụng", "Đùi trước", "Bắp chân"],
   ex = [
@@ -75,7 +79,8 @@ const esc = (v) =>
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 const fmt = (x) =>
   x == null ? "—" : Number(x.toFixed(1)).toLocaleString("vi-VN");
 const fmtClock = (sec) => {
@@ -85,10 +90,21 @@ const fmtClock = (sec) => {
   return mm + ":" + ss;
 };
 const short = (k) => k.slice(5).split("-").reverse().join("/");
+const dowLong = [
+  "Thứ Hai",
+  "Thứ Ba",
+  "Thứ Tư",
+  "Thứ Năm",
+  "Thứ Sáu",
+  "Thứ Bảy",
+  "Chủ Nhật",
+];
+const formatDateLongVi = (k) => `${dowLong[weekday(k)] || ""}, ${short(k)}`;
 
 restore(state);
 state.checkins ??= [];
 state.waist ??= [];
+state.planExceptions ??= {};
 for (let e of catalog.slice(6)) {
   names.push(e.muscle);
   ex.push(e.name);
@@ -294,7 +310,7 @@ function bodyMapSvg(primary = [], secondary = [], rearView = false, tapMode = fa
           regs
             .map(
               (r) =>
-                `<path ${tapMode ? `data-m="${r.m}"` : ""} fill="${muscleFill(r.m, primary, secondary)}" d="${r.d}"><title>${r.label}</title></path>`,
+                `<path ${tapMode ? `data-m="${r.m}" role="button"` : ""} aria-label="${r.label}" fill="${muscleFill(r.m, primary, secondary)}" d="${r.d}"/>`,
             )
             .join("") +
           `</g>`,
@@ -404,13 +420,21 @@ function ring(n) {
   );
 }
 
+let lastSheetTrigger = null;
+
 function show(title, html) {
+  if (!d.open) {
+    lastSheetTrigger =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+  }
   d.style.transform = "";
   d.setAttribute("aria-label", title);
   d.innerHTML =
     "<div class='sticky'><div class='handle'></div><div class='row'><h2>" +
     title +
-    '</h2><button type="button" aria-label="Đóng" onclick="closeModal()">✕</button></div></div>' +
+    '</h2><button type="button" aria-label="Đóng" onclick="closeModal()">×</button></div></div>' +
     html;
   if (!d.open) d.showModal();
   d.scrollTop = 0;
@@ -431,6 +455,10 @@ function show(title, html) {
   };
 }
 
+d.addEventListener("click", (e) => {
+  if (e.target === d) closeModal();
+});
+
 function closeModal() {
   const v = $("#exVideo");
   if (v) v.pause();
@@ -441,6 +469,11 @@ d.addEventListener("close", () => {
   if (v) v.pause();
   const awV = $("#awLiveVideo");
   if (awV && play && !reduce.matches) awV.play().catch(() => {});
+  durationDraft = null;
+  if (lastSheetTrigger && lastSheetTrigger.isConnected) {
+    lastSheetTrigger.focus({ preventScroll: true });
+  }
+  lastSheetTrigger = null;
 });
 
 function muscleLabel(m) {
@@ -464,14 +497,66 @@ function lastPerfFor(eid) {
 }
 
 /* ==================== Exercise Detail Sheet ==================== */
+function playPauseSvg(isPlaying) {
+  return isPlaying
+    ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg>`
+    : `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4c0 .7.8 1.1 1.4.7l11.2-7.2c.5-.3.5-1.1 0-1.4L8.4 4.1C7.8 3.7 7 4.1 7 4.8z"/></svg>`;
+}
+
+function getAddedExercisesForDate(dateStr) {
+  const list = state.flags?.[dateStr + ":addedExercises"];
+  return Array.isArray(list) ? list : [];
+}
+
+function addExerciseToSelectedSession(eid) {
+  const targetDate = selected || today;
+  const p = profile();
+  const sess = planned(p, targetDate);
+  const btnEl = $("#addToWorkoutBtn");
+  if (sess?.isRestDay || sess?.blocked) {
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = `Ngày nghỉ (${short(targetDate)})`;
+    }
+    showToast(`Ngày ${short(targetDate)} là ngày nghỉ — không thể thêm bài vào buổi tập`);
+    return;
+  }
+  const existing = getAddedExercisesForDate(targetDate);
+  const alreadyInPlan = sess?.ids?.includes(eid) || existing.includes(eid);
+  if (alreadyInPlan) {
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = `✓ Đã có trong buổi ${short(targetDate)}`;
+    }
+    showToast(`Bài tập đã có trong buổi ${short(targetDate)}`);
+    return;
+  }
+  state.flags ??= {};
+  state.flags[targetDate + ":addedExercises"] = [...existing, eid];
+  save();
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.classList.remove("red");
+    btnEl.classList.add("done");
+    btnEl.textContent = `✓ Đã thêm vào buổi ${short(targetDate)}`;
+  }
+  const exObj = resolveEx(eid);
+  showToast(`✓ Đã thêm ${exObj.name_vi} vào buổi ${short(targetDate)}`);
+}
+
 function demo(idOrIdx, live = false) {
   index = idOrIdx;
   const exObj = resolveEx(idOrIdx);
   const eid = exObj.id;
   const a = state.active;
   const p = profile();
-  const sess = !live ? planned(p, selected) : a;
-  const inSession = sess?.ids?.includes(eid) || sess?.ids?.includes(idOrIdx);
+  const targetDate = selected || today;
+  const sess = !live ? planned(p, targetDate) : a;
+  const addedList = getAddedExercisesForDate(targetDate);
+  const inSession =
+    sess?.ids?.includes(eid) ||
+    sess?.ids?.includes(idOrIdx) ||
+    addedList.includes(eid);
   const setsCount = sess?.counts?.[eid] ?? sess?.counts?.[idOrIdx] ?? 3;
   const targetReps =
     sess?.repRanges?.[eid]?.join("–") ||
@@ -491,6 +576,7 @@ function demo(idOrIdx, live = false) {
     pain: !!state.flags[today + ":pain"],
   });
 
+  const primLabels = exObj.primary_muscles.map(muscleLabel);
   const primTags = exObj.primary_muscles
     .map((m) => `<span class="subpill prio">Chính: ${esc(muscleLabel(m))}</span>`)
     .join("");
@@ -500,30 +586,31 @@ function demo(idOrIdx, live = false) {
   const eqText = exObj.equipment_all.length
     ? exObj.equipment_all.map(equipLabel).join(" + ")
     : "Không cần dụng cụ";
+  const metaHeadline = `${primLabels[0] || "Toàn thân"} · ${eqText}`;
 
   const showSwapBtn =
     !live &&
     inSession &&
     !state.active &&
-    !daily(selected) &&
+    !daily(targetDate) &&
     replaceCandidatesV2(eid, sess, p).length > 0;
 
   const body = `
-    <div class="row">
-      <small>${esc(exObj.name_en)} · ${esc(eqText)}</small>
-      <small>${setsCount} hiệp · ${targetReps} · Nghỉ ${restS}s</small>
+    <div class="ex-detail-meta">
+      <strong class="ex-meta-headline">${esc(metaHeadline)}</strong>
+      <small>${esc(exObj.name_en)} · ${setsCount} hiệp · ${targetReps} · Nghỉ ${restS}s</small>
     </div>
     <div class="player-wrap" id="playerBox">
       <span class="phase-pill" id="phaseTag">${reduce.matches ? "Tĩnh (Giảm chuyển động)" : phaseNameAt(0)}</span>
       <div id="playerStage" style="width:100%;height:100%"></div>
     </div>
     <div class="scrub-row">
+      <button type="button" id="pause" class="scrub-play-btn" onclick="togglePlay()" aria-label="${play ? "Tạm dừng" : "Phát mẫu"}">${playPauseSvg(play)}</button>
       <small id="timeLbl">0.0s</small>
       <input type="range" id="scrubber" min="0" max="4" step="0.05" value="0" aria-label="Thanh thời gian động tác"/>
-      <small>4.0s</small>
+      <small id="durLbl">4.0s</small>
     </div>
     <div class="ctrl-bar">
-      <button type="button" id="pause" onclick="togglePlay()">${play ? "Tạm dừng" : "Phát mẫu"}</button>
       <button type="button" id="spdBtn" onclick="toggleSpeed()">${speed === 1 ? "1×" : "0.5×"}</button>
       ${exObj.per_side ? `<button type="button" id="sideBtn" onclick="toggleMirror()">${mirrorSide ? "Bên phải" : "Bên trái"}</button>` : ""}
       <button type="button" onclick="toggleFullscreen()">Toàn màn hình</button>
@@ -535,7 +622,7 @@ function demo(idOrIdx, live = false) {
       ${bodyMapSvg(exObj.primary_muscles, exObj.secondary_muscles, true)}
     </div>
     <div class="info-box">
-      <b>Kỹ thuật 3 bước</b>
+      <b>Kỹ thuật thực hiện</b>
       <ol class="steps-ol">${exObj.phase_vi.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
       <small><b>Nhịp thở:</b> ${esc(exObj.breathing_vi)}</small>
     </div>
@@ -550,12 +637,23 @@ function demo(idOrIdx, live = false) {
       <small>${last ? `Lần trước: ${last.kg != null ? last.kg + " kg × " : ""}${last.reps} ${exObj.logging_type === "seconds" ? "giây" : exObj.logging_type === "minutes" ? "phút" : "lần"}${last.rir != null ? " · RIR " + last.rir : ""}` : "Chưa có lịch sử bài này."} — ${esc(dp.reason)}</small>
     </div>
     ${
-      !live
-        ? `<div class="flex" style="margin-top:10px">
-            ${showSwapBtn ? btn("Đổi bài", `openSwapSheet('${esc(eid)}')`, "") : ""}
-            ${btn(state.active ? "Quay lại buổi tập" : inSession ? "Bắt đầu tập" : "Tập bài này", state.active ? "closeModal();resumeWorkout()" : inSession ? "closeModal();start()" : `closeModal();startSingle('${esc(eid)}')`, "red")}
+      live || state.active
+        ? `<div class="flex" style="margin-top:12px">
+            ${btn("Quay lại hiệp hiện tại", "closeModal();resumeWorkout()", "red")}
           </div>`
-        : ""
+        : `<div class="ex-detail-actions" style="margin-top:12px">
+            ${
+              sess?.isRestDay || sess?.blocked
+                ? `<button type="button" id="addToWorkoutBtn" class="btn" disabled>Ngày nghỉ (${short(targetDate)})</button>`
+                : inSession
+                  ? `<button type="button" id="addToWorkoutBtn" class="btn done" disabled>✓ Đã có trong buổi ${short(targetDate)}</button>`
+                  : `<button type="button" id="addToWorkoutBtn" class="btn red" onclick="addExerciseToSelectedSession('${esc(eid)}')">Thêm vào buổi tập</button>`
+            }
+            <div class="flex" style="margin-top:8px">
+              ${showSwapBtn ? btn("Đổi bài", `openSwapSheet('${esc(eid)}')`, "") : ""}
+              ${btn(inSession ? "Bắt đầu tập" : "Tập bài này", inSession ? "closeModal();start()" : `closeModal();startSingle('${esc(eid)}')`, "ghost")}
+            </div>
+          </div>`
     }
   `;
 
@@ -567,6 +665,7 @@ function mountPlayer(exObj, hasRig, hasVideo) {
   const stage = $("#playerStage");
   const scrub = $("#scrubber");
   const timeLbl = $("#timeLbl");
+  const durLbl = $("#durLbl");
   const phaseTag = $("#phaseTag");
   if (!stage) return;
 
@@ -583,6 +682,7 @@ function mountPlayer(exObj, hasRig, hasVideo) {
         ? exObj.media.poster_left
         : exObj.media?.poster;
 
+  const isOffline = typeof navigator !== "undefined" && navigator.onLine === false;
   const useVideo =
     hasVideo &&
     !!videoSrc &&
@@ -594,6 +694,16 @@ function mountPlayer(exObj, hasRig, hasVideo) {
     const awV = $("#awLiveVideo");
     if (awV) awV.pause();
     v.playbackRate = speed;
+    let vidDur = 4.0;
+    const syncDuration = () => {
+      if (Number.isFinite(v.duration) && v.duration > 0) {
+        vidDur = v.duration;
+        if (scrub) scrub.max = vidDur.toFixed(2);
+        if (durLbl) durLbl.textContent = vidDur.toFixed(1) + "s";
+      }
+    };
+    v.onloadedmetadata = syncDuration;
+    v.ondurationchange = syncDuration;
     v.onerror = () => {
       mountPlayer(exObj, hasRig, false);
     };
@@ -602,30 +712,42 @@ function mountPlayer(exObj, hasRig, hasVideo) {
     v.ontimeupdate = () => {
       if (!v.isConnected) return;
       animTime = v.currentTime || 0;
-      if (scrub) scrub.value = String(animTime % 4);
-      if (timeLbl) timeLbl.textContent = (animTime % 4).toFixed(1) + "s";
-      if (phaseTag) phaseTag.textContent = phaseNameAt(animTime % 4);
+      const cur = vidDur > 0 ? Math.min(animTime, vidDur) : animTime;
+      if (scrub) scrub.value = cur.toFixed(2);
+      if (timeLbl) timeLbl.textContent = cur.toFixed(1) + "s";
+      if (phaseTag) phaseTag.textContent = phaseNameAt((cur / Math.max(0.1, vidDur)) * 4);
     };
-    scrub.oninput = () => {
-      const valT = +scrub.value;
-      v.currentTime = valT;
-      animTime = valT;
-      if (timeLbl) timeLbl.textContent = valT.toFixed(1) + "s";
-      if (phaseTag) phaseTag.textContent = phaseNameAt(valT);
-    };
+    if (scrub) {
+      scrub.oninput = () => {
+        const valT = Math.max(0, Math.min(vidDur, +scrub.value || 0));
+        v.currentTime = valT;
+        animTime = valT;
+        if (timeLbl) timeLbl.textContent = valT.toFixed(1) + "s";
+        if (phaseTag) phaseTag.textContent = phaseNameAt((valT / Math.max(0.1, vidDur)) * 4);
+      };
+    }
     return;
   }
 
-  if (reduce.matches) {
+  if (scrub) scrub.max = "4";
+  if (durLbl) durLbl.textContent = "4.0s";
+
+  if (reduce.matches || (!hasRig && posterSrc)) {
     if (posterSrc && (!mirrorSide || !!exObj.media?.poster_right)) {
-      stage.innerHTML = `<img src="${esc(posterSrc)}" alt="${esc(exObj.name_vi)}"/>`;
+      stage.innerHTML = `<img src="${esc(posterSrc)}" alt="${esc(exObj.name_vi)}" style="width:100%;height:100%;object-fit:contain"/>`;
     } else if (hasRig) {
       stage.innerHTML = RIG.render(exObj.id, 1.5, {
         mirror: mirrorSide,
         label: exObj.name_vi,
       });
     }
-    if (phaseTag) phaseTag.textContent = "Tĩnh (Giảm chuyển động)";
+    if (phaseTag) {
+      phaseTag.textContent = reduce.matches
+        ? "Tĩnh (Giảm chuyển động)"
+        : isOffline
+          ? "Ảnh ngoại tuyến"
+          : "Ảnh minh họa";
+    }
     return;
   }
 
@@ -636,18 +758,30 @@ function mountPlayer(exObj, hasRig, hasVideo) {
         mirror: mirrorSide,
         label: exObj.name_vi,
       });
+    } else if (posterSrc) {
+      stage.innerHTML = `<img src="${esc(posterSrc)}" alt="${esc(exObj.name_vi)}" style="width:100%;height:100%;object-fit:contain"/>`;
     }
     if (scrub) scrub.value = animTime.toFixed(2);
     if (timeLbl) timeLbl.textContent = animTime.toFixed(1) + "s";
-    if (phaseTag) phaseTag.textContent = phaseNameAt(animTime);
+    if (phaseTag) {
+      phaseTag.textContent = isOffline
+        ? `Ngoại tuyến · ${phaseNameAt(animTime)}`
+        : phaseNameAt(animTime);
+    }
   };
 
   drawRigAt(animTime);
-  scrub.oninput = () => {
-    play = false;
-    if ($("#pause")) $("#pause").textContent = "Phát mẫu";
-    drawRigAt(+scrub.value);
-  };
+  if (scrub) {
+    scrub.oninput = () => {
+      play = false;
+      const pBtn = $("#pause");
+      if (pBtn) {
+        pBtn.innerHTML = playPauseSvg(false);
+        pBtn.setAttribute("aria-label", "Phát mẫu");
+      }
+      drawRigAt(+scrub.value);
+    };
+  }
 
   let lastTs = 0;
   function step(now) {
@@ -666,7 +800,11 @@ function mountPlayer(exObj, hasRig, hasVideo) {
 
 function togglePlay() {
   play = !play;
-  if ($("#pause")) $("#pause").textContent = play ? "Tạm dừng" : "Phát mẫu";
+  const pBtn = $("#pause");
+  if (pBtn) {
+    pBtn.innerHTML = playPauseSvg(play);
+    pBtn.setAttribute("aria-label", play ? "Tạm dừng" : "Phát mẫu");
+  }
   const v = $("#exVideo");
   if (v) {
     if (play) v.play().catch(() => {});
@@ -778,7 +916,9 @@ function initWizFromProfile() {
     step: 1,
     goal: profile().goal || "Tăng cơ",
     focus: p.focus || "v_taper",
-    customMuscles: [...(p.customMuscles || ["side_delts", "rear_delts", "lats"])],
+    customMuscles: Array.isArray(profile().customMuscles)
+      ? [...profile().customMuscles]
+      : [],
     environment: p.environment || "gym",
     equipment: [...(p.equipment || [])],
     split: p.split || "auto",
@@ -805,53 +945,119 @@ function bodyFocusWizard(step = 1) {
   if (step >= 1) wiz.step = step;
 
   const goals = [
+    "Tăng sức mạnh",
     "Tăng cơ",
     "Giảm mỡ",
-    "Tái cấu trúc hình thể",
-    "Tăng sức mạnh",
     "Duy trì vóc dáng",
+    "Tái cấu trúc hình thể",
     "Cải thiện thể lực",
   ];
+  const goalIcons = {
+    "Tăng sức mạnh":
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>',
+    "Tăng cơ":
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 9l5-5 5 5M5 17h14"/></svg>',
+    "Giảm mỡ":
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.5 3.2 5 6 5 9.5a5 5 0 1 1-10 0c0-1.9.9-3.6 2-5.1 0 1.6 1 2.6 2 2.6 0-2.5.4-4.7 1-7z"/></svg>',
+    "Duy trì vóc dáng":
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/></svg>',
+    "Tái cấu trúc hình thể":
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16M7 7l10 10"/></svg>',
+    "Cải thiện thể lực":
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>',
+  };
   const focuses = Object.entries(LIB_DATA.FOCUS_PRESETS);
   const envs = Object.entries(LIB_DATA.ENVIRONMENTS);
+  const allMuscles = [
+    "chest",
+    "upper_chest",
+    "front_delts",
+    "side_delts",
+    "rear_delts",
+    "lats",
+    "mid_back",
+    "biceps",
+    "triceps",
+    "core",
+    "glutes",
+    "quads",
+    "hamstrings",
+    "calves",
+  ];
 
-  let html = `<div class="badges">${[1, 2, 3, 4, 5].map((s) => `<span class="subpill ${wiz.step === s ? "prio" : ""}">Bước ${s}/5</span>`).join("")}</div>`;
+  let html = `<div class="wiz-head">
+    <div class="wiz-head-top">
+      ${wiz.step > 1 ? `<button type="button" class="wiz-back" aria-label="Quay lại bước trước" onclick="bodyFocusWizard(${wiz.step - 1})">←</button>` : '<span class="wiz-back-spacer" aria-hidden="true"></span>'}
+      <span class="wiz-step-num">${wiz.step}/5</span>
+    </div>
+    <div class="wiz-progress-track" role="progressbar" aria-valuenow="${wiz.step}" aria-valuemin="1" aria-valuemax="5">
+      <div class="wiz-progress-fill" style="transform:scaleX(${wiz.step / 5})"></div>
+    </div>
+  </div>`;
 
   if (wiz.step === 1) {
     html +=
-      `<h3>Bước 1 — Mục tiêu chính</h3><div class="card-grid">` +
+      `<h3 class="wiz-title">Bạn muốn tập để làm gì?</h3><div class="wiz-radio-list" role="radiogroup" aria-label="Mục tiêu chính">` +
       goals
-        .map(
-          (g) =>
-            `<button type="button" class="choice-card ${wiz.goal === g ? "on" : ""}" onclick="wiz.goal='${g}';bodyFocusWizard(1)"><b>${g}</b><small>${esc(LIB_DATA.RULES.goals[LIB_DATA.GOAL_MAP_V1_TO_V2[g]] || "")}</small></button>`,
-        )
+        .map((g) => {
+          const selected = wiz.goal === g;
+          const desc =
+            LIB_DATA.RULES.goals[LIB_DATA.GOAL_MAP_V1_TO_V2[g]] || "";
+          return `<button type="button" role="radio" aria-checked="${selected}" class="wiz-radio-row ${selected ? "on" : ""}" onclick="wiz.goal='${g}';bodyFocusWizard(1)">
+            <span class="wiz-radio-ico">${goalIcons[g] || ""}</span>
+            <span class="wiz-radio-body"><b>${esc(g)}</b><small>${esc(desc)}</small></span>
+            <span class="wiz-radio-circle" aria-hidden="true"><span class="wiz-radio-dot"></span></span>
+          </button>`;
+        })
         .join("") +
       `</div>` +
-      btn("Tiếp theo →", "bodyFocusWizard(2)", "wide red");
+      btn("Tiếp tục", "bodyFocusWizard(2)", "wide red");
   } else if (wiz.step === 2) {
     html +=
-      `<h3>Bước 2 — Hình thể mong muốn</h3><div class="card-grid">` +
+      `<h3 class="wiz-title">Hình thể mong muốn</h3><div class="card-grid">` +
       focuses
         .map(
           ([k, f]) =>
-            `<button type="button" class="choice-card ${wiz.focus === k ? "on" : ""}" onclick="wiz.focus='${k}';if('${k}'!=='custom')wiz.customMuscles=[...LIB_DATA.FOCUS_PRESETS['${k}'].muscles];bodyFocusWizard(2)"><b>${esc(f.label)}</b><small>${esc(f.desc)}</small></button>`,
+            `<button type="button" class="choice-card ${wiz.focus === k ? "on" : ""}" onclick="wiz.focus='${k}';if('${k}'!=='custom')wiz.customMuscles=[...LIB_DATA.FOCUS_PRESETS['${k}'].muscles];wiz.limitMsg='';bodyFocusWizard(2)"><b>${esc(f.label)}</b><small>${esc(f.desc)}</small></button>`,
         )
         .join("") +
-      `</div><div class="flex">${btn("← Quay lại", "bodyFocusWizard(1)")}${btn("Tiếp theo →", "bodyFocusWizard(3)", "red")}</div>`;
+      `</div><div class="flex">${btn("← Quay lại", "bodyFocusWizard(1)")}${btn("Tiếp tục", "bodyFocusWizard(3)", "red")}</div>`;
   } else if (wiz.step === 3) {
     const activeMus =
       wiz.focus === "custom"
         ? wiz.customMuscles
         : LIB_DATA.FOCUS_PRESETS[wiz.focus]?.muscles || [];
-    html += `<h3>Bước 3 — Nhóm cơ ưu tiên (tối đa 3)</h3>
-      <p><small>Chạm trực tiếp vào nhóm cơ trên sơ đồ để chọn tối đa 3 vùng tập trung.</small></p>
-      <div class="seg">${btn("Mặt trước", "wiz.rearMap=false;bodyFocusWizard(3)", !wiz.rearMap ? "active" : "")}${btn("Mặt sau", "wiz.rearMap=true;bodyFocusWizard(3)", wiz.rearMap ? "active" : "")}</div>
-      <div id="wizMap" style="margin:8px auto">${bodyMapSvg(activeMus, [], wiz.rearMap, true)}</div>
-      <div class="badges">${activeMus.length ? activeMus.map((m) => `<span class="subpill prio">★ ${esc(muscleLabel(m))}</span>`).join("") : '<span class="subpill">Phân bổ cân đối toàn thân</span>'}</div>
-      <div class="flex">${btn("← Quay lại", "bodyFocusWizard(2)")}${btn("Tiếp theo →", "bodyFocusWizard(4)", "red")}</div>`;
+    html += `<div class="wiz-focus-head">
+        <div>
+          <h3 class="wiz-title" style="margin:0">Nhóm cơ ưu tiên</h3>
+          <p class="muted" style="margin:2px 0 0">Chọn tối đa 3 nhóm</p>
+        </div>
+        <span class="wiz-counter ${activeMus.length >= 3 ? "full" : ""}" id="wizCounter">${activeMus.length}/3</span>
+      </div>
+      <div id="wizMap" class="body-dual">
+        <div class="body-dual-col">
+          <span class="body-dual-lbl">Mặt trước</span>
+          ${bodyMapSvg(activeMus, [], false, true)}
+        </div>
+        <div class="body-dual-col">
+          <span class="body-dual-lbl">Mặt sau</span>
+          ${bodyMapSvg(activeMus, [], true, true)}
+        </div>
+      </div>
+      <div class="muscle-chips" id="wizChips">
+        ${activeMus.length ? activeMus.map((m) => `<button type="button" class="muscle-chip" onclick="wizRemoveMuscle('${m}')" aria-label="Bỏ chọn ${esc(muscleLabel(m))}">${esc(muscleLabel(m))} <span aria-hidden="true">×</span></button>`).join("") : '<span class="muted">Phân bổ cân đối toàn thân</span>'}
+      </div>
+      ${wiz.limitMsg ? `<p class="wiz-limit-msg" id="wizLimitMsg" role="alert">${esc(wiz.limitMsg)}</p>` : ""}
+      <div class="muscle-text-grid" role="group" aria-label="Danh sách nhóm cơ">
+        ${allMuscles.map((m) => {
+          const sel = activeMus.includes(m);
+          return `<button type="button" class="muscle-text-btn ${sel ? "on" : ""}" data-muscle="${m}" aria-pressed="${sel}" onclick="wizToggleMuscle('${m}')">${esc(muscleLabel(m))}</button>`;
+        }).join("")}
+      </div>
+      <div class="flex" style="margin-top:14px">${btn("← Quay lại", "bodyFocusWizard(2)")}${btn("Tiếp tục", "bodyFocusWizard(4)", "red")}</div>`;
   } else if (wiz.step === 4) {
     const allEqKeys = Object.keys(LIB_DATA.EQUIPMENT_VI);
-    html += `<h3>Bước 4 — Môi trường, thiết bị & lịch tuần</h3>
+    html += `<h3 class="wiz-title">Môi trường, thiết bị & lịch tuần</h3>
       <div class="env-bar">${envs.map(([k, e]) => `<button type="button" class="${wiz.environment === k ? "on" : ""}" onclick="wizSelectEnv('${k}')">${esc(e.label)}</button>`).join("")}</div>
       <div class="flex" style="margin-top:8px">
         <label>Phút/buổi<input type="number" id="wMin" value="${wiz.min}" min="10" max="90" onchange="wiz.min=+this.value"></label>
@@ -879,7 +1085,7 @@ function bodyFocusWizard(step = 1) {
     };
     const wk = planWeekV2(tempPlan, state.logs);
     html +=
-      `<h3>Bước 5 — Xem trước lịch tập</h3>` +
+      `<h3 class="wiz-title">Xem trước lịch tập</h3>` +
       (wk.splitMismatch
         ? `<div class="alert-box">${esc(wk.splitMismatch)}</div>`
         : "") +
@@ -899,16 +1105,60 @@ function bodyFocusWizard(step = 1) {
     $("#wizMap").onclick = (e) => {
       const mus = e.target.dataset?.m;
       if (!mus) return;
-      wiz.focus = "custom";
-      const i = wiz.customMuscles.indexOf(mus);
-      if (i >= 0) wiz.customMuscles.splice(i, 1);
-      else if (wiz.customMuscles.length < 3) wiz.customMuscles.push(mus);
-      else {
-        wiz.customMuscles.shift();
-        wiz.customMuscles.push(mus);
-      }
-      bodyFocusWizard(3);
+      wizToggleMuscle(mus);
     };
+  }
+}
+
+function wizToggleMuscle(mus) {
+  if (!wiz) return;
+  const current =
+    wiz.focus === "custom"
+      ? [...wiz.customMuscles]
+      : [...(LIB_DATA.FOCUS_PRESETS[wiz.focus]?.muscles || [])];
+  const idx = current.indexOf(mus);
+  if (idx >= 0) {
+    current.splice(idx, 1);
+    wiz.focus = "custom";
+    wiz.customMuscles = current;
+    wiz.limitMsg = "";
+    bodyFocusWizard(3);
+  } else if (current.length < 3) {
+    current.push(mus);
+    wiz.focus = "custom";
+    wiz.customMuscles = current;
+    wiz.limitMsg = "";
+    bodyFocusWizard(3);
+  } else {
+    wiz.limitMsg =
+      "Bạn đã chọn tối đa 3 nhóm cơ. Hãy bỏ chọn 1 nhóm trước khi thêm nhóm mới.";
+    bodyFocusWizard(3);
+    requestAnimationFrame(() => {
+      const chips = $("#wizChips");
+      const counter = $("#wizCounter");
+      [chips, counter].forEach((el) => {
+        if (!el) return;
+        el.classList.remove("bm-shake-x");
+        void el.offsetWidth;
+        el.classList.add("bm-shake-x");
+      });
+    });
+  }
+}
+
+function wizRemoveMuscle(mus) {
+  if (!wiz) return;
+  const current =
+    wiz.focus === "custom"
+      ? [...wiz.customMuscles]
+      : [...(LIB_DATA.FOCUS_PRESETS[wiz.focus]?.muscles || [])];
+  const idx = current.indexOf(mus);
+  if (idx >= 0) {
+    current.splice(idx, 1);
+    wiz.focus = "custom";
+    wiz.customMuscles = current;
+    wiz.limitMsg = "";
+    bodyFocusWizard(3);
   }
 }
 
@@ -1169,6 +1419,164 @@ function setQuickMin(mins) {
   render();
 }
 
+/* ==================== Screen 01 · Workout Planner Duration Sheet ==================== */
+function renderDurationSheetBody() {
+  if (!durationDraft) return "";
+  const { dateStr, mins, expanded } = durationDraft;
+  const p = profile();
+  const basePlanId = p.id || "initial";
+  const defaultMin = p.min || 45;
+  const baseSession = planSessionForDateV2(p, dateStr, state.logs, {
+    overrideMins: defaultMin,
+  });
+  const draftSession = planSessionForDateV2(p, dateStr, state.logs, {
+    overrideMins: mins,
+  });
+  const diff = diffSessionPlansV2(baseSession, draftSession);
+  const isStarted = !!(state.active && state.active.key === dateStr);
+  const presets = [20, 30, 45, 60];
+  if (!presets.includes(defaultMin)) {
+    presets.push(defaultMin);
+    presets.sort((a, b) => a - b);
+  }
+
+  const keptToShow = expanded ? diff.kept : diff.kept.slice(0, 2);
+  const hiddenKeptCount = Math.max(0, diff.kept.length - keptToShow.length);
+  const canApply = !isStarted && !draftSession.insufficientTime && !draftSession.isRestDay && !draftSession.blocked;
+
+  let bodyNotice = "";
+  if (isStarted) {
+    bodyNotice = `<div class="dur-alert" role="status">
+      <b>Buổi tập ngày ${esc(short(dateStr))} đã bắt đầu</b>
+      <p>Danh sách bài tập và kết quả đã ghi được giữ nguyên, không ghi đè khi đổi thời lượng.</p>
+    </div>`;
+  } else if (draftSession.isRestDay) {
+    bodyNotice = `<div class="dur-alert" role="status">
+      <b>Ngày nghỉ theo lịch</b>
+      <p>Ngày ${esc(short(dateStr))} hiện là ngày nghỉ. Bạn có thể đổi lịch tuần trong Cài đặt lịch.</p>
+    </div>`;
+  } else if (draftSession.insufficientTime) {
+    bodyNotice = `<div class="dur-alert" role="alert">
+      <b>Không đủ thời gian</b>
+      <p>${esc(draftSession.insufficientReason)}</p>
+    </div>`;
+  } else {
+    bodyNotice = `
+      <div class="dur-summary">
+        <div class="dur-count">${diff.baseCount} bài → ${diff.draftCount} bài</div>
+        <p>${esc(diff.summaryText)}</p>
+      </div>
+      <div class="dur-diff-list">
+        ${keptToShow
+          .map(
+            (w) => `<div class="dur-diff-row">
+              <span class="dur-ex-name">${esc(DB_MAP[w.id]?.name_vi || resolveEx(w.id).name_vi)}</span>
+              <span class="dur-ex-status kept">Giữ ${w.sets} hiệp</span>
+            </div>`,
+          )
+          .join("")}
+        ${diff.dropped
+          .map(
+            (w) => `<div class="dur-diff-row">
+              <span class="dur-ex-name dropped">${esc(DB_MAP[w.id]?.name_vi || resolveEx(w.id).name_vi)}</span>
+              <span class="dur-ex-status dropped">Bỏ buổi này</span>
+            </div>`,
+          )
+          .join("")}
+      </div>
+      ${
+        diff.kept.length > 2
+          ? `<button type="button" class="dur-expand" onclick="toggleDurationExpand()">
+              ${expanded ? "Thu gọn danh sách bài giữ lại" : `Xem đủ ${diff.kept.length} bài được giữ lại ›`}
+            </button>`
+          : ""
+      }
+    `;
+  }
+
+  return `<div class="dur-sheet" data-date="${esc(dateStr)}">
+    <div class="dur-context">
+      <span class="dur-date">${esc(formatDateLongVi(dateStr))}</span>
+      <span class="dur-eyebrow">${esc((baseSession.kind || "Buổi tập").toUpperCase())}</span>
+    </div>
+    <div class="dur-pills" role="radiogroup" aria-label="Chọn thời lượng buổi tập">
+      ${presets
+        .map(
+          (t) => `<button type="button" role="radio" aria-checked="${mins === t}" class="dur-pill ${mins === t ? "on" : ""}" onclick="setDurationDraftMin(${t})">${t} phút</button>`,
+        )
+        .join("")}
+    </div>
+    ${bodyNotice}
+    <div class="dur-helper">
+      <span>Lịch mặc định vẫn là ${defaultMin} phút.</span>
+      <button type="button" class="link-btn" onclick="closeModal();config()">Cài đặt lịch</button>
+    </div>
+    <button type="button" class="wide red dur-apply-btn" ${canApply ? "" : "disabled"} onclick="commitDurationDraft()">
+      Áp dụng riêng ngày ${esc(short(dateStr))}
+    </button>
+    <button type="button" class="wide ghost" style="margin-top:6px" onclick="durationDraft=null;closeModal()">
+      Giữ lịch cũ
+    </button>
+  </div>`;
+}
+
+function openDurationSheet(dateStr = selected, initialMin = null) {
+  const p = profile();
+  const basePlanId = p.id || "initial";
+  const exc = getPlanException(state, dateStr, basePlanId);
+  const currentMin = initialMin != null ? Number(initialMin) : (exc?.mins ?? p.min ?? 45);
+  durationDraft = {
+    dateStr,
+    mins: currentMin,
+    expanded: false,
+  };
+  show("Đổi thời lượng", renderDurationSheetBody());
+}
+
+function setDurationDraftMin(mins) {
+  if (!durationDraft) return;
+  durationDraft.mins = Number(mins);
+  const body = d.querySelector(".dur-sheet");
+  if (body) {
+    body.outerHTML = renderDurationSheetBody();
+  } else {
+    show("Đổi thời lượng", renderDurationSheetBody());
+  }
+}
+
+function toggleDurationExpand() {
+  if (!durationDraft) return;
+  durationDraft.expanded = !durationDraft.expanded;
+  const body = d.querySelector(".dur-sheet");
+  if (body) {
+    body.outerHTML = renderDurationSheetBody();
+  }
+}
+
+function commitDurationDraft() {
+  if (!durationDraft) return;
+  const { dateStr, mins } = durationDraft;
+  if (state.active && state.active.key === dateStr) return;
+  const p = profile();
+  const basePlanId = p.id || "initial";
+  const draftSession = planSessionForDateV2(p, dateStr, state.logs, {
+    overrideMins: mins,
+  });
+  if (draftSession.insufficientTime || draftSession.isRestDay || draftSession.blocked) {
+    return;
+  }
+  if (mins === (p.min || 45)) {
+    clearPlanException(state, dateStr, basePlanId);
+  } else {
+    setPlanException(state, dateStr, basePlanId, mins);
+  }
+  durationDraft = null;
+  save();
+  closeModal();
+  render();
+  showToast(`Đã đổi thời lượng riêng ngày ${short(dateStr)} thành ${mins} phút`);
+}
+
 /* ==================== Active Workout — Full-Screen Hevy Sheet & Mini-Player ==================== */
 function ensureActiveDrafts(a) {
   if (!a) return;
@@ -1256,11 +1664,15 @@ function start(extra = false) {
       start: Date.now(),
       rest: 0,
       status: "in_progress",
+      pausedAt: 0,
+      paused: 0,
       pausedMs: 0,
     };
   }
-  if (a.paused) {
-    a.pausedMs += Date.now() - a.paused;
+  const pAt = a.pausedAt || a.paused || 0;
+  if (pAt > 0) {
+    a.pausedMs = (a.pausedMs || 0) + Math.max(0, Date.now() - pAt);
+    a.pausedAt = 0;
     a.paused = 0;
   }
   a.status = "in_progress";
@@ -1303,6 +1715,8 @@ function startSingle(eid) {
     start: Date.now(),
     rest: 0,
     status: "in_progress",
+    pausedAt: 0,
+    paused: 0,
     pausedMs: 0,
   };
   ensureActiveDrafts(state.active);
@@ -1325,10 +1739,27 @@ function resumeWorkout() {
 function pauseSession() {
   let a = state.active;
   if (!a) return;
-  a.paused = Date.now();
+  if (a.pausedAt || a.paused) return resumeFromPause();
+  const now = Date.now();
+  a.pausedAt = now;
+  a.paused = now;
   a.status = "paused";
-  workoutMinimized = true;
-  refresh();
+  save();
+  render();
+}
+
+function resumeFromPause() {
+  let a = state.active;
+  if (!a) return;
+  const pAt = a.pausedAt || a.paused || 0;
+  if (pAt > 0) {
+    a.pausedMs = (a.pausedMs || 0) + Math.max(0, Date.now() - pAt);
+  }
+  a.pausedAt = 0;
+  a.paused = 0;
+  a.status = "in_progress";
+  save();
+  render();
 }
 
 const undoButton = () =>
@@ -1397,6 +1828,9 @@ function addSetToActive(eid) {
 function toggleSetRow(qIdx, ev) {
   const a = state.active;
   if (!a) return;
+  const now = Date.now();
+  if (now - (lastToggleAt[qIdx] || 0) < 350) return;
+  lastToggleAt[qIdx] = now;
   const existingIdx = a.results.findIndex((r) => r.qIdx === qIdx);
   if (existingIdx >= 0) {
     // Only allow unchecking the most recently completed set or specific row cleanly
@@ -1502,7 +1936,7 @@ function finish(early) {
     : "completed";
   a.min = Math.max(
     1,
-    Math.round((Date.now() - a.start - (a.pausedMs || 0)) / 60000),
+    Math.round(computeElapsedMs(a) / 60000),
   );
   state.logs.push(a);
 
@@ -1528,6 +1962,36 @@ function finish(early) {
   go(0);
 }
 
+function toggleRirDetail(qIdx) {
+  openRirRows[qIdx] = !openRirRows[qIdx];
+  renderActiveOverlay();
+}
+
+function scrollSetInputIntoView(el) {
+  if (!el || !activeRoot || activeRoot.hidden) return;
+  requestAnimationFrame(() => {
+    const restDock = $("#restDock");
+    const restH = restDock ? restDock.getBoundingClientRect().height + 20 : 24;
+    const rect = el.getBoundingClientRect();
+    const viewH = window.visualViewport?.height || window.innerHeight;
+    const safeBottom = viewH - restH;
+    if (rect.bottom > safeBottom) {
+      activeRoot.scrollTop += rect.bottom - safeBottom + 12;
+    } else if (rect.top < 64) {
+      activeRoot.scrollTop -= 64 - rect.top + 12;
+    }
+  });
+}
+
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", () => {
+    const el = document.activeElement;
+    if (el && el.classList?.contains("set-inp") && !activeRoot.hidden) {
+      scrollSetInputIntoView(el);
+    }
+  });
+}
+
 function renderActiveOverlay() {
   const a = state.active;
   if (!a) {
@@ -1538,10 +2002,8 @@ function renderActiveOverlay() {
   }
 
   ensureActiveDrafts(a);
-  const elapsedSec = Math.max(
-    0,
-    Math.floor((Date.now() - a.start - (a.pausedMs || 0)) / 1000),
-  );
+  const isPaused = !!(a.pausedAt || a.paused);
+  const elapsedSec = Math.floor(computeElapsedMs(a) / 1000);
   const restRem = a.rest > Date.now() ? Math.ceil((a.rest - Date.now()) / 1000) : 0;
 
   if (workoutMinimized) {
@@ -1550,17 +2012,17 @@ function renderActiveOverlay() {
     document.body.classList.add("has-mini");
     miniBar.hidden = false;
     miniBar.innerHTML = `
-      <span class="mini-dot"></span>
+      <span class="mini-dot ${isPaused ? "paused" : ""}"></span>
       <div class="mini-info" onclick="resumeWorkout()">
         <b>${esc(a.kind)} · ${a.count}/${a.queue.length} hiệp</b>
-        <small id="miniSub">${restRem > 0 ? "Nghỉ " + fmtClock(restRem) : "Thời gian " + fmtClock(elapsedSec)}</small>
+        <small id="miniSub">${isPaused ? "Tạm dừng · " + fmtClock(elapsedSec) : restRem > 0 ? "Nghỉ " + fmtClock(restRem) : "Đã tập " + fmtClock(elapsedSec)}</small>
       </div>
       ${btn("Mở", "resumeWorkout()", "red")}
     `;
     return;
   }
 
-  // Full-screen Hevy Active Workout
+  // Full-screen One-Handed Active Workout (Ref 02 · Hevy)
   miniBar.hidden = true;
   document.body.classList.remove("has-mini");
   document.body.classList.add("workout-fullscreen");
@@ -1578,7 +2040,6 @@ function renderActiveOverlay() {
     mapG[eid].rows.push(qIdx);
   });
 
-  // Expose hidden #kg / #reps proxy inputs pointing to next undone set so programmatic $("#kg").value = 10; complete(c) works seamlessly
   const nextUndoneIdx = a.queue.findIndex(
     (_, idx) => !a.results.some((r) => r.qIdx === idx),
   );
@@ -1590,20 +2051,36 @@ function renderActiveOverlay() {
         : groups[0]?.eid || null;
 
   const blocksHtml = groups
-    .map((g) => {
+    .map((g, gIdx) => {
       const exObj = resolveEx(g.eid);
+      const isTimed =
+        exObj.logging_type === "seconds" || exObj.logging_type === "minutes";
       const needsKg = exObj.logging_type === "kg_reps";
       const unitCol =
         exObj.logging_type === "seconds"
-          ? "GIÂY"
+          ? "Thời gian (giây)"
           : exObj.logging_type === "minutes"
-            ? "PHÚT"
-            : "REPS";
+            ? "Thời gian (phút)"
+            : "Lần";
+      const targetReps =
+        a.targetReps?.[g.eid] ||
+        (exObj.logging_type === "seconds"
+          ? 25
+          : exObj.logging_type === "minutes"
+            ? 5
+            : 10);
+      const targetUnit =
+        exObj.logging_type === "seconds"
+          ? "giây"
+          : exObj.logging_type === "minutes"
+            ? "phút"
+            : "lần";
       const last = lastPerfFor(g.eid);
       const prevStr = last
-        ? `${last.kg != null ? last.kg + "×" : ""}${last.reps}`
+        ? isTimed
+          ? `${last.reps}${exObj.logging_type === "minutes" ? "p" : "s"}`
+          : `${last.kg != null ? last.kg + " × " : ""}${last.reps}`
         : "—";
-      const restS = a.rests?.[g.eid] || (exObj.exercise_type === "main" ? 120 : 75);
       const showInlineVideo = currentEid === g.eid;
       const vidUrl = exObj.media?.video;
       const posterUrl = exObj.media?.poster || "";
@@ -1628,6 +2105,7 @@ function renderActiveOverlay() {
         }
       }
 
+      const colCount = (needsKg ? 1 : 0) + 4; // Hiệp, Lần trước, [Kg], Lần/Thời gian, Xong (+ RIR on wide)
       const rowsHtml = g.rows
         .map((qIdx, sNum) => {
           const doneRow = a.results.find((r) => r.qIdx === qIdx);
@@ -1635,48 +2113,67 @@ function renderActiveOverlay() {
           const isNext = !isDone && qIdx === nextUndoneIdx;
           const dr = a.drafts[qIdx] || {};
           const kgVal = isDone ? (doneRow.kg ?? "") : (dr.kg ?? "");
-          const repsVal = isDone ? doneRow.reps : (dr.reps ?? 10);
+          const repsVal = isDone ? doneRow.reps : (dr.reps ?? targetReps);
           const rirVal = isDone ? (doneRow.rir ?? 2) : (dr.rir ?? 2);
+          const rirOpen = !!openRirRows[qIdx];
 
           return `<tr class="set-row ${isDone ? "is-done" : isNext ? "is-next" : ""}">
-            <td>${sNum + 1}</td>
-            <td>${esc(prevStr)}</td>
+            <td>
+              <span class="set-num">${sNum + 1}</span>
+              <button type="button" class="rir-chip-btn" onclick="toggleRirDetail(${qIdx})" aria-expanded="${rirOpen}" title="Chỉnh RIR hiệp ${sNum + 1}">RIR ${esc(rirVal)}</button>
+            </td>
+            <td class="set-prev">${esc(prevStr)}</td>
             ${
               needsKg
-                ? `<td><input type="number" class="set-inp" id="${isNext ? "kg" : `kg-${qIdx}`}" data-q="${qIdx}" value="${esc(kgVal)}" placeholder="kg" step="any" min="0" oninput="updateSetDraft(${qIdx},'kg',this.value)"/></td>`
+                ? `<td><input type="number" class="set-inp" id="${isNext ? "kg" : `kg-${qIdx}`}" data-q="${qIdx}" value="${esc(kgVal)}" placeholder="kg" step="any" min="0" onfocus="scrollSetInputIntoView(this)" oninput="updateSetDraft(${qIdx},'kg',this.value)"/></td>`
                 : ""
             }
-            <td><input type="number" class="set-inp" id="${isNext ? "reps" : `reps-${qIdx}`}" data-q="${qIdx}" value="${esc(repsVal)}" min="1" step="1" oninput="updateSetDraft(${qIdx},'reps',this.value)"/></td>
-            <td><input type="number" class="set-inp" style="width:44px!important" id="${isNext ? "rir" : `rir-${qIdx}`}" value="${esc(rirVal)}" min="0" max="10" step="1" oninput="updateSetDraft(${qIdx},'rir',this.value)"/></td>
-            <td><button type="button" class="set-chk ${isDone ? "checked" : ""}" aria-label="Hoàn thành hiệp ${sNum + 1}" onclick="toggleSetRow(${qIdx}, event)">✓</button></td>
-          </tr>`;
+            <td><input type="number" class="set-inp" id="${isNext ? "reps" : `reps-${qIdx}`}" data-q="${qIdx}" value="${esc(repsVal)}" min="1" step="1" onfocus="scrollSetInputIntoView(this)" oninput="updateSetDraft(${qIdx},'reps',this.value)"/></td>
+            <td class="col-rir"><input type="number" class="set-inp" style="width:44px!important" id="${isNext ? "rir" : `rir-${qIdx}`}" value="${esc(rirVal)}" min="0" max="10" step="1" onfocus="scrollSetInputIntoView(this)" oninput="updateSetDraft(${qIdx},'rir',this.value)"/></td>
+            <td><button type="button" class="set-chk ${isDone ? "checked" : ""}" aria-label="${isDone ? "Đã xong" : "Hoàn thành"} hiệp ${sNum + 1}" onclick="toggleSetRow(${qIdx}, event)">${isDone ? "✓" : "Xong"}</button></td>
+          </tr>${
+            rirOpen
+              ? `<tr class="set-rir-detail"><td colspan="${colCount + 1}">
+                  <div class="rir-detail-bar">
+                    <span>Chi tiết hiệp ${sNum + 1} · RIR (số lần dự trữ)</span>
+                    <input type="number" class="set-inp" style="width:56px!important" value="${esc(rirVal)}" min="0" max="10" step="1" onfocus="scrollSetInputIntoView(this)" oninput="updateSetDraft(${qIdx},'rir',this.value)"/>
+                  </div>
+                </td></tr>`
+              : ""
+          }`;
         })
         .join("");
 
       return `<div class="aw-ex-block">
-        <div class="aw-ex-head">
-          <div onclick="toggleAwVideo('${esc(exObj.id)}')">${renderThumb(exObj)}</div>
-          <div class="aw-ex-meta">
-            <b onclick="demo('${esc(exObj.id)}')">${esc(exObj.name_vi)}</b>
-            <small>${esc(exObj.primary_muscles.map(muscleLabel).join(", "))} · Nghỉ ${restS}s${exObj.per_side ? " · Mỗi bên" : ""}</small>
+        <div class="aw-ex-head-v2">
+          <div class="aw-eyebrow">${esc(a.kind.toUpperCase())} / BÀI ${gIdx + 1} TRÊN ${groups.length}</div>
+          <h2 class="aw-ex-title">${esc(exObj.name_vi)}</h2>
+          <div class="aw-ex-target-row">
+            <span class="aw-ex-target">${g.rows.length} hiệp × ${targetReps} ${targetUnit}${exObj.per_side ? " · Mỗi bên" : ""}</span>
+            <div class="aw-ex-links">
+              <button type="button" class="aw-tech-link" onclick="demo('${esc(exObj.id)}')">Kỹ thuật ›</button>
+              <button type="button" class="ghost aw-vid-toggle" onclick="toggleAwVideo('${esc(exObj.id)}')">${showInlineVideo ? "Ẩn video" : "▶ Video"}</button>
+            </div>
           </div>
-          <button type="button" class="ghost" onclick="toggleAwVideo('${esc(exObj.id)}')">${showInlineVideo ? "Ẩn video" : "▶ Video"}</button>
         </div>
         ${inlineStageHtml}
         <table class="set-table">
           <thead>
             <tr>
-              <th>SET</th>
-              <th>TRƯỚC</th>
-              ${needsKg ? "<th>KG</th>" : ""}
+              <th>Hiệp</th>
+              <th>Lần trước</th>
+              ${needsKg ? "<th>Kg</th>" : ""}
               <th>${unitCol}</th>
-              <th>RIR</th>
-              <th>✓</th>
+              <th class="col-rir">RIR</th>
+              <th>Xong</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
         </table>
-        <button type="button" class="aw-add-set" onclick="addSetToActive('${esc(exObj.id)}')">+ Thêm hiệp</button>
+        <div class="aw-table-foot">
+          <button type="button" class="aw-add-set-link" onclick="addSetToActive('${esc(exObj.id)}')">+ Thêm hiệp</button>
+          ${a.results.length ? `<button type="button" class="aw-undo-link" onclick="undoSet()">Hoàn tác</button>` : ""}
+        </div>
       </div>`;
     })
     .join("");
@@ -1684,39 +2181,38 @@ function renderActiveOverlay() {
   activeRoot.innerHTML = `
     <div class="aw-shell">
       <div class="aw-topbar">
-        <button type="button" class="ghost" onclick="minimizeWorkout()" aria-label="Thu nhỏ buổi tập">↓ Thu nhỏ</button>
-        <div class="aw-title">
-          <b>${esc(a.kind)}</b>
-          <small>● Đang tập luyện</small>
+        <button type="button" class="aw-min-btn" onclick="minimizeWorkout()" aria-label="Thu nhỏ buổi tập">Thu nhỏ</button>
+        <div class="aw-top-actions">
+          <button type="button" class="aw-pause-btn ${isPaused ? "is-paused" : ""}" onclick="${isPaused ? "resumeFromPause()" : "pauseSession()"}">${isPaused ? "Tiếp tục" : "Tạm dừng"}</button>
+          <button type="button" class="aw-finish-btn ${a.count >= a.queue.length ? "red" : ""}" onclick="finish(${a.count < a.queue.length})">Kết thúc</button>
         </div>
-        <button type="button" class="${a.count >= a.queue.length ? "red" : "done"}" style="min-height:36px;padding:6px 12px;font-size:13.5px" onclick="finish(${a.count < a.queue.length})">Kết thúc</button>
       </div>
 
-      <div class="aw-metrics">
-        <div><small>Thời gian</small><strong id="awElapsed">${fmtClock(elapsedSec)}</strong></div>
-        <div><small>Khối lượng</small><strong id="awVol">${fmt(volume(a.results))} kg</strong></div>
-        <div><small>Hiệp xong</small><strong>${a.count}/${a.queue.length}</strong></div>
+      <div class="aw-metrics-strip">
+        <div class="aw-metric-cell">
+          <small>${isPaused ? "Tạm dừng" : "Đã tập"}</small>
+          <strong id="awElapsed">${fmtClock(elapsedSec)}</strong>
+        </div>
+        <div class="aw-metric-cell">
+          <small>Đã xong</small>
+          <strong>${a.count}/${a.queue.length} hiệp</strong>
+        </div>
       </div>
 
       ${blocksHtml}
-
-      <div class="flex" style="margin:12px 0 24px">
-        ${undoButton()}
-        ${btn("Hủy / Kết thúc sớm", "finish(true)", "")}
-      </div>
     </div>
 
     ${
       restRem > 0
         ? `<div class="aw-rest-bar" id="restDock">
-            <div>
-              <small>Nghỉ giữa hiệp</small>
+            <div class="aw-rest-time">
+              <small>Đang nghỉ</small>
               <strong id="clock">${fmtClock(restRem)}</strong>
             </div>
             <div class="aw-rest-actions">
               <button type="button" onclick="state.active.rest=Math.max(Date.now(),state.active.rest-15000);save();tick()">−15s</button>
               <button type="button" onclick="state.active.rest+=15000;save();tick()">+15s</button>
-              <button type="button" class="red" onclick="state.active.rest=0;save();render()">Bỏ qua</button>
+              <button type="button" class="aw-rest-skip" onclick="state.active.rest=0;save();render()">Bỏ qua</button>
             </div>
           </div>`
         : ""
@@ -1757,10 +2253,8 @@ function toggleAwVideo(eid) {
 function tick() {
   const a = state.active;
   if (!a) return;
-  const elapsedSec = Math.max(
-    0,
-    Math.floor((Date.now() - a.start - (a.pausedMs || 0)) / 1000),
-  );
+  const isPaused = !!(a.pausedAt || a.paused);
+  const elapsedSec = Math.floor(computeElapsedMs(a) / 1000);
   const elClock = $("#awElapsed");
   if (elClock) elClock.textContent = fmtClock(elapsedSec);
 
@@ -1775,10 +2269,16 @@ function tick() {
     const rClock = $("#clock");
     if (rClock) rClock.textContent = fmtClock(rem);
     const mSub = $("#miniSub");
-    if (mSub) mSub.textContent = "Nghỉ " + fmtClock(rem);
+    if (mSub)
+      mSub.textContent = isPaused
+        ? "Tạm dừng · " + fmtClock(elapsedSec)
+        : "Nghỉ " + fmtClock(rem);
   } else {
     const mSub = $("#miniSub");
-    if (mSub) mSub.textContent = "Thời gian " + fmtClock(elapsedSec);
+    if (mSub)
+      mSub.textContent = isPaused
+        ? "Tạm dừng · " + fmtClock(elapsedSec)
+        : "Đã tập " + fmtClock(elapsedSec);
   }
 }
 
@@ -1814,6 +2314,14 @@ function removeRow(key, i, skipConfirm = false) {
 
 function undoRemove() {
   if (!undoStash) return;
+  if (undoStash.type === "batch" && undoStash.batchId) {
+    removeBatch(state, undoStash.batchId);
+    undoStash = null;
+    toastRoot.innerHTML = "";
+    save();
+    render();
+    return;
+  }
   const { key, index: idx, item } = undoStash;
   state[key].splice(idx, 0, item);
   undoStash = null;
@@ -2081,17 +2589,24 @@ function nutrition() {
             <div>
               <div class="tl-head">
                 <b>${title}</b>
-                <small>${slotRows.length ? fmt(slotKcal) + " kcal" : "0 kcal"}</small>
+                <div class="tl-head-right">
+                  <small>${slotRows.length ? fmt(slotKcal) + " kcal" : "0 kcal"}</small>
+                  <button type="button" class="tl-copy-btn" onclick="openCopyMealSheet('${key}')" aria-label="Chép ${title.toLowerCase()} từ hôm qua">Chép từ hôm qua</button>
+                </div>
               </div>
               ${
                 slotRows.length
                   ? slotRows
                       .map((f) => {
                         const idx = state.food.indexOf(f);
+                        const macroText =
+                          f.p == null && f.c == null && f.f == null
+                            ? "Chưa có dữ liệu"
+                            : `P ${f.p == null ? "Chưa có dữ liệu" : fmt(f.p) + "g"}`;
                         return `<div class="tl-food">
                           <div>
                             <span>${esc(f.name)}</span>
-                            <small style="display:block">${f.g || 100} g · P ${fmt(f.p)}g</small>
+                            <small style="display:block">${f.g || 100} g · ${macroText}</small>
                           </div>
                           <div style="display:flex;align-items:center;gap:8px">
                             <b>${fmt(f.value)}</b>
@@ -2171,35 +2686,390 @@ function renderQuickFoodList() {
   box.innerHTML = renderQuickFoodItems(quickMatches, savedIndices);
 }
 
-/* ==================== Progress — Apple Health Large Metric Sections (7 / 30 / 90d) ==================== */
+/* ==================== Screen 03 · Nutrition Copy Meal Sheet ==================== */
+let copyMealDraft = null;
+const MEAL_SLOTS = [
+  { key: "Sáng", title: "Bữa sáng" },
+  { key: "Trưa", title: "Bữa trưa" },
+  { key: "Phụ", title: "Bữa phụ" },
+  { key: "Tối", title: "Bữa tối" },
+];
+
+function mealTitleFor(key) {
+  return MEAL_SLOTS.find((m) => m.key === key)?.title || "Bữa trưa";
+}
+
+function openCopyMealSheet(targetMeal = "Trưa", sourceDate = dateKey(-1)) {
+  copyMealDraft = {
+    sourceDate,
+    sourceMeal: targetMeal,
+    targetDate: today,
+    targetMeal,
+    selectedIds: new Set(),
+    portionOverrides: {},
+    editingId: null,
+    pickingTarget: false,
+    pickingDate: false,
+  };
+  copyMealDraft.selectedIds = new Set(getCopyMealSourceItems().map((x) => x.id));
+  renderCopyMealSheet();
+}
+
+function getCopyMealSourceItems() {
+  if (!copyMealDraft) return [];
+  const byMeal = state.food.filter(
+    (f) =>
+      f.key === copyMealDraft.sourceDate &&
+      (f.meal || "Trưa") === copyMealDraft.sourceMeal,
+  );
+  if (byMeal.length) return byMeal;
+  return state.food.filter((f) => f.key === copyMealDraft.sourceDate);
+}
+
+function renderCopyMealSheet() {
+  if (!copyMealDraft) return;
+  const draft = copyMealDraft;
+  const srcItems = getCopyMealSourceItems();
+  const targetTitle = mealTitleFor(draft.targetMeal);
+  const previewClones = cloneMealItemsForCopy(
+    srcItems,
+    draft.selectedIds,
+    draft.portionOverrides,
+    { targetDate: draft.targetDate, targetMeal: draft.targetMeal, batchId: "preview" },
+  );
+  const summary = sumMealSelection(previewClones);
+
+  const availDates = [
+    ...new Set(state.food.map((f) => f.key).filter((k) => k && k !== today)),
+  ]
+    .sort((a, b) => b.localeCompare(a))
+    .slice(0, 7);
+
+  let listHtml = "";
+  if (!srcItems.length) {
+    listHtml = `
+      <div class="copy-empty">
+        <p>Ngày ${short(draft.sourceDate)} chưa có món ăn nào được ghi nhận.</p>
+        <div class="flex" style="margin-top:12px">
+          ${
+            availDates.length
+              ? `<button type="button" class="btn" onclick="copyMealDraft.pickingDate=!copyMealDraft.pickingDate;renderCopyMealSheet()">Chọn ngày khác</button>`
+              : ""
+          }
+          <button type="button" class="btn red" onclick="closeModal();setTimeout(()=>{const sb=$('.search-box');if(sb){sb.focus();sb.scrollIntoView({behavior:'smooth',block:'center'});}},60)">Tìm món ăn</button>
+        </div>
+        ${
+          draft.pickingDate && availDates.length
+            ? `<div class="chips" style="margin-top:10px">${availDates
+                .map(
+                  (dk) =>
+                    `<button type="button" class="btn" onclick="changeCopyMealSourceDate('${esc(dk)}')">${short(dk)}</button>`,
+                )
+                .join("")}</div>`
+            : ""
+        }
+      </div>
+    `;
+  } else {
+    listHtml = `
+      <div class="copy-meal-list">
+        ${srcItems
+          .map((item) => {
+            const isSel = draft.selectedIds.has(item.id);
+            const curG =
+              draft.portionOverrides[item.id] ?? (Number(item.g) || 100);
+            const singleClone = cloneMealItemsForCopy(
+              [item],
+              [item.id],
+              draft.portionOverrides,
+              { targetDate: draft.targetDate, targetMeal: draft.targetMeal, batchId: "p" },
+            )[0];
+            const isEditing = draft.editingId === item.id;
+            const macroLine =
+              singleClone.p == null && singleClone.c == null && singleClone.f == null
+                ? "Chưa có dữ liệu"
+                : `P ${singleClone.p == null ? "Chưa có dữ liệu" : fmt(singleClone.p) + "g"} · C ${singleClone.c == null ? "Chưa có dữ liệu" : fmt(singleClone.c) + "g"} · F ${singleClone.f == null ? "Chưa có dữ liệu" : fmt(singleClone.f) + "g"}`;
+            return `<div class="copy-item-wrap ${isSel ? "selected" : ""}" data-copy-item-id="${esc(item.id)}">
+              <div class="copy-item-row">
+                <button type="button" class="copy-check-zone" role="checkbox" aria-checked="${isSel}" onclick="toggleCopyMealItem('${esc(item.id)}')" aria-pressed="${isSel}" aria-label="${isSel ? "Bỏ chọn" : "Chọn"} ${esc(item.name)}">
+                  <span class="copy-check-circle ${isSel ? "checked" : ""}">${isSel ? "✓" : ""}</span>
+                </button>
+                <button type="button" class="copy-content-zone" onclick="editCopyMealPortion('${esc(item.id)}')" aria-label="Sửa khẩu phần ${esc(item.name)}">
+                  <span class="copy-item-main">
+                    <b>${esc(item.name)}</b>
+                    <small class="copy-item-meta">${curG} g · ${macroLine}</small>
+                  </span>
+                  <strong class="copy-item-kcal">${fmt(singleClone.value)} kcal</strong>
+                </button>
+              </div>
+              ${
+                isEditing
+                  ? `<div class="copy-portion-editor">
+                      <label class="copy-portion-label">Khẩu phần (g)
+                        <input type="number" min="1" max="5000" step="any" value="${curG}" onchange="setCopyMealPortion('${esc(item.id)}', this.value)" oninput="setCopyMealPortion('${esc(item.id)}', this.value, true)"/>
+                      </label>
+                      <div class="chips">${[50, 100, 150, 200, 250]
+                        .map(
+                          (gVal) =>
+                            `<button type="button" class="btn ${curG === gVal ? "on" : ""}" onclick="setCopyMealPortion('${esc(item.id)}', ${gVal})">${gVal}g</button>`,
+                        )
+                        .join("")}</div>
+                    </div>`
+                  : ""
+              }
+            </div>`;
+          })
+          .join("")}
+      </div>
+      <p class="copy-helper-hint">Chạm vào món để sửa khẩu phần.</p>
+    `;
+  }
+
+  const body = `
+    <div class="copy-sheet">
+      <div class="copy-kicker">TỪ NHẬT KÝ ${short(draft.sourceDate)}</div>
+      <div class="copy-target-row">
+        <div>
+          <small>Chép vào</small>
+          <strong>${targetTitle} hôm nay</strong>
+        </div>
+        <button type="button" class="btn ghost" onclick="copyMealDraft.pickingTarget=!copyMealDraft.pickingTarget;renderCopyMealSheet()">Đổi</button>
+      </div>
+      ${
+        draft.pickingTarget
+          ? `<div class="chips" style="margin-bottom:10px">${MEAL_SLOTS.map(
+              (m) =>
+                `<button type="button" class="btn ${draft.targetMeal === m.key ? "red" : ""}" onclick="changeCopyMealTarget('${m.key}')">${m.title}</button>`,
+            ).join("")}</div>`
+          : ""
+      }
+      ${listHtml}
+      ${
+        srcItems.length
+          ? `<div class="copy-summary-bar">
+              <span>Đã chọn <b id="copySummaryCount">${summary.count}</b> món</span>
+              <strong id="copySummaryKcal">${fmt(summary.kcal)} kcal</strong>
+            </div>
+            <button type="button" class="btn red copy-commit-btn" ${summary.count === 0 ? "disabled" : ""} onclick="commitCopyMeal()">Thêm vào ${targetTitle.toLowerCase()}</button>`
+          : ""
+      }
+    </div>
+  `;
+
+  const existingSheet = d.open && d.querySelector(".copy-sheet");
+  if (existingSheet) {
+    const scrollTop = d.scrollTop;
+    const hEl = d.querySelector("header h2, .modal-title, h3");
+    if (hEl) hEl.textContent = `Chép ${targetTitle.toLowerCase()}`;
+    existingSheet.outerHTML = body.trim();
+    d.scrollTop = scrollTop;
+  } else {
+    show(`Chép ${targetTitle.toLowerCase()}`, body);
+  }
+}
+
+function toggleCopyMealItem(itemId) {
+  if (!copyMealDraft) return;
+  if (copyMealDraft.selectedIds.has(itemId)) {
+    copyMealDraft.selectedIds.delete(itemId);
+  } else {
+    copyMealDraft.selectedIds.add(itemId);
+  }
+  renderCopyMealSheet();
+}
+
+function editCopyMealPortion(itemId) {
+  if (!copyMealDraft) return;
+  copyMealDraft.editingId = copyMealDraft.editingId === itemId ? null : itemId;
+  renderCopyMealSheet();
+}
+
+function setCopyMealPortion(itemId, val, silent = false) {
+  if (!copyMealDraft) return;
+  const numVal = Number(val);
+  if (!Number.isFinite(numVal) || numVal <= 0 || numVal > 5000) return;
+  copyMealDraft.portionOverrides[itemId] = numVal;
+  if (!silent) {
+    renderCopyMealSheet();
+    return;
+  }
+  const srcItems = getCopyMealSourceItems();
+  const item = srcItems.find((x) => x.id === itemId);
+  if (item) {
+    const singleClone = cloneMealItemsForCopy(
+      [item],
+      [item.id],
+      copyMealDraft.portionOverrides,
+      { targetDate: copyMealDraft.targetDate, targetMeal: copyMealDraft.targetMeal, batchId: "p" },
+    )[0];
+    const macroLine =
+      singleClone.p == null && singleClone.c == null && singleClone.f == null
+        ? "Chưa có dữ liệu"
+        : `P ${singleClone.p == null ? "Chưa có dữ liệu" : fmt(singleClone.p) + "g"} · C ${singleClone.c == null ? "Chưa có dữ liệu" : fmt(singleClone.c) + "g"} · F ${singleClone.f == null ? "Chưa có dữ liệu" : fmt(singleClone.f) + "g"}`;
+    const wrap = d.querySelector(`.copy-item-wrap[data-copy-item-id="${CSS.escape(itemId)}"]`);
+    if (wrap) {
+      const metaEl = wrap.querySelector(".copy-item-meta");
+      const kcalEl = wrap.querySelector(".copy-item-kcal");
+      if (metaEl) metaEl.textContent = `${numVal} g · ${macroLine}`;
+      if (kcalEl) kcalEl.textContent = `${fmt(singleClone.value)} kcal`;
+    }
+  }
+  const previewClones = cloneMealItemsForCopy(
+    srcItems,
+    copyMealDraft.selectedIds,
+    copyMealDraft.portionOverrides,
+    { targetDate: copyMealDraft.targetDate, targetMeal: copyMealDraft.targetMeal, batchId: "preview" },
+  );
+  const summary = sumMealSelection(previewClones);
+  const cntEl = $("#copySummaryCount");
+  const kcalSumEl = $("#copySummaryKcal");
+  if (cntEl) cntEl.textContent = String(summary.count);
+  if (kcalSumEl) kcalSumEl.textContent = `${fmt(summary.kcal)} kcal`;
+}
+
+function changeCopyMealTarget(mealKey) {
+  if (!copyMealDraft) return;
+  copyMealDraft.targetMeal = mealKey;
+  copyMealDraft.pickingTarget = false;
+  renderCopyMealSheet();
+}
+
+function changeCopyMealSourceDate(dateStr) {
+  if (!copyMealDraft) return;
+  copyMealDraft.sourceDate = dateStr;
+  copyMealDraft.pickingDate = false;
+  copyMealDraft.editingId = null;
+  copyMealDraft.portionOverrides = {};
+  const items = getCopyMealSourceItems();
+  copyMealDraft.selectedIds = new Set(items.map((x) => x.id));
+  renderCopyMealSheet();
+}
+
+function commitCopyMeal() {
+  if (!copyMealDraft) return;
+  const srcItems = getCopyMealSourceItems();
+  const batchId = "batch_" + uid();
+  const cloned = cloneMealItemsForCopy(
+    srcItems,
+    copyMealDraft.selectedIds,
+    copyMealDraft.portionOverrides,
+    {
+      targetDate: copyMealDraft.targetDate,
+      targetMeal: copyMealDraft.targetMeal,
+      batchId,
+    },
+  );
+  if (!cloned.length) return;
+  const sum = sumMealSelection(cloned);
+  state.food.push(...cloned);
+  undoStash = { type: "batch", batchId };
+  copyMealDraft = null;
+  save();
+  closeModal();
+  render();
+  showToast(`Đã thêm ${sum.count} món (+${fmt(sum.kcal)} kcal)`, true);
+}
+
+/* ==================== Progress — Editorial Metric Sections (UI Lab 05) ==================== */
+let progressChartData = [];
+
+function scrubProgressChart(evt) {
+  const svg = evt.currentTarget;
+  const tip = $("#progressTooltip");
+  const dot = $("#progressHoverDot");
+  if (!svg || !progressChartData.length) return;
+  const rect = svg.getBoundingClientRect();
+  const relX = ((evt.clientX - rect.left) / Math.max(1, rect.width)) * 300;
+  let nearest = progressChartData[0];
+  let bestDist = Infinity;
+  for (const pt of progressChartData) {
+    const dist = Math.abs(pt.x - relX);
+    if (dist < bestDist) {
+      bestDist = dist;
+      nearest = pt;
+    }
+  }
+  if (tip) {
+    tip.textContent = `${short(nearest.key)} · ${fmt(nearest.value)} kg`;
+    tip.classList.add("visible");
+  }
+  if (dot) {
+    dot.setAttribute("cx", nearest.x.toFixed(1));
+    dot.setAttribute("cy", nearest.y.toFixed(1));
+    dot.setAttribute("opacity", "1");
+  }
+}
+
+function clearProgressScrub() {
+  const tip = $("#progressTooltip");
+  const dot = $("#progressHoverDot");
+  if (tip) tip.classList.remove("visible");
+  if (dot) dot.setAttribute("opacity", "0");
+}
+
 function progress() {
   const st = computeStreakV2(state, today);
-  const w = state.weights;
-  const avg = average(w, dateKey());
+  const isValidWeight = (r) =>
+    r &&
+    typeof r.key === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(r.key) &&
+    Number.isFinite(Date.parse(r.key)) &&
+    Number.isFinite(Number(r.value)) &&
+    Number(r.value) > 0;
+  const w = state.weights.filter(isValidWeight);
+  const latestWeight = w.length
+    ? [...w].sort((a, b) => a.key.localeCompare(b.key)).at(-1)
+    : null;
   const rows = w
     .filter((r) => r.key >= dateKey(1 - range) && r.key <= dateKey())
     .sort((a, b) => a.key.localeCompare(b.key));
-  const v = rows.map((r) => r.value);
+  const periodAvg = rows.length
+    ? rows.reduce((s, r) => s + Number(r.value), 0) / rows.length
+    : null;
+  const v = rows.map((r) => Number(r.value));
   const lo = v.length ? Math.min(...v) - 0.8 : 0;
   const hi = v.length ? Math.max(...v) + 0.8 : 100;
   const spanDays = Math.max(1, range - 1);
-  const pts = rows.map((r) => [
-    12 +
-      276 *
-        (1 +
-          (Date.parse(r.key) - Date.parse(dateKey())) / 86400000 / spanDays),
-    12 + (86 * (hi - r.value)) / Math.max(0.1, hi - lo),
-  ]);
+  const pts = rows.map((r) => {
+    const x =
+      rows.length === 1
+        ? 150
+        : 16 +
+          268 *
+            (1 +
+              (Date.parse(r.key) - Date.parse(dateKey())) /
+                86400000 /
+                spanDays);
+    const y =
+      rows.length === 1
+        ? 55
+        : 16 + (78 * (hi - Number(r.value))) / Math.max(0.1, hi - lo);
+    return { x, y, key: r.key, value: Number(r.value), row: r };
+  });
+  progressChartData = pts;
 
   const periodLogs = state.logs.filter(
     (x) => x.key >= dateKey(1 - range) && x.status !== "skipped",
   );
   const totalVol = volume(periodLogs.flatMap((l) => l.results || []));
+  const periodWaist = state.waist
+    .filter((x) => x && x.key >= dateKey(1 - range) && Number(x.value) > 0)
+    .sort((a, b) => a.key.localeCompare(b.key));
+  const latestWaist = periodWaist.at(-1) || state.waist.at(-1) || null;
   const lastLog = [...state.logs].reverse().find((l) => (l.results || []).length);
   const rev = lastLog ? coachSessionReviewV2(lastLog, profile(), state.logs) : null;
 
+  const segIdx = range === 7 ? 0 : range === 30 ? 1 : 2;
+  const pathD =
+    pts.length >= 2
+      ? pts
+          .map((pt, i) => `${i === 0 ? "M" : "L"}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`)
+          .join(" ")
+      : "";
+
   return `
-    <div class="seg">
+    <div class="seg seg-sliding" data-seg-idx="${segIdx}">
+      <span class="seg-thumb" style="transform:translateX(${segIdx * 100}%)"></span>
       ${[7, 30, 90]
         .map(
           (dNum) =>
@@ -2208,41 +3078,54 @@ function progress() {
         .join("")}
     </div>
 
-    <section>
+    <section class="prog-weight-sec">
       <div class="row">
-        <small>CHUỖI DUY TRÌ & ĐIỂM DANH</small>
-        <span class="subpill ${st.checkedToday ? "ok" : ""}">${st.checkedToday ? "✓ Đã điểm danh hôm nay" : "Chưa điểm danh"}</span>
+        <small>CÂN NẶNG (${range} NGÀY)</small>
+        <span id="progressTooltip" class="prog-tooltip" aria-live="polite"></span>
       </div>
-      <div class="row" style="margin-top:6px">
-        <div><strong style="font-size:28px">${st.streak} ngày</strong><br><small>Kỷ lục: ${st.best} ngày · Tổng: ${st.totalDays} ngày hoạt động</small></div>
-        ${btn(st.checkedToday ? "Đã check-in" : "Check-in", "checkInToday(event)", st.checkedToday ? "done" : "red")}
-      </div>
-    </section>
-
-    <section>
-      <div class="row">
-        <small>XU HƯỚNG CÂN NẶNG (${range} NGÀY)</small>
-        ${btn("+ Ghi cân", "add(true)", "ghost")}
-      </div>
-      <div class="row" style="align-items:baseline;margin:4px 0 8px">
-        <strong style="font-size:28px">${fmt(w.at(-1)?.value)} kg</strong>
-        <small>TB 7 ngày: ${fmt(avg)} kg</small>
+      <div class="row" style="align-items:baseline;margin:6px 0 10px">
+        <div>
+          <strong class="prog-big-val">${latestWeight ? fmt(latestWeight.value) + " kg" : "—"}</strong>
+          <small class="prog-latest-lbl">${latestWeight ? `Gần nhất · ${short(latestWeight.key)}` : "Chưa có dữ liệu"}</small>
+        </div>
+        ${periodAvg != null ? `<small>TB ${range} ngày: ${fmt(periodAvg)} kg</small>` : ""}
       </div>
       ${
-        pts.length
-          ? `<svg viewBox="0 0 300 110" width="100%" style="display:block"><line x1="12" y1="98" x2="288" y2="98" stroke="var(--line)" stroke-width="1"/><polyline points="${pts.map((p) => p.join(",")).join(" ")}" stroke="#de2036" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${pts
-              .map(
-                ([x, y], idx) =>
-                  `<circle cx="${x}" cy="${y}" r="4.5" fill="#de2036" onclick="add(true,${w.indexOf(rows[idx])})"/>`,
-              )
-              .join("")}</svg><div class="row"><small>${short(dateKey(1 - range))}</small><small>${fmt(lo)} – ${fmt(hi)} kg</small><small>${short(today)}</small></div>`
-          : `<small>Chưa có số đo cân nặng trong ${range} ngày qua.</small>`
+        pts.length === 0
+          ? `<div class="prog-empty">
+              <p>Chưa có số đo cân nặng trong ${range} ngày qua. Ghi lần đầu để theo dõi xu hướng.</p>
+              ${btn("Ghi số đo", "add(true)", "red")}
+            </div>`
+          : `<svg class="prog-chart-svg" viewBox="0 0 300 112" width="100%" onpointerdown="scrubProgressChart(event)" onpointermove="if(event.buttons)scrubProgressChart(event)" onpointerup="clearProgressScrub()" onpointerleave="clearProgressScrub()">
+              <line x1="16" y1="22" x2="284" y2="22" stroke="var(--line)" stroke-width="1"/>
+              <line x1="16" y1="58" x2="284" y2="58" stroke="var(--line)" stroke-width="1"/>
+              <line x1="16" y1="96" x2="284" y2="96" stroke="var(--line)" stroke-width="1"/>
+              ${
+                pts.length >= 2
+                  ? `<path class="trend-path" d="${pathD}" stroke="#de2036" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+                  : ""
+              }
+              ${pts
+                .map(
+                  (pt) =>
+                    `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${pts.length === 1 ? "6" : "4"}" fill="#de2036" onclick="add(true,${state.weights.indexOf(pt.row)})"/>`,
+                )
+                .join("")}
+              <circle id="progressHoverDot" cx="0" cy="0" r="6" fill="#181a21" stroke="#fff" stroke-width="2" opacity="0" pointer-events="none"/>
+            </svg>
+            <div class="row prog-axis">
+              <small>${short(dateKey(1 - range))}</small>
+              <small>${pts.length === 1 ? `${short(pts[0].key)} · ${fmt(pts[0].value)} kg` : `${fmt(lo)} – ${fmt(hi)} kg`}</small>
+              <small>${short(today)}</small>
+            </div>`
       }
       ${
         w.length
-          ? `<details style="margin-top:10px;padding:10px 12px"><summary>Lịch sử cân nặng (${w.length})</summary>${w
+          ? `<details style="margin-top:10px;padding:10px 12px"><summary>Lịch sử cân nặng (${w.length})</summary>${state.weights
+              .map((r, idx) => ({ r, idx }))
+              .filter(({ r }) => isValidWeight(r))
               .map(
-                (r, idx) =>
+                ({ r, idx }) =>
                   `<div class="flat-row"><span>${short(r.key)} · <b>${fmt(r.value)} kg</b></span><div>${btn("Sửa", `add(true,${idx})`, "ghost")}${btn("Xóa", `removeRow('weights',${idx},true)`, "ghost")}</div></div>`,
               )
               .reverse()
@@ -2252,18 +3135,41 @@ function progress() {
       }
     </section>
 
+    <div class="flat-group prog-summary-list">
+      <div class="flat-row">
+        <span>Buổi tập (${range} ngày)</span>
+        <strong>${periodLogs.length}</strong>
+      </div>
+      <div class="flat-row">
+        <span>Tổng tải (${range} ngày)</span>
+        <strong>${fmt(totalVol)} kg</strong>
+      </div>
+      <div class="flat-row" onclick="addWaist()" style="cursor:pointer">
+        <span>Vòng eo</span>
+        <strong>${latestWaist ? fmt(latestWaist.value) + " cm" : "—"}</strong>
+      </div>
+      <div class="flat-row">
+        <span>Chuỗi duy trì</span>
+        <strong>${st.streak} ngày</strong>
+      </div>
+    </div>
+
+    <div style="margin:14px 0">
+      ${btn("Ghi số đo", "add(true)", "red")}
+    </div>
+
     <section>
       <div class="row">
-        <small>KHỐI LƯỢNG TẬP LUYỆN (${range} NGÀY)</small>
-        ${btn("Vòng eo: " + fmt(state.waist.at(-1)?.value) + " cm", "addWaist()", "ghost")}
+        <small>ĐIỂM DANH HÔM NAY</small>
+        <span class="subpill ${st.checkedToday ? "ok" : ""}">${st.checkedToday ? "✓ Đã điểm danh" : "Chưa điểm danh"}</span>
       </div>
-      <div class="row" style="align-items:baseline;margin:4px 0 10px">
-        <strong style="font-size:28px">${periodLogs.length} buổi</strong>
-        <small>Tổng tải: ${fmt(totalVol)} kg</small>
+      <div class="row" style="margin-top:6px">
+        <small>Kỷ lục: ${st.best} ngày · Tổng: ${st.totalDays} ngày hoạt động</small>
+        ${btn(st.checkedToday ? "Đã check-in" : "Check-in", "checkInToday(event)", st.checkedToday ? "done" : "")}
       </div>
       ${
         rev
-          ? `<div style="border-top:1px solid var(--line);padding-top:8px">${rev.muscleLines
+          ? `<div style="border-top:1px solid var(--line);padding-top:8px;margin-top:10px">${rev.muscleLines
               .map(
                 (ml) =>
                   `<div class="coach-line"><span>${esc(ml.name)} (7 ngày)</span><b>${ml.done}/${ml.target} hiệp</b></div>`,
@@ -2444,7 +3350,10 @@ function home() {
 
     <div class="sec-head">
       <h2>Buổi tập hôm nay</h2>
-      <button type="button" class="ghost" onclick="bodyFocusWizard(0)">Đổi lịch</button>
+      <div class="flex" style="gap:6px">
+        <button type="button" class="ghost" onclick="bodyFocusWizard(0)">Chỉnh lịch</button>
+        <button type="button" class="ghost" onclick="initWizFromProfile();if(profile().focus!=='custom'){wiz.focus='custom';wiz.customMuscles=[];}bodyFocusWizard(3)">Nhóm cơ</button>
+      </div>
     </div>
     ${compactWorkoutCard(true)}
 
@@ -2615,12 +3524,18 @@ function training() {
     calendar() +
     /* 04 Chips: Duration · Environment · Body Split */
     `<div class="chips">
-      ${[30, 45, 60]
-        .map(
-          (t) =>
-            `<button type="button" class="pill ${p.min === t ? "on" : ""}" onclick="setQuickMin(${t})">${t} phút</button>`,
-        )
-        .join("")}
+      ${(() => {
+        const exc = getPlanException(state, selected, p.id || "initial");
+        const effMin = exc?.mins ?? p.min ?? 45;
+        return `<button type="button" class="pill on" id="durChip" onclick="openDurationSheet('${selected}')">${effMin} phút${exc ? " · Riêng " + short(selected) : ""} ▾</button>` +
+          [20, 30, 45, 60]
+            .filter((t) => t !== effMin)
+            .map(
+              (t) =>
+                `<button type="button" class="pill" onclick="openDurationSheet('${selected}', ${t})">${t} phút</button>`,
+            )
+            .join("");
+      })()}
       ${Object.entries(LIB_DATA.ENVIRONMENTS)
         .map(
           ([k, e]) =>
@@ -2759,6 +3674,14 @@ function respond(i, status) {
   render();
 }
 
+function declineCoachShorten() {
+  state.flags ??= {};
+  state.flags[today + ":coachDeclined"] = true;
+  save();
+  render();
+  showToast("Đã giữ nguyên lịch tập hôm nay");
+}
+
 function coachPage() {
   const p = profile();
   const np = normalizeProfileV2(p);
@@ -2771,8 +3694,69 @@ function coachPage() {
   const protTarget = p.protein || 130;
   const protGap = Math.max(0, Math.round(protTarget - protNow));
 
+  const basePlanId = p.id || "initial";
+  const todayEx = getPlanException(state, today, basePlanId);
+  const currentTodayMin = todayEx ? Number(todayEx.mins) : Number(p.min || 45);
+  const baseToday = planSessionForDateV2(p, today, state.logs, {
+    overrideMins: currentTodayMin,
+  });
+  const canSuggestShorten =
+    !state.active &&
+    !daily(today) &&
+    !baseToday.isRestDay &&
+    !baseToday.blocked &&
+    currentTodayMin > 30 &&
+    !state.flags?.[today + ":coachDeclined"];
+  const draft30 = canSuggestShorten
+    ? planSessionForDateV2(p, today, state.logs, { overrideMins: 30 })
+    : null;
+  const diff30 = draft30 ? diffSessionPlansV2(baseToday, draft30) : null;
+
+  const shortenCard = canSuggestShorten && diff30
+    ? `<section class="coach-offer">
+        <div class="coach-offer-head">
+          <span class="coach-kicker-red">HÔM NAY</span>
+          <span class="coach-scope-badge">Chỉ hôm nay</span>
+        </div>
+        <h2 class="coach-offer-title">Bạn có 30 phút?</h2>
+        <p class="coach-offer-sub">Giữ bài chính, bớt ${diff30.dropped.length || 1} bài phụ.</p>
+        <div class="coach-diff-list">
+          <div class="coach-diff-row">
+            <span>Thời lượng</span>
+            <strong>${currentTodayMin} phút → 30 phút</strong>
+          </div>
+          <div class="coach-diff-row">
+            <span>Số bài tập</span>
+            <strong>${diff30.baseCount} bài → ${diff30.draftCount} bài</strong>
+          </div>
+        </div>
+        <div class="coach-offer-actions">
+          <button type="button" class="btn red" onclick="openDurationSheet('${today}', 30)">Xem thay đổi</button>
+          <button type="button" class="coach-decline-link" onclick="declineCoachShorten()">Để sau</button>
+        </div>
+      </section>`
+    : "";
+
   return `
-    <p class="muted" style="margin-top:0">Đồng hành theo nhịp phục hồi và dữ liệu thực tế trên thiết bị của bạn.</p>
+    <div class="coach-hero-banner coach-hero" data-coach-hero aria-hidden="true">
+      <svg viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+        <defs>
+          <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#181a21"/>
+            <stop offset="65%" stop-color="#2b2f3a"/>
+            <stop offset="100%" stop-color="#111318"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="180" fill="url(#cg)"/>
+        <line x1="0" y1="142" x2="600" y2="142" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+        <circle cx="480" cy="72" r="54" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+        <circle cx="480" cy="72" r="32" fill="none" stroke="#de2036" stroke-opacity="0.55" stroke-width="2"/>
+        <text x="24" y="112" fill="#ffffff" fill-opacity="0.9" font-size="13" font-weight="700" letter-spacing="2.4">BETTERME COACH</text>
+        <text x="24" y="132" fill="#ffffff" fill-opacity="0.6" font-size="11">Điều chỉnh linh hoạt theo nhịp phục hồi thực tế</text>
+      </svg>
+    </div>
+
+    ${shortenCard}
 
     <div class="insight-card">
       <div class="insight-kicker ${st.checkedToday ? "k-ok" : ""}">NHỊP ĐỘ HẰNG NGÀY</div>
@@ -2919,7 +3903,11 @@ function render() {
 
 reduce.onchange = () => {
   play = !reduce.matches;
-  if ($("#pause")) $("#pause").textContent = play ? "Tạm dừng" : "Phát mẫu";
+  const pauseBtn = $("#pause");
+  if (pauseBtn) {
+    pauseBtn.innerHTML = playPauseSvg(play);
+    pauseBtn.setAttribute("aria-label", play ? "Tạm dừng" : "Phát mẫu");
+  }
   const v = $("#exVideo");
   if (v && reduce.matches) v.pause();
   const awV = $("#awLiveVideo");
@@ -2936,14 +3924,25 @@ function sync() {
 }
 document.addEventListener("visibilitychange", sync);
 setInterval(sync, 500);
+if (window.__bmInitialSubTab === "library") {
+  page = 1;
+  workoutSubTab = "library";
+  delete window.__bmInitialSubTab;
+}
 render();
 if ("serviceWorker" in navigator && location.protocol !== "file:")
   navigator.serviceWorker.register("./sw.js").then((reg) => reg.update?.()).catch(() => {});
 
 function planned(p, k, opts = {}) {
-  let r = planSessionV2(p, k, state.logs, opts);
-  let change = state.change?.[k];
   const pid = p.id || "initial";
+  const exc = getPlanException(state, k, pid);
+  const overrideMins = opts.overrideMins ?? exc?.mins;
+  let r = planSessionForDateV2(p, k, state.logs, {
+    ...opts,
+    ...(overrideMins != null ? { overrideMins } : {}),
+  });
+  let change = state.change?.[k];
+  const effMin = overrideMins ?? p.min ?? 45;
   if (change && change.plan === pid && !r.isRestDay && !r.blocked) {
     for (let [from, to] of change.pairs) {
       if (!r.ids.includes(from)) continue;
@@ -2959,7 +3958,32 @@ function planned(p, k, opts = {}) {
       r.seconds = calcSessionSeconds(
         r.work,
         DB_MAP,
-        p.min || 45,
+        effMin,
+        LIB_DATA.RULES.draft_defaults,
+      );
+    }
+  }
+  const added = getAddedExercisesForDate(k);
+  if (added.length && !r.isRestDay && !r.blocked) {
+    let mutated = false;
+    for (const eid of added) {
+      if (!DB_MAP.has(eid) || r.ids.includes(eid)) continue;
+      const exObj = DB_MAP.get(eid);
+      const isTimed = exObj?.logging_type === "seconds";
+      r.ids = [...r.ids, eid];
+      r.queue = [...r.queue, ...Array(3).fill(eid)];
+      r.work = [...r.work, { id: eid, sets: 3, rest: 90 }];
+      r.counts = { ...r.counts, [eid]: 3 };
+      r.rests = { ...r.rests, [eid]: 90 };
+      r.repRanges = { ...r.repRanges, [eid]: isTimed ? [20, 30] : [8, 12] };
+      r.targetReps = { ...r.targetReps, [eid]: isTimed ? "20–30 giây" : "8–12" };
+      mutated = true;
+    }
+    if (mutated) {
+      r.seconds = calcSessionSeconds(
+        r.work,
+        DB_MAP,
+        effMin,
         LIB_DATA.RULES.draft_defaults,
       );
     }

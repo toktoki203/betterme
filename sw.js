@@ -1,4 +1,4 @@
-const cache = "betterme-v2.2-video",
+const cache = "betterme-v2.5-m4",
   files = [
     "./",
     "./index.html",

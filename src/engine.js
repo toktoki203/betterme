@@ -210,6 +210,7 @@ function volume(rows) {
 /* ==================== V2 Adaptive Engine ==================== */
 
 function normalizeProfileV2(p = {}) {
+  p = p && typeof p === "object" ? p : {};
   const lib = LIB || {};
   const rules = lib.RULES || {};
   const levelMap = {
@@ -1275,29 +1276,278 @@ function computeStreakV2(stateObj, refKey = dateKey()) {
   };
 }
 
-if (typeof module !== "undefined") {
-  module.exports = {
-    estimate,
-    portion,
-    routine,
-    average,
-    coach,
-    dateKey,
-    weekday,
-    catalog,
-    total,
-    waterOn,
-    volume,
-    normalizeProfileV2,
-    filterExercises,
-    calcExerciseSeconds,
-    calcSessionSeconds,
-    compressSessionToBudget,
-    planSessionV2,
-    planWeekV2,
-    replaceCandidatesV2,
-    doubleProgressionV2,
-    coachSessionReviewV2,
-    computeStreakV2,
+function planSessionForDateV2(profile, dateStr, history = [], opts = {}) {
+  const np = normalizeProfileV2(profile);
+  const rawMinutes =
+    opts.overrideMins != null
+      ? Number(opts.overrideMins)
+      : opts.minutes != null
+        ? Number(opts.minutes)
+        : np.min || 45;
+  if (!Number.isFinite(rawMinutes) || rawMinutes < 10) {
+    const safeReq = Number.isFinite(rawMinutes) ? Math.round(rawMinutes) : 0;
+    return {
+      blocked: false,
+      isRestDay: false,
+      kind: "",
+      work: [],
+      ids: [],
+      queue: [],
+      counts: {},
+      rests: {},
+      repRanges: {},
+      targetReps: {},
+      seconds: 0,
+      flags: { insufficient_time: true },
+      reasons: [],
+      requestedMinutes: safeReq,
+      insufficientTime: true,
+      insufficientReason: Number.isFinite(rawMinutes)
+        ? `Thời lượng ${safeReq} phút quá ngắn (tối thiểu 10 phút). Hãy chọn mốc dài hơn.`
+        : "Thời lượng không hợp lệ (tối thiểu 10 phút). Hãy chọn mốc dài hơn.",
+    };
+  }
+  const requestedMinutes = Math.min(90, Math.max(10, Math.round(rawMinutes)));
+  const session = planSessionV2(profile, dateStr, history, {
+    ...opts,
+    minutes: requestedMinutes,
+  });
+  let insufficientTime = false;
+  let insufficientReason = "";
+  if (!session.isRestDay && !session.blocked) {
+    if (!session.work || session.work.length === 0) {
+      insufficientTime = true;
+      insufficientReason = `Thời lượng ${requestedMinutes} phút không đủ cho buổi tập tối thiểu với thiết bị hiện tại. Hãy chọn mốc dài hơn.`;
+    } else if (session.seconds > requestedMinutes * 60) {
+      insufficientTime = true;
+      insufficientReason = `Thời lượng ${requestedMinutes} phút không đủ hoàn thành các bài tối thiểu (~${Math.ceil(session.seconds / 60)} phút). Hãy chọn mốc dài hơn.`;
+    }
+  }
+  return {
+    ...session,
+    requestedMinutes,
+    insufficientTime,
+    insufficientReason,
   };
+}
+
+function diffSessionPlansV2(baseSession, draftSession) {
+  const baseWork = baseSession?.work || [];
+  const draftWork = draftSession?.work || [];
+  const baseById = Object.fromEntries(baseWork.map((w) => [w.id, w]));
+  const draftIds = new Set(draftWork.map((w) => w.id));
+
+  const kept = draftWork.map((w) => ({
+    id: w.id,
+    sets: w.sets,
+    baseSets: baseById[w.id]?.sets ?? w.sets,
+  }));
+  const dropped = baseWork
+    .filter((w) => !draftIds.has(w.id))
+    .map((w) => ({
+      id: w.id,
+      sets: w.sets,
+    }));
+
+  let summaryText = "Giữ nguyên danh sách bài tập, điều chỉnh số hiệp phù hợp.";
+  if (dropped.length > 0) {
+    summaryText = `Giữ các bài chính. Bỏ ${dropped.length} bài phụ để vừa thời gian bạn chọn.`;
+  } else if (draftWork.length > baseWork.length) {
+    summaryText = `Bổ sung thêm ${draftWork.length - baseWork.length} bài để tận dụng thời lượng mới.`;
+  }
+
+  return {
+    baseCount: baseWork.length,
+    draftCount: draftWork.length,
+    kept,
+    dropped,
+    summaryText,
+  };
+}
+
+function computeElapsedMs(session, nowMs = Date.now()) {
+  if (!session || typeof session !== "object") return 0;
+  const start = Number(session.start ?? session.startedAt);
+  if (!Number.isFinite(start) || start <= 0) return 0;
+  const pausedAt = Number(session.pausedAt ?? session.paused ?? 0);
+  const safeNow = Number.isFinite(Number(nowMs)) ? Number(nowMs) : Date.now();
+  const refMs = Number.isFinite(pausedAt) && pausedAt > 0 ? pausedAt : safeNow;
+  const rawPausedMs = Number(session.pausedMs);
+  const pausedMs = Number.isFinite(rawPausedMs) ? Math.max(0, rawPausedMs) : 0;
+  return Math.max(0, refMs - start - pausedMs);
+}
+
+function cloneMealItemsForCopy(
+  sourceItems = [],
+  selectedIds = [],
+  portionOverrides = {},
+  batchIdOrOpts = {},
+) {
+  if (!Array.isArray(sourceItems) || !sourceItems.length) return [];
+  const opts =
+    typeof batchIdOrOpts === "string"
+      ? { batchId: batchIdOrOpts }
+      : batchIdOrOpts || {};
+  const selectedSet =
+    selectedIds instanceof Set
+      ? selectedIds
+      : new Set(Array.isArray(selectedIds) ? selectedIds : []);
+  const batchId =
+    opts.batchId ||
+    `batch_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+  let seq = 0;
+  const makeId =
+    typeof opts.idFactory === "function"
+      ? opts.idFactory
+      : (srcId) =>
+          `cp_${Date.now().toString(36)}_${++seq}_${Math.random().toString(36).slice(2, 6)}_${String(srcId || "x").slice(-4)}`;
+
+  const out = [];
+  for (const item of sourceItems) {
+    if (!item || !selectedSet.has(item.id)) continue;
+    const origG = Number(item.g) > 0 ? Number(item.g) : 100;
+    const rawOverride =
+      portionOverrides && Object.prototype.hasOwnProperty.call(portionOverrides, item.id)
+        ? Number(portionOverrides[item.id])
+        : origG;
+    const g =
+      Number.isFinite(rawOverride) && rawOverride > 0
+        ? Math.min(5000, rawOverride)
+        : origG;
+
+    const baseVal =
+      item.base && item.base.value !== "" && item.base.value != null
+        ? Number(item.base.value)
+        : null;
+    const value =
+      baseVal != null && Number.isFinite(baseVal)
+        ? (baseVal * g) / 100
+        : ((Number(item.value) || 0) * g) / origG;
+
+    const macros = {};
+    for (const k of ["p", "c", "f"]) {
+      const bMacro =
+        item.base && item.base[k] !== "" && item.base[k] != null
+          ? Number(item.base[k])
+          : null;
+      const iMacro =
+        item[k] !== "" && item[k] != null ? Number(item[k]) : null;
+      if (bMacro != null && Number.isFinite(bMacro)) {
+        macros[k] = (bMacro * g) / 100;
+      } else if (iMacro != null && Number.isFinite(iMacro)) {
+        macros[k] = (iMacro * g) / origG;
+      } else {
+        macros[k] = null;
+      }
+    }
+
+    const cloned = {
+      ...item,
+      id: makeId(item.id),
+      key: opts.targetDate || item.key,
+      meal: opts.targetMeal || item.meal || "Trưa",
+      g,
+      value,
+      p: macros.p,
+      c: macros.c,
+      f: macros.f,
+      batchId,
+      copiedFrom: item.id,
+    };
+    if (item.base && typeof item.base === "object") {
+      cloned.base = { ...item.base };
+    }
+    out.push(cloned);
+  }
+  return out;
+}
+
+function sumMealSelection(items = []) {
+  let kcal = 0;
+  let p = 0;
+  let c = 0;
+  let f = 0;
+  let hasP = false;
+  let hasC = false;
+  let hasF = false;
+  let hasMissingMacros = false;
+  const isValidMacro = (v) =>
+    v != null && String(v).trim() !== "" && Number.isFinite(Number(v));
+  for (const item of items) {
+    if (!item) continue;
+    kcal += Number(item.value) || 0;
+    if (isValidMacro(item.p)) {
+      p += Number(item.p);
+      hasP = true;
+    } else {
+      hasMissingMacros = true;
+    }
+    if (isValidMacro(item.c)) {
+      c += Number(item.c);
+      hasC = true;
+    } else {
+      hasMissingMacros = true;
+    }
+    if (isValidMacro(item.f)) {
+      f += Number(item.f);
+      hasF = true;
+    } else {
+      hasMissingMacros = true;
+    }
+  }
+  return {
+    count: items.length,
+    kcal,
+    p: hasP ? p : null,
+    c: hasC ? c : null,
+    f: hasF ? f : null,
+    hasMissingMacros,
+  };
+}
+
+function removeBatchFromList(list = [], batchId) {
+  if (!Array.isArray(list) || !batchId) {
+    return { remaining: Array.isArray(list) ? [...list] : [], removedCount: 0 };
+  }
+  const remaining = list.filter((item) => !item || item.batchId !== batchId);
+  return { remaining, removedCount: list.length - remaining.length };
+}
+
+const _betterMeExports = {
+  estimate,
+  portion,
+  routine,
+  average,
+  coach,
+  dateKey,
+  weekday,
+  catalog,
+  total,
+  waterOn,
+  volume,
+  normalizeProfileV2,
+  filterExercises,
+  calcExerciseSeconds,
+  calcSessionSeconds,
+  compressSessionToBudget,
+  planSessionV2,
+  planSessionForDateV2,
+  diffSessionPlansV2,
+  computeElapsedMs,
+  cloneMealItemsForCopy,
+  sumMealSelection,
+  removeBatchFromList,
+  planWeekV2,
+  replaceCandidatesV2,
+  doubleProgressionV2,
+  coachSessionReviewV2,
+  computeStreakV2,
+};
+
+if (typeof window !== "undefined") {
+  window.BetterMeEngine = _betterMeExports;
+}
+
+if (typeof module !== "undefined") {
+  module.exports = _betterMeExports;
 }
