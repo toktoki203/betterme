@@ -580,3 +580,79 @@ nav[hidden],#miniBar[hidden]{display:none!important}
 .quiz-shell .wide{width:100%;min-height:46px}.quiz-summary{display:grid;gap:3px;padding:10px;border:1px solid var(--line,#d6cbd0);border-radius:12px}
 .quiz-summary span,.quiz-disclaimer{font-size:13px}.quiz-week li{min-width:0}
 .quiz-week{margin-block:0}.quiz-week li span{overflow-wrap:anywhere}
+
+/* Full-screen setup. Keep other dialogs as sheets. */
+dialog[open]:has(.wizard){
+  --accent:#c81532; margin:auto;max-width:100%;height:100dvh;max-height:100dvh;
+  padding:env(safe-area-inset-top) 0 0;background:white;border-radius:0;
+  color:#181920;animation:none;overflow:hidden;
+}
+dialog:has(.wizard)>.sticky,.wizard [hidden]{display:none!important}
+.wizard{height:100%;display:flex;flex-direction:column;padding:0 20px}
+.qtop{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;
+  margin:8px -10px;font-size:14px}
+.qtop button{width:44px;height:44px;background:none;color:inherit;font:28px/1 Arial;padding:0}
+.qtop .qback{font-size:36px}
+.wizard [role=progressbar]{background:#ececef;overflow:hidden;border-radius:4px;flex:none}
+.wizard i{display:block;background:var(--accent);height:5px;transform-origin:left;
+  transform:scaleX(var(--to));animation:qfill .32s ease-out}
+.qbody{--dx:16px;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;
+  padding:26px 20px max(18px,env(safe-area-inset-bottom));margin:0 -20px;animation:qslide .22s ease-out}
+.qbody.reverse{--dx:-16px}
+.wizard h2{font-size:clamp(26px,7.5vw,34px);letter-spacing:-.035em;line-height:1.15;margin:0 0 18px;outline:none}
+.wizard p{margin:0 0 10px;color:#545661;line-height:1.5;font-size:16px}
+.wizard #quiz-form{gap:16px;min-height:calc(100% - 60px);grid-template-rows:auto;align-content:start;display:flex;flex-direction:column}
+.wizard #quiz-form>label{gap:8px}
+.wizard #quiz-form input:is([type=text],[type=number]){font-size:18px;background:#f6f6f8;
+  color:inherit;border:1px solid #dddde2;border-radius:14px;padding:16px}
+.wizard small{color:#595b64;font-size:14px;line-height:1.35}
+.qfoot{position:sticky;bottom:calc(-1 * max(18px,env(safe-area-inset-bottom)));margin-top:auto;
+  background:white;padding:10px 0 max(18px,env(safe-area-inset-bottom));z-index:1}
+.wizard .wide{margin:5px 0;min-height:54px;border-radius:16px;font-size:16px}
+.wizard .red{background:var(--accent);color:white}
+.wizard #quiz-status{color:var(--accent);font-weight:600}
+.picks,.gear,.qdays,.qtimes{display:grid;gap:10px}
+.wizard .pick,.gear label{display:flex;gap:12px;align-items:center;border:1px solid #dedfe4;
+  padding:6px 12px 6px 6px;border-radius:18px;margin:0;cursor:pointer;transition:background .18s,transform .14s}
+.pick img{object-fit:cover;border-radius:13px;flex:none;width:clamp(56px,18vw,80px);height:clamp(66px,10dvh,100px)}
+.pick span{display:grid;gap:4px;font-size:16px;line-height:1.26;flex:1}
+.pick small{font-size:13px;font-weight:400}
+.wizard :is(.pick,.gear label):has(:checked){background:#fff4f5;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.wizard :is(.pick,.gear) input{width:21px;height:21px;flex:none;min-height:0;margin:0;accent-color:var(--accent);padding:0}
+.wizard fieldset{min-width:0;border:0;margin:6px 0;padding:0}
+.wizard legend{font-weight:700;font-size:17px;padding:0 0 12px}
+.gear{grid-template-columns:repeat(2,1fr)}
+.gear label{padding:9px;gap:7px;font-size:14px;min-height:52px;border-radius:12px}
+.qdays,.qtimes{grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
+.wizard :is(.qdays,.qtimes) label{position:relative;margin:0;cursor:pointer}
+.wizard :is(.qdays,.qtimes) input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.wizard :is(.qdays,.qtimes) span{display:grid;place-items:center;gap:8px;padding:16px 0;
+  color:#23242c;border-radius:14px;background:#f1f2f5;font-weight:700;transition:background .18s}
+.qdays span:after{content:"";width:20px;height:20px;line-height:20px;text-align:center;background:white;border-radius:50%}
+.wizard :is(.qdays,.qtimes) :checked+span{background:var(--accent);color:white}
+.qdays :checked+span:after{content:"✓";color:var(--accent);animation:qcheck .22s ease-out}
+.wizard input:focus-visible+span{outline:3px solid #303345;outline-offset:2px}
+.wizard output{font-weight:700;font-size:20px;letter-spacing:-.02em;margin-top:10px}
+.wizard :is(button,label):active{transform:scale(.98)}
+.wizard .quiz-summary{border:0;background:#f4f4f7;padding:16px;margin-bottom:12px}
+.wizard .quiz-week li{background:none;border:0;border-bottom:1px solid #eee;border-radius:0;padding:10px 0}
+@keyframes qslide{from{opacity:.45;transform:translateX(var(--dx))}}
+@keyframes qfill{from{transform:scaleX(var(--from))}}
+@keyframes qcheck{from{transform:scale(.55)}}
+@media(prefers-reduced-motion:reduce){
+  .wizard *,.wizard *:after{transition:none!important;animation:none!important}
+  .wizard :is(button,label):active{transform:none}
+}
+dialog[open]:has(.wizard){width:min(100%,520px);max-inline-size:100%;overflow:clip}
+section.wizard{margin:0;border:0;border-radius:0;box-shadow:none;background:white}
+.wizard .pick b,.wizard #quiz-form>label{color:#181920}
+.wizard .quiz-week{gap:0}
+.wizard .quiz-week li{padding:0}
+.wizard .restday,.wizard .quiz-week summary{display:flex;align-items:center;gap:6px}
+.wizard .restday{color:#676a73;min-height:34px;font-size:14px}
+.wizard .quiz-week details{background:none;border:none;padding:0;margin:0;box-shadow:none}
+.wizard .quiz-week summary{min-height:48px;font-weight:700;cursor:pointer;padding:0}
+.wizard .quiz-week span{margin-left:auto}
+.wizard .quiz-week summary:after{content:"+";color:var(--accent);font-size:20px}
+.wizard .quiz-week details[open] summary:after{content:"−"}
+.wizard .quiz-week details div{padding-bottom:7px;font-size:14px}
