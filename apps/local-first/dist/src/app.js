@@ -149,7 +149,7 @@ function form(title, bodyHtml, fn, cta = "Lưu") {
 }
 async function refresh() {
   if (!await save()) return;
-  d.close();
+  closeModal();
   render();
 }
 
@@ -286,33 +286,23 @@ function ring(n) {
   );
 }
 
+prepareSheet(d);
 function show(title, html) {
   pauseDialogVideo();
-  d.style.transform = "";
+  const replacing = d.open;
+  resetSheet(d);
   d.setAttribute("aria-label", title);
   d.innerHTML =
     "<div class=sticky><div class=handle></div><div class=row><h2>" +
     title +
     '</h2><button type=button aria-label="Đóng" onclick="closeModal()">✕</button></div></div>' +
     html;
-  if (!d.open) d.showModal();
+  mountPages(d);
+  if (!replacing) d.showModal();
   d.scrollTop = 0;
   d.querySelector("button")?.focus({ preventScroll: true });
-  let h = $(".handle"),
-    y;
-  h.onpointerdown = (e) => {
-    y = e.clientY;
-    h.setPointerCapture(e.pointerId);
-  };
-  h.onpointermove = (e) => {
-    if (h.hasPointerCapture(e.pointerId))
-      d.style.transform = "translateY(" + Math.max(0, e.clientY - y) + "px)";
-  };
-  h.onpointercancel = () => { d.style.transform = ""; };
-  h.onpointerup = (e) => {
-    d.style.transform = "";
-    if (e.clientY - y > 75) closeModal();
-  };
+  dragSheet(d, d.querySelector(".handle"));
+  revealSheet(d, replacing);
 }
 
 function pauseDialogVideo() {
@@ -320,9 +310,13 @@ function pauseDialogVideo() {
 }
 function closeModal() {
   pauseDialogVideo();
-  d.close();
+  dismissSheet(d);
 }
-d.addEventListener("close", pauseDialogVideo);
+d.addEventListener("close", () => { if (!d.open) pauseDialogVideo(); });
+d.addEventListener("invalid", e => {
+  const section = e.target.closest("details");
+  if (section) section.open = true;
+}, true);
 
 function muscleLabel(m) {
   return LIB_DATA?.MUSCLES_VI?.[m] || m;
@@ -365,7 +359,7 @@ function motionGuide(ex, open = false) {
   const select = choices.length > 1 ? `<label class="motion-variant">Phiên bản video
     <select data-motion-variant>${choices.map(([key,label]) => `<option value="${esc(key)}">${esc(label)}</option>`).join("")}</select>
   </label>` : "";
-  return `<details class="motion-guide" ${open ? "open" : ""} data-motion-id="${esc(ex.id)}">
+  return `<details name="exercise" class="motion-guide" ${open ? "open" : ""} data-motion-id="${esc(ex.id)}">
     <summary>Video động tác <small data-motion-duration>· ${Math.round(duration)} giây</small></summary>
     ${select}
     <video controls playsinline preload="none" width="${w}" height="${h}"
@@ -389,7 +383,8 @@ function mountMotionGuide() {
   let currentKey = null;
   let speed = 1;
   const showFailure = () => {
-    if (!guide.open) return;
+    if (!guide.open || !guide.isConnected || !d.open) return;
+    guide.after(failure);
     failure.hidden = false;
     d.querySelector(".exercise-cues")?.setAttribute("open", "");
   };
@@ -429,14 +424,6 @@ function mountMotionGuide() {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) pauseDialogVideo();
 });
-function videoSpotlight() {
-  const picks = ["squat","pushup","curl"].map(resolveEx).filter(motionAsset);
-  return `<section class="video-spotlight" aria-labelledby="video-heading">
-    <div class="row"><h2 id="video-heading">Video động tác</h2><small>${Object.keys(MOTION_GUIDES).length} bài có video</small></div>
-    <div class="video-shortcuts">${picks.map(ex => `<button type="button" onclick="demo('${esc(ex.id)}')" aria-label="Xem video ${esc(ex.name_vi)}">${renderThumb(ex)}<b>${esc(ex.name_vi)}</b></button>`).join("")}</div>
-    <a href="#exercise-library">Xem thư viện bài tập</a>
-  </section>`;
-}
 /* ==================== Exercise Detail & Animation Player ==================== */
 function demo(idOrIdx, live = false) {
   index = idOrIdx;
@@ -491,13 +478,8 @@ function demo(idOrIdx, live = false) {
     </div>
     ${live ? logger(idOrIdx) : ""}
     ${!live ? motionGuide(exObj) : ""}
-    <details class="exercise-cues" ${live ? "" : "open"}>
-    <summary>${live ? "Cách tập & nhóm cơ" : "Cách tập"}</summary>
-    <div class="badges">${primTags}${secTags}</div>
-    <div class="body-dual">
-      ${bodyMapSvg(exObj.primary_muscles, exObj.secondary_muscles, false)}
-      ${bodyMapSvg(exObj.primary_muscles, exObj.secondary_muscles, true)}
-    </div>
+    <details name="exercise" class="exercise-cues" ${live ? "" : "open"}>
+    <summary>Cách tập</summary>
     <div class="info-box">
       <b>Kỹ thuật 3 bước</b>
       <ol class="steps-ol">${exObj.phase_vi.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
@@ -507,8 +489,16 @@ function demo(idOrIdx, live = false) {
       <b>Lỗi cần tránh:</b> ${esc(exObj.mistakes_vi)}
     </div>
     </details>
-    <details class="exercise-cues">
-      <summary>Lịch sử & tăng tạ</summary>
+    <details name="exercise" class="exercise-cues">
+      <summary>Nhóm cơ tác động</summary>
+    <div class="badges">${primTags}${secTags}</div>
+    <div class="body-dual">
+      ${bodyMapSvg(exObj.primary_muscles, exObj.secondary_muscles, false)}
+      ${bodyMapSvg(exObj.primary_muscles, exObj.secondary_muscles, true)}
+    </div>
+    </details>
+    <details name="exercise" class="exercise-cues">
+    <summary>Lịch sử & tăng tạ</summary>
     <div class="info-box">
       <div class="row">
         <b>Hiệu suất & Tăng tạ kép</b>
@@ -530,17 +520,21 @@ function demo(idOrIdx, live = false) {
   mountMotionGuide();
 }
 
-function list(ids) {
+function list(ids, library = false) {
+  const sess = state.active || planned(profile(), selected);
   return ids
     .map((id) => {
       const e = resolveEx(id);
       const musTxt = e.primary_muscles.map(muscleLabel).join(", ") || names[e.legacyIdx] || "";
       const eqTxt = e.equipment_all.length ? e.equipment_all.map(equipLabel).join(" · ") : "Không tạ";
-      const sess = state.active || planned(profile(), selected);
       const setsInfo = sess?.counts?.[e.id]
         ? ` · ${sess.counts[e.id]}×${sess.repRanges?.[e.id]?.join("–") || sess.targetReps?.[e.id] || 10}`
         : "";
-      return `<button type="button" class="item" onclick="demo('${esc(e.id)}')">${renderThumb(e)}<span><b>${esc(e.name_vi)}</b>${setsInfo}<small>${esc(musTxt)} · ${esc(eqTxt)}</small>${motionAsset(e) ? '<small class="motion-chip">Có video</small>' : ""}</span>›</button>`;
+      const video = library && motionAsset(e);
+      const thumb = video
+        ? '<span class="thumb v8-video-icon" role="img" aria-label="Có video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5a1 1 0 0 1 1.5-.87l11 6.5a1 1 0 0 1 0 1.74l-11 6.5A1 1 0 0 1 8 18.5Z" fill="currentColor"/></svg></span>'
+        : renderThumb(e);
+      return `<button type="button" class="item" onclick="demo('${esc(e.id)}')">${thumb}<span><b>${esc(e.name_vi)}</b>${setsInfo}<small>${esc(musTxt)} · ${esc(eqTxt)}</small>${!library && motionAsset(e) ? '<small class="motion-chip">Có video</small>' : ""}</span>›</button>`;
     })
     .join("");
 }
@@ -553,13 +547,13 @@ function openSwapSheet(eid) {
   show(
     "Đổi bài · " + orig.name_vi,
     (cands.length
-      ? `<p><small>Chỉ hiển thị bài cùng nhóm cơ/mẫu chuyển động, đủ thiết bị và vừa quỹ ${p.min} phút:</small></p>` +
+      ? `<p><small>Chỉ hiển thị bài cùng nhóm cơ/mẫu chuyển động, đủ thiết bị và vừa quỹ ${p.min} phút:</small></p><div data-page-size="5">` +
         cands
           .map(
             (c) =>
               `<button type="button" class="item" onclick="applySwap('${esc(eid)}','${esc(c.id)}')">${renderThumb(c)}<span><b>${esc(c.name_vi)}</b><small>${esc(c.primary_muscles.map(muscleLabel).join(", "))} · ${esc(c.equipment_all.map(equipLabel).join(" + ") || "Không tạ")}</small></span>Chọn</button>`,
           )
-          .join("")
+          .join("") + "</div>"
       : `<div class="alert-box">Chưa có bài thay thế phù hợp với bộ lọc thiết bị và quỹ thời gian ${p.min} phút hiện tại.</div>`) +
       btn("Quay lại", `demo('${esc(eid)}')`, "wide"),
   );
@@ -646,7 +640,7 @@ function bodyFocusWizard(step = 1) {
     const activeMus = wiz.focus === "custom" ? wiz.customMuscles : LIB_DATA.FOCUS_PRESETS[wiz.focus]?.muscles || [];
     html += `<h3>Bước 3 — Chạm nhóm cơ ưu tiên (tối đa 3)</h3>
       <p><small>Chạm trực tiếp vào vùng cơ trên hình để chọn/bỏ ưu tiên ★★★. Chọn nhóm sẽ tự chuyển sang chế độ Tùy chọn.</small></p>
-      <details class="bm-map"><summary>Lọc theo nhóm cơ</summary><div class="flex">${btn("Mặt trước", "wiz.rearMap=false;bodyFocusWizard(3)", !wiz.rearMap ? "on" : "")}${btn("Mặt sau", "wiz.rearMap=true;bodyFocusWizard(3)", wiz.rearMap ? "on" : "")}</div>
+      <div class="flex">${btn("Mặt trước", "wiz.rearMap=false;bodyFocusWizard(3)", !wiz.rearMap ? "on" : "")}${btn("Mặt sau", "wiz.rearMap=true;bodyFocusWizard(3)", wiz.rearMap ? "on" : "")}</div>
       <div id="wizMap" style="margin:8px auto">${bodyMapSvg(activeMus, [], wiz.rearMap, true)}</div>
       <div class="badges">${activeMus.length ? activeMus.map((m) => `<span class="subpill prio">★★★ ${esc(muscleLabel(m))}</span>`).join("") : '<span class="subpill">Phát triển cân đối toàn thân</span>'}</div>
       <div class="flex">${btn("← Quay lại", "bodyFocusWizard(2)")}${btn("Tiếp theo →", "bodyFocusWizard(4)", "red")}</div>`;
@@ -660,8 +654,8 @@ function bodyFocusWizard(step = 1) {
         <label>Kinh nghiệm<select id="wLvl" onchange="wiz.level=this.value">${["Mới tập", "Trung cấp", "Nâng cao"].map((x) => `<option ${wiz.level === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>
       </div>
       <label>Kiểu chia lịch<select id="wSplit" onchange="wiz.split=this.value">${Object.entries(LIB_DATA.SPLITS).map(([k, v]) => `<option value="${k}" ${wiz.split === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
-      <div class="grid">${dow.map((s, i) => `<button type="button" class="${wiz.days.includes(i) ? "on" : ""}" onclick="wizToggleDay(${i})">${s}</button>`).join("")}</div>
-      <details><summary>Thiết bị có sẵn (${wiz.equipment.length} đã chọn)</summary><div class="chips" style="margin-top:8px">${allEqKeys.map((eq) => `<button type="button" class="pill ${wiz.equipment.includes(eq) ? "on" : ""}" onclick="wizToggleEq('${eq}')">${esc(LIB_DATA.EQUIPMENT_VI[eq])}</button>`).join("")}</div></details>
+      <div class="grid">${dow.map((s, i) => `<button type="button" class="${wiz.days.includes(i) ? "on" : ""}" aria-pressed="${wiz.days.includes(i)}" onclick="wizToggleDay(${i},this)">${s}</button>`).join("")}</div>
+      <details><summary>Thiết bị có sẵn (<span id="gear-count">${wiz.equipment.length}</span> đã chọn)</summary><div data-page-size="6" class="chips" style="margin-top:8px">${allEqKeys.map((eq) => `<button type="button" class="pill ${wiz.equipment.includes(eq) ? "on" : ""}" aria-pressed="${wiz.equipment.includes(eq)}" onclick="wizToggleEq('${eq}',this)">${esc(LIB_DATA.EQUIPMENT_VI[eq])}</button>`).join("")}</div></details>
       <label class="check"><input type="checkbox" ${wiz.specialCondition ? "checked" : ""} onchange="wiz.specialCondition=this.checked">Đang chấn thương / mang thai / hạn chế vận động chưa đánh giá</label>
       <div class="flex">${btn("← Quay lại", "bodyFocusWizard(3)")}${btn("Xem trước giáo án →", "bodyFocusWizard(5)", "red")}</div>`;
   } else {
@@ -682,8 +676,8 @@ function bodyFocusWizard(step = 1) {
     const wk = planWeekV2(tempPlan, state.logs);
     html += `<h3>Bước 5 — Xem trước giáo án tuần</h3>` +
       (wk.splitMismatch ? `<div class="alert-box">${esc(wk.splitMismatch)}</div>` : "") +
-      wk.days.map((day) => day.isRestDay ? `<p><small>${day.dayName}: ${esc(day.kind)}</small></p>` : `<div class="info-box"><b>${day.dayName} · ${esc(day.kind)}</b> (${day.queue.length} hiệp · ~${Math.ceil(day.seconds / 60)}′)<br><small>${day.ids.map((id) => DB_MAP[id]?.name_vi || id).join(" · ") || esc(day.reason || "Không có bài phù hợp")}</small>${day.flags?.missing_pull ? `<br><small style="color:#de2036">${esc(day.reasons.at(-1))}</small>` : ""}</div>`).join("") +
-      `<div class="flex">${btn("← Sửa lại", "bodyFocusWizard(4)")}${btn("✓ Xác nhận & Lưu lịch", "saveWizardPlan()", "red")}</div>`;
+      `<div data-page-size="3">` + wk.days.map((day) => day.isRestDay ? `<p><small>${day.dayName}: ${esc(day.kind)}</small></p>` : `<div class="info-box"><b>${day.dayName} · ${esc(day.kind)}</b> (${day.queue.length} hiệp · ~${Math.ceil(day.seconds / 60)}′)<br><small>${day.ids.map((id) => DB_MAP[id]?.name_vi || id).join(" · ") || esc(day.reason || "Không có bài phù hợp")}</small>${day.flags?.missing_pull ? `<br><small class="v8-attention">${esc(day.reasons.at(-1))}</small>` : ""}</div>`).join("") +
+      `</div><div class="flex">${btn("← Sửa lại", "bodyFocusWizard(4)")}${btn("✓ Xác nhận & Lưu lịch", "saveWizardPlan()", "red")}</div>`;
   }
 
   show("Body Focus · Cá nhân hóa", html);
@@ -709,18 +703,21 @@ function wizSelectEnv(envKey) {
   wiz.equipment = [...(LIB_DATA.ENVIRONMENTS[envKey]?.default_equipment || [])];
   bodyFocusWizard(4);
 }
-function wizToggleDay(i) {
+function wizToggleDay(i, button) {
   const idx = wiz.days.indexOf(i);
   if (idx >= 0 && wiz.days.length > 1) wiz.days.splice(idx, 1);
   else if (idx < 0 && wiz.days.length < 6) wiz.days.push(i);
   wiz.days.sort((a, b) => a - b);
-  bodyFocusWizard(4);
+  button.classList.toggle("on", wiz.days.includes(i));
+  button.setAttribute("aria-pressed", String(wiz.days.includes(i)));
 }
-function wizToggleEq(eq) {
+function wizToggleEq(eq, button) {
   const idx = wiz.equipment.indexOf(eq);
   if (idx >= 0) wiz.equipment.splice(idx, 1);
   else wiz.equipment.push(eq);
-  bodyFocusWizard(4);
+  button.classList.toggle("on", idx < 0);
+  button.setAttribute("aria-pressed", String(idx < 0));
+  $("#gear-count").textContent = wiz.equipment.length;
 }
 function saveWizardPlan() {
   const next = {
@@ -780,8 +777,11 @@ function config() {
 
   form(
     "Kế hoạch cá nhân",
-    sel("goal", "Mục tiêu", goals, goals.includes(p.goal) ? p.goal : "Tăng cơ") +
+    '<details name="plan" open><summary>Mục tiêu và kinh nghiệm</summary>' +
+      sel("level", "Kinh nghiệm", ["Mới tập", "Trung cấp", "Nâng cao"], p.level || "Trung cấp") +
+      sel("goal", "Mục tiêu", goals, goals.includes(p.goal) ? p.goal : "Tăng cơ") +
       `<label>Hình thể mục tiêu<select id="focusSel">${focusKeys.map((k) => `<option value="${k}" ${np.focus === k ? "selected" : ""}>${esc(LIB_DATA.FOCUS_PRESETS[k].label)}</option>`).join("")}</select></label>` +
+      '</details><details name="plan"><summary>Lịch và thời lượng</summary>' +
       `<label>Kiểu chia lịch<select id="splitSel">${Object.entries(LIB_DATA.SPLITS).map(([k, v]) => `<option value="${k}" ${np.split === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>` +
       '<div class=flex><label>Giờ tập<input type=time required id=at value="' +
       (p.time || "18:00") +
@@ -791,16 +791,16 @@ function config() {
       [15, 30, 45, 60]
         .map((t) => btn(t + " phút", "$('#mins').value=" + t))
         .join("") +
-      "</div><h2>Ngày tập</h2><div class=grid>" +
+      '</div><h2>Ngày tập</h2><p id="days-error" class="v8-attention" role="alert" hidden>Chọn từ 1 đến 6 ngày.</p><div class=grid>' +
       checks("days", dow, p.days) +
       "</div>" +
-      sel("level", "Kinh nghiệm", ["Mới tập", "Trung cấp", "Nâng cao"], p.level || "Trung cấp") +
-      sel("gear", "Môi trường / Thiết bị chính", envLabels, envLabels.includes(currentGear) ? currentGear : "Gym & Máy") +
       num("rest", "Nghỉ (giây) · trống để theo bài", p.rest, 15, 300, 1) +
-      `<details><summary>Thiết bị chi tiết (${np.equipment.length})</summary>${checks("eq", allEqLabels, np.equipment, allEqKeys)}</details>` +
-      "<details><summary>Bài cần tránh</summary>" +
+      '</details><details name="plan"><summary>Nơi tập và dụng cụ</summary>' +
+      sel("gear", "Môi trường / Thiết bị chính", envLabels, envLabels.includes(currentGear) ? currentGear : "Gym & Máy") +
+      '<div data-page-size="6" aria-label="Dụng cụ">' + checks("eq", allEqLabels, np.equipment, allEqKeys) +
+      '</div></details><details name="plan"><summary>Bài cần tránh</summary><div data-page-size="6" aria-label="Bài cần tránh">' +
       checks("avoid", DB.map((e) => e.name_vi), np.avoidIds, DB.map((e) => e.id)) +
-      "</details><details><summary>Mục tiêu mỗi ngày · tùy chọn</summary>" +
+      '</div></details><details name="plan"><summary>Mục tiêu mỗi ngày · tùy chọn</summary>' +
       ["kcal", "protein", "carbs", "fat", "water", "steps"]
         .map((k, i) =>
           num(
@@ -831,18 +831,8 @@ function config() {
           : gVal === "Calisthenics"
             ? "calisthenics"
             : "home";
-      let eqChecked = checkedStr("eq");
-      // If user only changed #gear without touching detailed eq checkboxes, align preset
-      if (gVal !== currentGear) {
-        eqChecked =
-          env === "gym"
-            ? [...LIB_DATA.ENVIRONMENTS.gym.default_equipment]
-            : env === "calisthenics"
-              ? [...LIB_DATA.ENVIRONMENTS.calisthenics.default_equipment]
-              : gVal === "Tạ đơn"
-                ? ["wall", "chair", "db"]
-                : ["wall", "chair"];
-      }
+      // #gear applies its preset on change. Keep any subsequent manual edits.
+      const eqChecked = checkedStr("eq");
       let next = {
         goal: val("goal"),
         focus: val("focusSel"),
@@ -864,45 +854,15 @@ function config() {
       };
       for (let k of ["kcal", "protein", "carbs", "fat", "water", "steps"])
         next[k] = n(k);
-      if (!next.days.length || next.days.length > 6)
-        return alert("Chọn từ 1 tới 6 ngày.");
-      let preview = next.days
-        .map((j) => {
-          let r = planSessionV2(
-            next,
-            dateKey(j - weekday(dateKey())),
-            state.logs,
-          );
-          return (
-            "<p><b>" +
-            dow[j] +
-            " · " +
-            r.kind +
-            " · " +
-            r.queue.length +
-            " hiệp</b><br><small>" +
-            (r.ids.map((id) => DB_MAP[id]?.name_vi || id).join(" · ") ||
-              "Chưa có bài phù hợp") +
-            "</small></p>"
-          );
-        })
-        .join("");
-      if (
-        confirm(
-          next.goal +
-            " · " +
-            next.min +
-            " phút lúc " +
-            next.time +
-            "\n" +
-            preview.replace(/<\/p>/g, "\n").replace(/<[^>]*>/g, "") +
-            "\nLưu lịch này?",
-        )
-      ) {
-        state.plans.push(next);
-        selected = dateKey();
-        refresh();
+      const daysError = $("#days-error");
+      if (!next.days.length || next.days.length > 6) {
+        daysError.closest("details").open = true;
+        daysError.hidden = false;
+        d.querySelector("[name=days]").focus();
+        return;
       }
+      daysError.hidden = true;
+      previewPlan(next);
     },
     "Xem trước lịch",
   );
@@ -920,6 +880,44 @@ function config() {
     for (let cb of d.querySelectorAll("[name=eq]")) {
       cb.checked = preset.includes(cb.value);
     }
+  };
+}
+
+function previewPlan(next) {
+  const editor = d.querySelector("form");
+  const previousScroll = d.scrollTop;
+  const preview = document.createElement("div");
+  preview.className = "v8-confirm";
+  const rows = next.days.map(day => {
+    const session = planSessionV2(next, dateKey(day - weekday(dateKey())), state.logs);
+    const names = session.ids.map(id => DB_MAP[id]?.name_vi || id).join(" · ");
+    return `<div><b>${dow[day]} · ${esc(session.kind)} · ${session.queue.length} hiệp</b>
+      <p>${esc(names || session.reason || "Chưa có bài phù hợp")}</p></div>`;
+  }).join("");
+  preview.innerHTML = `<h3 tabindex="-1">Xem trước lịch</h3>
+    <p>${esc(next.goal)} · ${next.min} phút lúc ${esc(next.time)}</p>
+    <div data-page-size="3" aria-label="Lịch tập">${rows}</div>
+    <button type="button" class="wide red" data-save>Lưu lịch</button>
+    <button type="button" class="wide" data-edit>Chỉnh lại</button>`;
+  editor.hidden = true;
+  d.append(preview);
+  mountPages(preview);
+  d.scrollTop = 0;
+  preview.querySelector("h3").focus({preventScroll:true});
+  revealSheet(d, true);
+  preview.querySelector("[data-edit]").onclick = () => {
+    preview.remove();
+    editor.hidden = false;
+    d.scrollTop = previousScroll;
+    editor.querySelector("[type=submit]").focus({preventScroll:true});
+    revealSheet(d, true);
+  };
+  preview.querySelector("[data-save]").onclick = event => {
+    if (saveBusy || state.active) return;
+    event.currentTarget.disabled = true;
+    state.plans.push(next);
+    selected = dateKey();
+    refresh();
   };
 }
 
@@ -979,7 +977,7 @@ function logger(idOrIdx) {
     ${workoutStepper("reps",unit+(ex.per_side?" · trái":""),reps,1,3600,1,true)}
     ${ex.per_side ? workoutStepper("repsR",unit+" · phải",last?.right?.reps??reps,1,3600,1,true) : ""}
   </div>
-  <details class="set-options" id="set-options">
+  <details name="exercise" class="set-options" id="set-options">
     <summary>Tùy chọn hiệp <small>Nghỉ ${rest} giây</small></summary>
     ${num("rir","Còn làm thêm được mấy lần?",last?.rir??"",0,10,1)}
     ${num("breaks","Nghỉ (giây)",rest,15,300,1,true)}
@@ -1148,8 +1146,8 @@ function openActiveSwap() {
   if (hold) return showWorkoutHold(hold);
   const choices=activeSwapOptions(a);
   show("Đổi bài trong buổi", (choices.length
-    ? '<p>Chọn bài phù hợp dụng cụ và thời lượng còn lại. Không đổi các hiệp đã ghi.</p>' +
-      choices.map(x=>`<button type="button" class="item" onclick="pickActiveSwap('${esc(x.id)}',${a.count})"><b>${esc(x.name_vi)}</b></button>`).join("")
+    ? '<p>Chọn bài phù hợp dụng cụ và thời lượng còn lại. Không đổi các hiệp đã ghi.</p><div data-page-size="6">' +
+      choices.map(x=>`<button type="button" class="item" onclick="pickActiveSwap('${esc(x.id)}',${a.count})"><b>${esc(x.name_vi)}</b></button>`).join("") + "</div>"
     : '<p>Chưa có bài thay thế tương đương, hoặc bài này đã bắt đầu ghi hiệp.</p>') +
     btn("Quay lại bài tập","work()","wide"));
 }
@@ -1200,7 +1198,7 @@ function work() {
   demo(item, true);
 }
 function tick() {
-  if (!d.open || !$("#clock") || !state.active) return;
+  if (!d.open || d.dataset?.leaving || !$("#clock") || !state.active) return;
   let a = state.active,
     s = Math.ceil((a.rest - Date.now()) / 1000);
   if (s <= 0) return work();
@@ -1336,7 +1334,7 @@ function hydration() {
   form(
     "Nước uống",
     num("ml", "Lượng nước (ml)", 250, 1, 3000, 1, true) +
-      state.drinks
+      '<div data-page-size="7" aria-label="Nhật ký nước">' + state.drinks
         .map(
           (r, i) =>
             "<div class=row>" +
@@ -1348,7 +1346,7 @@ function hydration() {
             "</div>",
         )
         .reverse()
-        .join(""),
+        .join("") + "</div>",
     () => water(n("ml")),
     "Thêm nước",
   );
@@ -1520,7 +1518,7 @@ function nutrition() {
   const mealsHtml=[...rows].reverse().map((f)=>{
     const i=state.food.indexOf(f);
     const details=[f.g>0?fmt(f.g)+" g":"",Number.isFinite(f.value)?fmt(f.value)+" kcal":"Chưa có kcal"].filter(Boolean).join(" · ");
-    return '<details class="bm8-entry"><summary><span><small>'+esc(f.meal?'Bữa '+String(f.meal).toLocaleLowerCase("vi-VN"):"Nhật ký món")+'</small><b>'+esc(f.name)+'</b></span><span>'+esc(details)+'</span></summary><div class="bm8-actions">'+
+    return '<details class="bm8-entry" name="meal"><summary><span><small>'+esc(f.meal?'Bữa '+String(f.meal).toLocaleLowerCase("vi-VN"):"Nhật ký món")+'</small><b>'+esc(f.name)+'</b></span><span>'+esc(details)+'</span></summary><div class="bm8-actions">'+
       btn("Sửa món","add(false,"+i+")")+btn("Xóa món","removeRow('food',"+i+")")+'</div></details>';
   }).join("");
   const ml=waterOn(state.drinks,k);
@@ -1529,11 +1527,11 @@ function nutrition() {
     '<div class="bm8-metrics">'+macro+'</div>'+
     (missing?'<p class="bm8-muted">Một số món còn thiếu thông tin dinh dưỡng.</p>':'')+'</section>'+
     '<section class="bm8-flat"><h2>Nhật ký hôm nay</h2>'+
-    (mealsHtml||'<p class="bm8-empty">Chưa có món nào. Món đầu tiên bạn thêm sẽ hiện ở đây.</p>')+
+    (mealsHtml?'<div data-page-size="3" aria-label="Món hôm nay">'+mealsHtml+'</div>':'<p class="bm8-empty">Chưa có món nào. Món đầu tiên bạn thêm sẽ hiện ở đây.</p>')+
     '<div class="bm8-water"><b>Nước uống</b><span>'+fmt(ml)+' ml</span>'+btn("+ 250 ml","water(250)","bm8-secondary")+'</div>'+
     btn("Thêm món","add()","wide red bm8-primary")+'<p class="bm8-muted">Năng lượng và dinh dưỡng là số ước tính từ nhật ký.</p></section>'+
     '<details class="bm8-extra"><summary>Món gần đây & tùy chọn</summary>'+
-    (saved.length?saved.map(i=>btn("+ "+esc(state.food[i].name),"add(false,"+i+",true)","wide")).join(""):"<p>Chưa có món đã lưu.</p>")+
+    (saved.length?'<div data-page-size="5" aria-label="Món gần đây">'+saved.map(i=>btn("+ "+esc(state.food[i].name),"add(false,"+i+",true)","wide")).join("")+'</div>':"<p>Chưa có món đã lưu.</p>")+
     '<p class="bm8-muted">'+(p.kcal?"Mục tiêu đã lưu: "+fmt(p.kcal)+" kcal/ngày.":"Chưa đặt mục tiêu năng lượng.")+'</p>'+
     (rows.length?'<p class="bm8-muted">'+(missing?"Nếu biết, thêm thông tin còn thiếu khi sửa món để xem đủ ba nhóm chất.":"Bạn có thể mở một món đã ghi để xem lại khẩu phần.")+'</p>':'')+
     btn("Chỉnh mục tiêu","config()","wide")+btn("Ước tính BMI · REE · TDEE","calculator()","wide")+btn("Nhật ký nước","hydration()","wide")+
@@ -1591,13 +1589,13 @@ function v8Waist(i=-1){
     const row={id:old?.id||uid(),key:old?.key||dateKey(),cm};
     state.waist=old?before.map((v,j)=>j===i?row:v):[...before,row];
     if(!await save()){state.waist=before;return;}
-    d.close();render();
+    closeModal();render();
   });
 }
 function v8MeasureList(rows,kind){
   const weight=kind==="weights";
-  return rows.map((r,i)=>'<div class="bm8-measure"><span>'+short(r.key)+' · '+fmt(weight?r.value:r.cm)+(weight?' kg':' cm')+'</span>'+
-    '<div class="bm8-actions">'+btn("Sửa",weight?"add(true,"+i+")":"v8Waist("+i+")")+btn("Xóa","removeRow('"+kind+"',"+i+")")+'</div></div>').reverse().join("");
+  return '<div data-page-size="3">'+rows.map((r,i)=>'<div class="bm8-measure"><span>'+short(r.key)+' · '+fmt(weight?r.value:r.cm)+(weight?' kg':' cm')+'</span>'+
+    '<div class="bm8-actions">'+btn("Sửa",weight?"add(true,"+i+")":"v8Waist("+i+")")+btn("Xóa","removeRow('"+kind+"',"+i+")")+'</div></div>').reverse().join("")+'</div>';
 }
 function progress(){
   const now=dateKey(), data=v8ProgressData(now,v8ProgressPeriod), s=data.scheduled;
@@ -1605,14 +1603,14 @@ function progress(){
   const review=last?coachSessionReviewV2(last,profile(),state.logs):null;
   const trend=state.weights.filter(r=>r.key>=data.start&&r.key<=now).sort((a,b)=>a.key.localeCompare(b.key));
   const weightChange=trend.length>=2&&trend[0].key!==trend.at(-1).key?trend.at(-1).value-trend[0].value:null;
-  const row=({l,i,day})=>'<details class="bm8-entry"><summary><span><small>'+short(day)+'</small><b>'+esc(l.kind||"Buổi tập")+'</b></span><span>'+
+  const row=({l,i,day})=>'<details class="bm8-entry" name="workout"><summary><span><small>'+short(day)+'</small><b>'+esc(l.kind||"Buổi tập")+'</b></span><span>'+
       (Number.isFinite(l.min)?fmt(l.min)+' phút · ':'')+(l.results?.length||0)+' hiệp <small>'+
       (l.status==="skipped"?"Đã bỏ qua":l.status==="partially_completed"?"Một phần":l.extra?"Buổi bổ sung":l.status==="completed"?"Đã hoàn thành":"Nhật ký cũ")+
-      '</small></span></summary><div class="bm8-log-lines">'+(l.results||[]).map(r=>{
+      '</small></span></summary><div class="bm8-log-lines"><div data-page-size="3" aria-label="Các hiệp">'+(l.results||[]).map(r=>{
         const ex=resolveEx(r.exerciseId||r.i);
         return '<p>'+esc(ex.name_vi)+' · '+(r.kg!=null?fmt(r.kg)+' kg × ':'')+fmt(r.reps)+
           (ex.logging_type==="seconds"?" giây":ex.logging_type==="minutes"?" phút":" lần")+(r.rir!=null?' · Còn '+fmt(r.rir)+' lần':'')+'</p>';
-      }).join("")+btn("Xóa buổi","removeRow('logs',"+i+")")+'</div></details>';
+      }).join("")+'</div>'+btn("Xóa buổi","removeRow('logs',"+i+")")+'</div></details>';
   const finished=data.observed.filter(x=>x.l.status!=="skipped");
   const rest=data.observed.filter(x=>x.l.status==="skipped");
   const missed=v8ProgressPeriod==="week"&&s?Math.max(0,s.total-s.done):0;
@@ -1622,8 +1620,8 @@ function progress(){
     (s?s.done+' <small>/ '+s.total+'</small>':data.days+' <small>ngày</small>')+'</div></div>'+
     (s?'<div class="bm8-progress-ring" role="progressbar" aria-label="Hoàn thành theo lịch" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+s.pct+'" style="--v8-pct:'+s.pct+'%"><b>'+s.pct+'%</b></div>':'')+'</div>'+
     '<div class="bm8-metrics"><div><small>Thời gian</small><b>'+(data.minutes===null?'—':fmt(data.minutes)+' phút')+'</b></div><div><small>Đã ghi</small><b>'+data.sets+' hiệp</b></div><div><small>Ngày tập</small><b>'+data.days+' ngày</b></div></div></section>'+
-    '<section class="bm8-flat"><h2>Buổi đã tập</h2>'+(finished.length?finished.slice(0,4).map(row).join(""):'<p class="bm8-empty">Chưa có buổi tập trong khoảng này.</p>')+
-    (finished.length>4||rest.length?'<details class="bm8-extra"><summary>Nhật ký còn lại</summary>'+finished.slice(4).concat(rest).map(row).join("")+'</details>':'')+
+    '<section class="bm8-flat"><h2>Buổi đã tập</h2>'+(finished.length?finished.slice(0,2).map(row).join(""):'<p class="bm8-empty">Chưa có buổi tập trong khoảng này.</p>')+
+    (finished.length>2||rest.length?'<details class="bm8-extra"><summary>Nhật ký còn lại</summary><div data-page-size="4" aria-label="Nhật ký">'+finished.slice(2).concat(rest).map(row).join("")+'</div></details>':'')+
     (missed&&s?'<p class="bm8-empty">Còn '+missed+' buổi theo kế hoạch tuần chưa ghi nhận.</p>':'')+
     '</section><details class="bm8-extra"><summary>Số đo & xu hướng</summary>'+
     '<p class="bm8-muted">'+(weightChange===null?"Cần số đo từ ít nhất hai ngày để xem thay đổi.":"Thay đổi cân nặng trong kỳ: "+(weightChange>0?"+":"")+fmt(weightChange)+" kg.")+'</p>'+
@@ -1631,9 +1629,9 @@ function progress(){
     '</details><details class="bm8-extra"><summary>Điểm danh</summary>'+attendanceCard(true)+'</details>'+
     '<details class="bm8-extra"><summary>Nhận xét & lịch sử kế hoạch</summary>'+
     (review?'<p><b>'+esc(review.headline)+'</b></p><p>'+esc(review.recommendation)+'</p>'+
-      review.muscleLines.map(x=>'<p>'+esc(x.name)+' · '+x.done+'/'+x.target+' hiệp</p>').join(""):'<p>Chưa có buổi hoàn thành trong khoảng này để nhận xét.</p>')+
-    [...state.plans].reverse().map(p=>'<p>'+short(p.key)+' · '+esc(v8GoalLabel(p))+' · '+fmt(p.min)+' phút</p>').join("")+
-    '<details><summary>Chu kỳ tham khảo</summary>'+LIB_DATA.MESOCYCLE_8W.map(w=>'<p>Tuần '+w.week+' · '+esc(w.phase)+' · RIR '+esc(w.rir)+'</p>').join("")+'</details>'+
+      '<div data-page-size="5" aria-label="Đánh giá nhóm cơ">'+review.muscleLines.map(x=>'<p>'+esc(x.name)+' · '+x.done+'/'+x.target+' hiệp</p>').join("")+'</div>':'<p>Chưa có buổi hoàn thành trong khoảng này để nhận xét.</p>')+
+    '<div data-page-size="4" aria-label="Lịch sử kế hoạch">'+[...state.plans].reverse().map(p=>'<p>'+short(p.key)+' · '+esc(v8GoalLabel(p))+' · '+fmt(p.min)+' phút</p>').join("")+
+    '</div><details><summary>Chu kỳ tham khảo</summary>'+LIB_DATA.MESOCYCLE_8W.map(w=>'<p>Tuần '+w.week+' · '+esc(w.phase)+' · RIR '+esc(w.rir)+'</p>').join("")+'</details>'+
     '</details></div>';
 }
 
@@ -1881,30 +1879,8 @@ function home() {
     (!hold&&!blockedWrite?advice():"")+'</details>'+backupNudge()+'</div>';
 }
 
-function training() {
-  const p = profile();
-  const np = normalizeProfileV2(p);
-  const r = state.active || planned(p, selected);
-  const wk = planWeekV2(p, state.logs);
-  const full60 = !r.isRestDay && p.min < 60 ? planSessionV2({ ...p, min: 60 }, selected, state.logs, { minutes: 60 }) : null;
-
-  const muscleFilters = [
-    ["all", "Tất cả"],
-    ["side_delts", "Vai giữa"],
-    ["rear_delts", "Vai sau"],
-    ["lats", "Xô"],
-    ["upper_chest", "Ngực trên"],
-    ["chest", "Ngực"],
-    ["mid_back", "Lưng giữa"],
-    ["biceps", "Tay trước"],
-    ["triceps", "Tay sau"],
-    ["quads", "Đùi trước"],
-    ["hamstrings", "Đùi sau"],
-    ["glutes", "Mông"],
-    ["core", "Bụng"],
-  ];
-
-  const filteredLib = DB.filter((e) => {
+function filteredExercises() {
+  return DB.filter((e) => {
     if (filterMuscle !== "all" && !e.primary_muscles.includes(filterMuscle) && !e.secondary_muscles.includes(filterMuscle))
       return false;
     if (filterEnv === "calisthenics") {
@@ -1923,8 +1899,30 @@ function training() {
     }
     return true;
   });
+}
 
-  const activeMus = filterMuscle === "all" ? np.priorityMuscles : [filterMuscle];
+function training() {
+  const p = profile();
+  const np = normalizeProfileV2(p);
+  const r = state.active || planned(p, selected);
+  const wk = planWeekV2(p, state.logs);
+  const full60 = !r.isRestDay && p.min < 60 ? planSessionV2({ ...p, min: 60 }, selected, state.logs, { minutes: 60 }) : null;
+
+  const muscleFilters = [
+    ["all", "Mọi nhóm cơ"],
+    ["side_delts", "Vai giữa"],
+    ["rear_delts", "Vai sau"],
+    ["lats", "Xô"],
+    ["upper_chest", "Ngực trên"],
+    ["chest", "Ngực"],
+    ["mid_back", "Lưng giữa"],
+    ["biceps", "Tay trước"],
+    ["triceps", "Tay sau"],
+    ["quads", "Đùi trước"],
+    ["hamstrings", "Đùi sau"],
+    ["glutes", "Mông"],
+    ["core", "Bụng"],
+  ];
 
   const segmented = `<div class="bm-segment" role="group" aria-label="Chế độ tập luyện">
       <button type="button" data-view="plan" aria-pressed="${trainingView==="plan"}" onclick="showTraining('plan')">Kế hoạch</button>
@@ -1936,8 +1934,9 @@ function training() {
     '<details class="today-settings"><summary>Thời lượng và thiết bị</summary>'+
     '<div class="chips">'+[20,30,45,60].map(t=>btn(t+' phút','setQuickMin('+t+')',p.min===t?'on':'')).join("")+'</div>'+envBarHtml(np)+btn('Gợi ý và tình trạng hôm nay','openCoach()','wide')+'</details></section>'+
 
-    `<details open><summary>Danh sách buổi tập (${r.ids.length} bài)</summary>` +
+    sheetLink(`Bài tập trong buổi · ${r.ids.length}`, '<div data-page-size="5">' +
     (r.ids.length ? list(r.ids) : `<p><small>${esc(r.reason || "Không có bài tập.")}</small></p>`) +
+    "</div>" +
     (!state.active && !daily(selected) && r.ids.length
       ? `<div class="chips" style="margin-top:8px">` +
         r.ids
@@ -1959,16 +1958,14 @@ function training() {
             })
             .join("")}
           </table></details>`
-      : "") +
-    `</details>` +
-    `<details><summary>Lịch tuần & Khối lượng nhóm cơ (${np.days.length} buổi)</summary>` +
-    wk.days
+      : "")) +
+    sheetLink(`Lịch tuần · ${np.days.length} buổi`, wk.days
       .map(
         (dDay) =>
           `<div class="coach-line"><span><b>${dDay.dayName}</b> · ${esc(dDay.kind)}</span><small>${dDay.isRestDay ? "Nghỉ" : dDay.queue.length + " hiệp · ~" + Math.ceil(dDay.seconds / 60) + "′"}</small></div>`,
       )
       .join("") +
-    `<p style="margin-top:8px"><b>Phân bổ hiệp trực tiếp / tuần</b></p>` +
+    `<h3>Số hiệp mỗi tuần</h3><div data-page-size="6" aria-label="Nhóm cơ">` +
     Object.entries(wk.weeklySetsByMuscle)
       .sort((a, b) => b[1] - a[1])
       .map(([mKey, sets]) => {
@@ -1976,36 +1973,66 @@ function training() {
         return `<div class="coach-line"><span>${esc(muscleLabel(mKey))} ${tgt ? `<small>${tgt.badge}</small>` : ""}</span><b>${sets} hiệp ${tgt ? `/ ${tgt.range[0]}–${tgt.range[1]}` : ""}</b></div>`;
       })
       .join("") +
-    `</details>`;
-  if(trainingView==="plan") return segmented+planContent;
-  return (segmented + videoSpotlight() +
-    `<section id="exercise-library"><h2>Thư viện động tác</h2><p id="libCount" role="status">${filteredLib.length}/${DB.length} bài</p>
-      <input class="search-box" id="libSearch" aria-label="Tìm bài tập" placeholder="Tìm bài tập (VD: vai, squat, kéo xô...)" value="${esc(searchQuery)}" oninput="searchQuery=this.value;renderLibList()"/>
-      <details class="bm-map"><summary>Lọc theo nhóm cơ</summary><div class="flex">${btn("Mặt trước", "atlasBack=false;render()", !atlasBack ? "on" : "")}${btn("Mặt sau", "atlasBack=true;render()", atlasBack ? "on" : "")}</div>
-      <div id="atlas">${bodyMapSvg(activeMus, [], atlasBack, true)}</div></details>
-      <div class="env-bar">${[["all", "Mọi thiết bị"], ["gym", "Gym máy"], ["home", "Tại nhà"], ["calisthenics", "Calisthenics"]].map(([k, lbl]) => `<button type="button" class="${filterEnv === k ? "on" : ""}" onclick="filterEnv='${k}';render()">${lbl}</button>`).join("")}</div>
-      <div class="chips">${muscleFilters.map(([k, lbl]) => btn(lbl, `filterMuscle='${k}';render()`, filterMuscle === k ? "on" : "")).join("")}</div>
-      <div id="libList">${libraryResults(filteredLib)}</div>
-    </section>`
-  );
+    `</div>`);
+  if (trainingView === "plan") return segmented + planContent;
+  for (const {m:key,label} of [...FRONT_REGIONS,...REAR_REGIONS]) {
+    if (!muscleFilters.some(([id]) => key === id)) muscleFilters.push([key,label]);
+  }
+  const envs = [["all","Mọi thiết bị"],["gym","Gym máy"],["home","Tại nhà"],["calisthenics","Calisthenics"]];
+  const options = (items, value) => items.map(([k,label]) =>
+    `<option value="${esc(k)}" ${k===value?"selected":""}>${esc(label)}</option>`).join("");
+  const rows = filteredExercises();
+  return segmented + `<section id="exercise-library" aria-label="Thư viện động tác">
+    <input type="search" id="libSearch" aria-label="Tìm bài tập" placeholder="Tìm bài tập hoặc nhóm cơ" value="${esc(searchQuery)}" oninput="searchQuery=this.value;renderLibList()">
+    <div class="v8-filters">
+      <select id="libMuscle" aria-label="Nhóm cơ" onchange="filterMuscle=this.value;renderLibList()">${options(muscleFilters,filterMuscle)}</select>
+      <select id="libEnv" aria-label="Thiết bị" onchange="filterEnv=this.value;renderLibList()">${options(envs,filterEnv)}</select>
+    </div>
+    <div class="row v8-lib-tools">
+      <span id="libCount" role="status">${rows.length}/${DB.length} bài</span>
+      <button type="button" id="libClear" onclick="clearLibrary()" ${filtersActive()?"":"hidden"}>Xóa lọc</button>
+      <button type="button" onclick="openAtlas()">Bản đồ cơ</button>
+    </div>
+    <div id="libList">${libraryResults(rows)}</div>
+  </section>`;
 }
 
-function libraryResults(rows){return rows.length?list(rows.map(e=>e.id)):'<p class="bm-note">Không tìm thấy bài. Thử từ khóa khác hoặc bỏ bớt bộ lọc.</p>';}
+function openAtlas() {
+  const active = filterMuscle === "all" ? normalizeProfileV2(profile()).priorityMuscles : [filterMuscle];
+  show("Chọn vùng cơ", `<div class="bm-segment">
+    <button aria-pressed="${!atlasBack}" onclick="atlasBack=false;openAtlas()">Mặt trước</button>
+    <button aria-pressed="${atlasBack}" onclick="atlasBack=true;openAtlas()">Mặt sau</button>
+    </div><div id="atlas">${bodyMapSvg(active, [], atlasBack, true)}</div>
+    <p class="bm-note">Chạm vào vùng cơ để lọc bài tập.</p>`);
+  d.querySelector("#atlas").onclick = e => {
+    const key = e.target.dataset.m;
+    if (!key) return;
+    filterMuscle = filterMuscle === key ? "all" : key;
+    $("#libMuscle").value = filterMuscle;
+    renderLibList();
+    closeModal();
+  };
+}
+function filtersActive() {
+  return filterMuscle !== "all" || filterEnv !== "all" || !!searchQuery;
+}
+function clearLibrary() {
+  $("#libSearch").value = searchQuery = "";
+  $("#libMuscle").value = $("#libEnv").value = filterMuscle = filterEnv = "all";
+  renderLibList();
+  $("#libSearch").focus({preventScroll:true});
+}
+function libraryResults(rows) {
+  if (!rows.length) return '<p class="bm-note">Không tìm thấy bài. Thử từ khóa khác hoặc bỏ bớt bộ lọc.</p>';
+  return '<div data-page-size="5" aria-label="Bài tập">' + list(rows.map(e=>e.id), true) + '</div>';
+}
 function renderLibList() {
+  const rows = filteredExercises();
   const el = $("#libList");
-  if (!el) return;
-  const q = searchQuery.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  const rows = DB.filter((e) => {
-    if (filterMuscle !== "all" && !e.primary_muscles.includes(filterMuscle) && !e.secondary_muscles.includes(filterMuscle))
-      return false;
-    if (q) {
-      const hay = (e.name_vi + " " + e.name_en + " " + e.primary_muscles.map(muscleLabel).join(" ")).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
   el.innerHTML = libraryResults(rows);
-  const count=$("#libCount");if(count)count.textContent=rows.length+"/"+DB.length+" bài";
+  mountPages(el);
+  $("#libCount").textContent = rows.length + "/" + DB.length + " bài";
+  $("#libClear").hidden = !filtersActive();
 }
 
 function v8GoalLabel(p) {
@@ -2038,10 +2065,10 @@ function coachPage() {
       "toggleShoulderFatigue()",
       "wide",
     ) +
-    `<details style="margin-top:10px"><summary>Chu kỳ tăng cơ 8 tuần & RIR tham khảo</summary>
-      <table class="tbl"><tr><th>Tuần</th><th>Giai đoạn</th><th>RIR</th></tr>
-      ${LIB_DATA.MESOCYCLE_8W.map((w) => `<tr><td>Tuần ${w.week}</td><td>${esc(w.phase)}</td><td>${w.rir}</td></tr>`).join("")}
-      </table><small>Ghi chú: RIR 1–3 giúp tối ưu tăng cơ mà vẫn kiểm soát mệt mỏi (chỉ tăng tải khi đủ 2 buổi đạt trần reps với RIR ≥ 2).</small></details>` +
+    `<details name="coach"><summary>Chu kỳ 8 tuần và RIR</summary>
+      <div data-page-size="4">${LIB_DATA.MESOCYCLE_8W.map(w => `<p>Tuần ${w.week} · ${esc(w.phase)} · RIR ${w.rir}</p>`).join("")}</div>
+      <small>Ghi chú: RIR 1–3 giúp tối ưu tăng cơ mà vẫn kiểm soát mệt mỏi (chỉ tăng tải khi đủ 2 buổi đạt trần reps với RIR ≥ 2).</small></details>
+    <details name="coach"><summary>Lịch sử kế hoạch</summary><div data-page-size="4">` +
     state.plans
       .map(
         (pl) =>
@@ -2056,9 +2083,8 @@ function coachPage() {
           " phút</small></p>",
       )
       .reverse()
-      .slice(0, 6)
       .join("") +
-    "</section>"
+    "</div></details></section>"
   );
 }
 
@@ -2102,7 +2128,13 @@ function render() {
   }
   m.innerHTML =
     (page===1 ? "<h1>Tập luyện</h1>" : "") + [home, training, nutrition, progress][page]();
-  let cal = $(".week");
+  for (const section of m.querySelectorAll(".bm8-extra")) {
+    const heading = section.querySelector("summary");
+    heading.remove();
+    section.outerHTML = sheetLink(heading.textContent,section.innerHTML);
+  }
+  mountPages(m);
+  let cal = m.querySelector(".week");
   if (cal) {
     let x;
     cal.onpointerdown = (e) => (x = e.clientX);
@@ -2116,20 +2148,10 @@ function render() {
       }
     };
   }
-  if ($("#atlas"))
-    $("#atlas").onclick = (e) => {
-      let mus = e.target.dataset?.m;
-      if (mus) {
-        filterMuscle = filterMuscle === mus ? "all" : mus;
-        render();
-      }
-    };
+
 }
 
-reduce.onchange = () => {
 
-};
-d.onpointercancel = () => (d.style.transform = "");
 
 function sync() {
   if (dateKey() !== today) {

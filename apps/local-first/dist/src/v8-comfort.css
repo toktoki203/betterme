@@ -1,0 +1,132 @@
+/* Shared interaction layer. Keep the V8 palette, with separate foreground
+   tokens for small labels on light and dark surfaces. */
+:root {
+  --v8-red: #be1532;
+  --bm-dim: #505767;
+  --v8-focus: #9f1131;
+  --v8-line: #848996;
+}
+html {scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+:where(main,dialog) :is(button,select,summary) {min-height:44px}
+summary {cursor:pointer;align-content:center}
+body :is(button,select,summary,a,input):focus-visible {
+  outline: 2px solid var(--v8-focus);
+  outline-offset: 2px;
+}
+button.red, .v8-week .v8-current, .week button.selected {
+  background:var(--v8-red);
+  color:#fff;
+}
+button {touch-action:manipulation;transition:transform 120ms ease,background-color 160ms ease}
+button:enabled:active {transform:scale(.98)}
+button:disabled {cursor:default}
+body .v8-metrics dt {opacity:1;color:var(--bm-dim)}
+.v8-hero-text.v8-photo:after {
+  background:linear-gradient(0deg,#000d,transparent 90%),linear-gradient(90deg,#0008,transparent 85%);
+}
+nav {background:var(--card)}
+.v8-link {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;min-height:54px;margin:6px 0;background:var(--card);color:var(--ink);
+  text-align:start;font-size:16px;font-weight:600;border-radius:14px;
+}
+.bm8-diary .v8-link {background:var(--soft)}
+.v8-link::after {content:'›';font-size:23px;line-height:1;color:var(--bm-dim)}
+/* Seven 44px targets at 320px without horizontal scrolling. */
+@media(max-width:370px) {
+  .bm-week {padding-inline:6px}
+  .bm-week .week,.v8-week {
+    width:calc(100vw - 10px);margin-inline:calc(50% - 50vw + 5px);gap:0;
+  }
+  .week button,.v8-week button {padding-inline:0;border-radius:12px}
+}
+@media(min-width:371px) { .bm-week .week {gap:0} }
+
+/* Panel motion is owned by revealSheet/dismissSheet. The backdrop follows it. */
+body dialog[open],body dialog.q-drawer[open] {animation:none;background:var(--card)}
+dialog {scroll-padding-top:94px;scroll-padding-bottom:16px}
+dialog::backdrop,dialog.q-drawer::backdrop {
+  background:#090e1b75;
+  transition:opacity 165ms ease;
+}
+@starting-style { dialog[open]::backdrop {opacity:0} }
+dialog[data-leaving]::backdrop {opacity:0}
+dialog .sticky {z-index:3;background:var(--card);padding-bottom:8px}
+dialog .sticky .row {align-items:center;gap:10px}
+dialog .sticky button,.q-drawer .q-drawer-head button {
+  padding:0;background:var(--soft);color:var(--ink);border-radius:50%;
+  width:44px;height:44px;flex:none;
+}
+dialog .handle {cursor:grab}
+dialog .handle:before {background:var(--v8-line);height:4px}
+dialog .handle:active {cursor:grabbing}
+dialog details[name=plan] {padding:2px 0;margin:4px 0;border:0;box-shadow:none;border-radius:0;border-bottom:1px solid var(--bm-line)}
+dialog details[name=plan]>summary {min-height:50px;font-size:16px}
+dialog details[name=plan][open]>summary {color:var(--bm-brand-ink)}
+dialog form>.wide.red {margin-block:14px 2px;min-height:52px}
+dialog .q-gear-grid label {margin:0;color:var(--ink);min-height:64px}
+dialog .q-gear-grid {gap:8px}
+dialog .q-drawer-scroll {padding-block:8px}
+.q-v8 .q-drawer-scroll p {margin:0 0 12px}
+.q-drawer-scroll details {padding:4px 0;border:none;box-shadow:none}
+.q-drawer-scroll details[open] summary {margin-bottom:6px}
+.q-drawer-scroll .q-gear-grid label:has(input:focus-visible) {outline:2px solid var(--v8-focus);outline-offset:-3px}
+.wizard .restday {color:var(--sub)}
+.v8-live-safety .pain-stop {color:var(--bm-brand-ink)}
+.v8-plain:enabled {text-decoration:underline;text-underline-offset:3px}
+.v8-player .v8-play-meta>b {color:var(--ink)}
+
+/* Keep search, filter state and the first results together. */
+#exercise-library {background:var(--card);box-shadow:none;margin-top:12px}
+#libSearch,.v8-filters select,.v8-pager select {
+  margin:0;font-size:16px;min-height:46px;background:var(--soft);color:var(--ink);
+  border:1px solid var(--v8-line);border-radius:12px;padding-inline:10px;
+}
+#libSearch {font-weight:400;cursor:text}
+#libSearch::placeholder {color:var(--bm-dim);opacity:1}
+.v8-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.v8-filters select {width:100%;min-width:0;padding-inline:6px}
+#libCount {margin:0;margin-right:auto}
+.v8-lib-tools {gap:6px;flex-wrap:wrap}
+.v8-lib-tools button {
+  padding:4px;background:transparent;color:var(--bm-brand-ink);font-size:14px;
+}
+#libList .item,dialog [data-page-size]>.item {
+  background:none;border-radius:0;align-items:center;gap:12px;padding:13px 0;
+  border-bottom:1px solid var(--bm-line);
+}
+#libList .item .thumb,dialog .item .thumb {width:44px;height:50px;background:var(--soft);color:var(--bm-brand-ink)}
+#libList .item small {margin-top:3px;line-height:1.35}
+#libList .v8-video-icon {height:44px;background:var(--bm-accent-soft);border-radius:50%}
+#libList .v8-video-icon svg {height:22px;width:22px}
+[data-page-size]>[hidden],.v8-lib-tools [hidden] {display:none!important}
+.v8-pager {display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:12px;align-items:center;margin:14px 0 6px}
+.v8-pager button {font-size:24px;line-height:1;min-height:46px;background:var(--soft);color:var(--ink);padding:0}
+.v8-pager select {width:100%;text-align:center}
+.bm8-entry summary span,.bm8-measure span {overflow-wrap:anywhere;min-width:0}
+
+@media(prefers-color-scheme:dark) {
+  :root {--bm-dim:#c4cad6;--v8-focus:#ff99aa;--v8-line:#8a91a4}
+  .v8-week .v8-done:not(.v8-current),.v8-week button:not(.v8-current)>span {color:var(--bm-brand-ink)}
+  .v8-text-control small,.q-v8 .restday {color:var(--sub)}
+  .q-v8 .q-gear-grid label:has(:checked),.q-v8 .q-goal:has(:checked) {border-color:var(--bm-brand-ink)}
+}
+@media(prefers-reduced-motion:reduce) {
+  html,body *,body *::before,body *::after,dialog::backdrop {
+    scroll-behavior:auto!important;transition:none!important;animation:none!important;
+  }
+  body button:enabled:active {transform:none!important}
+}
+.v8-attention {color:var(--bm-brand-ink)}
+dialog .v8-player summary::after {
+  content:'+';margin-inline-start:auto;font-weight:500;color:var(--bm-dim);font-size:19px;
+}
+dialog .v8-player details[open]>summary::after {content:'−'}
+dialog .v8-player summary {list-style:none}
+dialog .v8-player summary::-webkit-details-marker {display:none}
+dialog .v8-player .exercise-cues {padding-block:2px;border-top:1px solid var(--bm-line);border-radius:0;box-shadow:none}
+dialog .v8-player .exercise-cues+.exercise-cues {margin-top:-10px}
+.v8-confirm [data-page-size]>div {padding-top:14px;border-top:1px solid var(--bm-line)}
+.v8-confirm [data-page-size] p {color:var(--sub);font-size:15px}
+.v8-confirm .wide.red {min-height:52px}
+#days-error[hidden],dialog>form[hidden] {display:none}

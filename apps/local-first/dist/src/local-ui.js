@@ -143,7 +143,7 @@ function quizDrawer(type,trigger){
   };
   form.addEventListener("input",sync);
   drawer.querySelectorAll(".q-hotspot").forEach(b=>b.onclick=()=>{form.querySelector('[value="v_taper"]').checked=true;sync();});
-  drawer.querySelector(".q-drawer-close").onclick=()=>drawer.close();
+  drawer.querySelector(".q-drawer-close").onclick=()=>dismissSheet(drawer);
   drawer.addEventListener("close",()=>{drawer.remove();trigger?.focus({preventScroll:true});},{once:true});
   form.addEventListener("submit",event=>{
     event.preventDefault();
@@ -160,9 +160,9 @@ function quizDrawer(type,trigger){
       qDraft.focus=data.get("focus")==="v_taper"?"v_taper":"balanced";qDraft.preserveFocus=false;
       root.querySelector(".q-focus-value").textContent=qDraft.focus==="v_taper"?"Vai và lưng":"Toàn thân";
     }
-    drawer.close();
+    dismissSheet(drawer);
   });
-  sync();drawer.showModal();
+  prepareSheet(drawer);sync();drawer.showModal();revealSheet(drawer);
 }
 function quickSetup(step,back=false){
   if(state.active)return show("Đang có buổi tập",'<p>Kết thúc buổi đang dở trước khi đổi kế hoạch.</p>'+btn("Tiếp tục buổi tập","start()","wide red"));
@@ -234,10 +234,10 @@ function quickPreview(hold){
     if(!r.ids.length||r.blocked)return '<li>'+label+' · Chưa đủ bài phù hợp</li>';
     const items=r.ids.map(id=>'<div>'+esc(DB_MAP[id]?.name_vi||id)+
       (r.counts?.[id]?" × "+r.counts[id]+" hiệp":"")+'</div>').join("");
-    return '<li><details><summary><div>'+label+'<small>'+esc(r.kind||"Buổi tập")+'</small></div><span>'+Math.ceil(r.seconds/60)+' phút</span></summary>'+items+'</details></li>';
+    return '<li><details name="preview"><summary><div>'+label+'<small>'+esc(r.kind||"Buổi tập")+'</small></div><span>'+Math.ceil(r.seconds/60)+' phút</span></summary>'+items+'</details></li>';
   }).join("")+'</ul>';
   const adjust=btn("Chỉnh lịch","quickSetup(2,true)","wide q-quiet")+
-    '<details class="q-edits"><summary>Chỉnh mục tiêu hoặc dụng cụ</summary>'+btn("Đổi nơi tập hoặc dụng cụ","quickSetup(1,true)","wide q-quiet")+btn("Chọn lại mục tiêu","quickSetup(0,true)","wide q-quiet")+'</details>';
+    '<details name="preview" class="q-edits"><summary>Chỉnh mục tiêu hoặc dụng cụ</summary>'+btn("Đổi nơi tập hoặc dụng cụ","quickSetup(1,true)","wide q-quiet")+btn("Chọn lại mục tiêu","quickSetup(0,true)","wide q-quiet")+'</details>';
   quizFrame(5,"Kế hoạch của bạn",paused?
     '<p class="alert-box" role="status">Chưa bật lịch tập tự động vì có lưu ý sức khỏe. Bạn vẫn xem được Thư viện và nhật ký.</p>'+btn("Lưu hồ sơ, chưa bật tập","confirmQuick()","wide red")+btn("Quay lại","quickSetup(3,true)","wide q-quiet"):
     head+days+reason+(viable?'<p class="quiz-disclaimer">Lịch gợi ý và video đang ở bản thử nghiệm, chưa được duyệt chuyên môn.</p>'+btn("Dùng lịch này","confirmQuick()","wide red"):
@@ -255,7 +255,7 @@ async function confirmQuick(){
       blockedWrite=true;pendingBackup=null;
       return showStorageConflict("Tab khác vừa thay đổi hồ sơ. Lịch mới chưa được lưu và không ghi đè dữ liệu.");
     }
-    state=candidate;qDraft=null;selected=dateKey();d.close();go(0);
+    state=candidate;qDraft=null;selected=dateKey();go(0);
   }catch{
     show("Chưa lưu lịch",'<p role="alert">Dữ liệu hiện tại vẫn giữ nguyên. Bạn có thể thử lưu lại.</p>'+
       btn("Thử lưu lại","confirmQuick()","wide red")+btn("Quay lại xem lịch","quickPreview("+p.hold+")","wide"));
@@ -307,7 +307,7 @@ async function confirmRestore(){
     const r=await repo.write(backup,revision);
     if(!r.ok)return await previewRestore(backup,true);
     state={...blankLocal(),...backup}; importDraft=null; pendingBackup=null; blockedWrite=false;
-    d.close();go(0);
+    go(0);
   }catch{show("Chưa khôi phục",'<p>Không ghi được dữ liệu. Bản hiện tại vẫn giữ nguyên.</p>'+btn("Quay lại sao lưu","openBackup()","wide"));}
   finally{saveBusy=false;}
 }
