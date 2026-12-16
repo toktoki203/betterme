@@ -17,7 +17,7 @@ async function boot(){
       }
     }
     const s=document.createElement("script");
-    s.src="./src/app.js?v=lf6";
+    s.src="./src/app.js?v=lf8-full";
     s.onerror=()=>{main.textContent="Không tải được BetterMe. Hãy thử tải lại trang.";};
     document.body.append(s);
   }catch(err){

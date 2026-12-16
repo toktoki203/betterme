@@ -323,7 +323,10 @@
         transition: none !important;
       }
     }</style
-  ><link rel="stylesheet" href="./src/ui.css?v=lf7" />
+  ><link rel="stylesheet" href="./src/ui.css?v=lf8-full" />
+  <link rel="stylesheet" href="./src/v8-home.css?v=1" />
+  <link rel="stylesheet" href="./src/v8-player.css?v=1" />
+  <link rel="stylesheet" href="./src/v8-onboarding.css?v=1" />
   <header>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 74">
       <rect width="220" height="74" rx="19" fill="#de2036" />
@@ -340,7 +343,7 @@
       >
         BetterMe
       </text></svg
-    ><small><button onclick="openProfile()">Hồ sơ</button> <button class="on" onclick="guestMenu()">Dữ liệu máy</button></small>
+    ><small><button type="button" class="v8-avatar" aria-label="Hồ sơ và sao lưu" onclick="openProfile()"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c0-6 13-6 13 0"/></svg></button></small>
   </header>
   <main></main>
   <div id="miniBar" hidden aria-label="Buổi tập đang dở"></div>
@@ -352,6 +355,6 @@
   <script src="./src/engine.js"></script>
   <script src="./src/local-db.js?v=lf6"></script>
   <script src="./src/attendance.js"></script>
-  <script src="./src/local-ui.js?v=lf7"></script>
+  <script src="./src/local-ui.js?v=lf8-full"></script>
   <script src="./src/guest.js?v=lf6"></script>
 </html>

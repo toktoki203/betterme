@@ -38,7 +38,7 @@ const names = ["Ngực", "Vai", "Tay trước", "Bụng", "Đùi trước", "B�
     "Squat",
     "Nhón gót",
   ],
-  tabs = ["Hôm nay", "Tập luyện", "Dinh dưỡng", "Tiến độ", "Coach"],
+  tabs = ["Hôm nay", "Tập luyện", "Dinh dưỡng", "Tiến độ"],
   icons = [
     "M3 10L12 3L21 10V21H15V14H9V21H3Z",
     "M2 9V15M5 6V18M5 12H19M19 6V18M22 9V15",
@@ -358,14 +358,14 @@ function motionVariants(ex) {
   if (ex.id === "squat") variants.push(["original", "Mẫu gốc 20 giây", ORIGINAL_SQUAT]);
   return variants;
 }
-function motionGuide(ex) {
+function motionGuide(ex, open = false) {
   const choices = motionVariants(ex);
   if (!choices.length) return "";
   const [, , [, poster, w, h, duration]] = choices[0];
   const select = choices.length > 1 ? `<label class="motion-variant">Phiên bản video
     <select data-motion-variant>${choices.map(([key,label]) => `<option value="${esc(key)}">${esc(label)}</option>`).join("")}</select>
   </label>` : "";
-  return `<details class="motion-guide" data-motion-id="${esc(ex.id)}">
+  return `<details class="motion-guide" ${open ? "open" : ""} data-motion-id="${esc(ex.id)}">
     <summary>Video động tác <small data-motion-duration>· ${Math.round(duration)} giây</small></summary>
     ${select}
     <video controls playsinline preload="none" width="${w}" height="${h}"
@@ -424,6 +424,7 @@ function mountMotionGuide() {
       button.setAttribute("aria-pressed", String(Number(button.dataset.speed) === speed));
   });
   video.addEventListener("error", showFailure);
+  if (guide.open) loadVariant();
 }
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) pauseDialogVideo();
@@ -475,13 +476,21 @@ function demo(idOrIdx, live = false) {
     !daily(selected) &&
     replaceCandidatesV2(eid, sess, p).length > 0;
 
+  const playerCount = live ? a.queue.slice(0, a.count + 1).filter(x => resolveEx(x).id === eid).length : 0;
+  const playerTop = live ? `<div class="v8-play-top">
+    <progress aria-label="Tiến độ buổi tập" max="${a.queue.length}" value="${a.count}"></progress>
+    ${motionGuide(exObj, true)}
+    <div class="v8-play-meta"><b>Bài ${new Set(a.queue.slice(0, a.count + 1).map(x => resolveEx(x).id)).size}/${new Set(a.queue.map(x => resolveEx(x).id)).size} · Hiệp ${playerCount}/${a.sets}</b>
+      ${btn("Đổi bài", "openActiveSwap()", "v8-plain")}</div>
+  </div>` : "";
   const body = `
+    ${live ? '<div class="v8-player">'+playerTop : ""}
     <div class="row">
       <small>${esc(exObj.name_en)} · ${esc(eqText)}</small>
-      <small>${live ? "Hiệp " + (a.queue.slice(0, a.count + 1).filter((x) => x === idOrIdx || x === eid).length) + " / " + a.sets : setsCount + " hiệp · " + targetReps + " · Nghỉ " + restS + "s"}</small>
+      <small>${live ? "" : setsCount + " hiệp · " + targetReps + " · Nghỉ " + restS + "s"}</small>
     </div>
     ${live ? logger(idOrIdx) : ""}
-    ${motionGuide(exObj)}
+    ${!live ? motionGuide(exObj) : ""}
     <details class="exercise-cues" ${live ? "" : "open"}>
     <summary>${live ? "Cách tập & nhóm cơ" : "Cách tập"}</summary>
     <div class="badges">${primTags}${secTags}</div>
@@ -514,9 +523,10 @@ function demo(idOrIdx, live = false) {
         ${btn(a ? "Về buổi tập đang dở" : inSession ? "Bắt đầu tập buổi này" : "Tập bài này ngay", (a || inSession) ? "start()" : `startSingle('${esc(eid)}')`, "red")}
       </div>
     ` : ""}
+    ${live ? "</div>" : ""}
   `;
 
-  show(exObj.name_vi, body);
+  show(esc(exObj.name_vi), body);
   mountMotionGuide();
 }
 
@@ -567,6 +577,8 @@ function applySwap(fromId, toId) {
 
 /* ==================== Navigation & Tabs ==================== */
 function go(i) {
+  if (!Number.isInteger(i) || i < 0 || i >= tabs.length) return;
+  if (d.open) closeModal();
   page = i;
   render();
   scrollTo(0, 0);
@@ -941,69 +953,51 @@ async function setQuickMin(mins) {
 }
 
 /* ==================== Live Workout Logging & Rest Timer ==================== */
+function adjustWorkoutNumber(id, direction) {
+  if (!["kg","reps","repsR"].includes(id)) return;
+  const el = $("#"+id);
+  if (!el) return;
+  const amount = id === "kg" ? 0.5 : 1;
+  el.value = Math.max(Number(el.min), Math.min(Number(el.max), Number(el.value) + direction * amount));
+}
+function workoutStepper(id,label,value,min,max,step,required) {
+  return `<div class="v8-stepper"><label for="${id}">${esc(label)}</label><div>
+    <button type="button" aria-label="Giảm ${esc(label)}" onclick="adjustWorkoutNumber('${id}',-1)">−</button>
+    <input id="${id}" aria-label="${esc(label)}" type="number" inputmode="${id==="kg"?"decimal":"numeric"}" min="${min}" max="${max}" step="${step}" value="${esc(value)}" ${required?"required":""}>
+    <button type="button" aria-label="Tăng ${esc(label)}" onclick="adjustWorkoutNumber('${id}',1)">+</button>
+  </div></div>`;
+}
 function logger(idOrIdx) {
-  const a = state.active;
-  const exObj = resolveEx(idOrIdx);
-  const eid = exObj.id;
+  const a = state.active, ex = resolveEx(idOrIdx), eid=ex.id;
   const last = lastPerfFor(eid);
-  const needsKg = exObj.logging_type === "kg_reps";
-  const isSec = exObj.logging_type === "seconds";
-  const isMin = exObj.logging_type === "minutes";
-  const unitLbl = isSec
-    ? "Giây"
-    : isMin
-      ? "Phút"
-      : exObj.per_side
-        ? "Lần (Trái)"
-        : "Số lần";
-  const defVal =
-    last?.reps ||
-    a.targetReps?.[eid] ||
-    (isSec ? 25 : isMin ? 5 : 10);
-
-  return (
-    "<div class=flex>" +
-    (needsKg
-      ? num(
-          "kg",
-          exObj.per_side ? "Tải mỗi bên (kg)" : "Tạ tổng (kg)",
-          last?.kg ?? "",
-          0,
-          600,
-          "any",
-          false,
-        )
-      : "") +
-    num("reps", unitLbl, defVal, 1, 3600, 1, true) +
-    (exObj.per_side
-      ? num("repsR", "Lần (Phải)", last?.right?.reps ?? defVal, 1, 3600, 1, false)
-      : "") +
-    "</div>" +
-    '<details class="set-options" id="set-options"><summary>Tùy chọn hiệp · RIR và giờ nghỉ</summary>' +
-    '<p><small>RIR là số lần bạn ước tính còn có thể thực hiện.</small></p>' +
-    num("rir", "RIR", last?.rir ?? 2, 0, 10, 1) +
-    num("breaks", "Nghỉ (giây)", a.rests?.[eid] || a.rests?.[idOrIdx] || 75, 15, 300, 1, true) +
-    '</details>' +
-    btn("Báo đau và dừng", "reportWorkoutPain()", "wide pain-stop") +
-    (last
-      ? "<small>Gần nhất · " +
-        (last.kg != null ? last.kg + " kg × " : "") +
-        last.reps +
-        (isSec ? " giây" : isMin ? " phút" : " lần") +
-        (last.rir != null ? " · RIR " + last.rir : "") +
-        "</small>"
-      : "") +
-    btn("✓ Hoàn thành hiệp", "complete(" + a.count + ")", "wide red") +
-    btn("Tạm dừng buổi tập", "pauseSession()", "wide") +
-    btn("Kết thúc sớm", "finish(true)", "wide") +
-    undoButton()
-  );
+  const isSec=ex.logging_type==="seconds", isMin=ex.logging_type==="minutes";
+  const unit=isSec ? "Giây" : isMin ? "Phút" : "Số lần";
+  const reps=last?.reps ?? a.targetReps?.[eid] ?? (isSec?25:isMin?5:10);
+  const rest=a.rests?.[eid] || a.rests?.[idOrIdx] || 75;
+  return `<div class="v8-steps">
+    ${ex.logging_type==="kg_reps" ? workoutStepper("kg",ex.per_side?"Kg mỗi bên":"Tạ tổng (kg)",last?.kg??"",0,600,"any",false) : ""}
+    ${workoutStepper("reps",unit+(ex.per_side?" · trái":""),reps,1,3600,1,true)}
+    ${ex.per_side ? workoutStepper("repsR",unit+" · phải",last?.right?.reps??reps,1,3600,1,true) : ""}
+  </div>
+  <details class="set-options" id="set-options">
+    <summary>Tùy chọn hiệp <small>Nghỉ ${rest} giây</small></summary>
+    ${num("rir","Còn làm thêm được mấy lần?",last?.rir??"",0,10,1)}
+    ${num("breaks","Nghỉ (giây)",rest,15,300,1,true)}
+  </details>
+  <div class="v8-live-actions">
+    <div class="v8-live-safety">
+      ${btn("Báo đau và dừng","reportWorkoutPain()","v8-plain pain-stop")}
+      ${btn("Tạm dừng","pauseSession()","v8-plain")}
+    </div>
+    ${btn("Hoàn thành hiệp","complete("+a.count+")","wide red")}
+    <div class="v8-live-safety">${undoButton()}${btn("Kết thúc sớm","finish(true)","v8-plain")}</div>
+  </div>`;
 }
 
 function workoutHold(day = dateKey()) {
   const p = profile();
   if (!p) return "Hãy tạo hồ sơ trên máy trước khi tập.";
-  if (state.flags[day + ":pain"] || p.abnormalPain)
+  if (state.flags[day + ":pain"] || (state.active?.key && state.flags[state.active.key + ":pain"]) || p.abnormalPain)
     return "BetterMe đã tạm dừng buổi tập vì bạn báo đau bất thường. Đừng tiếp tục động tác gây đau.";
   if (p.specialCondition)
     return "Hồ sơ có lưu ý sức khỏe. BetterMe không tự đề xuất hoặc bắt đầu buổi tập cho hồ sơ này. Bạn vẫn xem được thư viện và nhật ký.";
@@ -1022,6 +1016,7 @@ async function reportWorkoutPain() {
   const now = Date.now();
   const day = dateKey() + ":pain";
   state.flags[day] = true;
+  if (a.key) state.flags[a.key + ":pain"] = true;
   a.paused = now;
   a.status = "paused";
   a.rest = 0;
@@ -1030,7 +1025,7 @@ async function reportWorkoutPain() {
   showWorkoutHold("Không ghi hiệp này. " + workoutHold() +
     (stored ? "" : " Chưa lưu được trạng thái tạm dừng trên thiết bị; đừng tải lại để tiếp tục tập."));
 }
-async function start(extra = false) {
+async function start(extra = false, confirmed = null) {
   if (saveBusy || blockedWrite) return;
   const hold = workoutHold();
   if (hold) return showWorkoutHold(hold);
@@ -1039,11 +1034,13 @@ async function start(extra = false) {
   if (!a) {
     if (daily(key) && !extra) return go(3);
     let p = profile();
-    let r = planned(p, key, extra ? { slot: "F1" } : {});
+    let r = confirmed || planned(p, key, extra ? { slot: "F1" } : {});
+    if (r.isRestDay) return showWorkoutHold("Hôm nay là ngày nghỉ theo lịch. Bạn có thể xem lại kế hoạch tuần.");
     if (r.blocked) return show("Lưu ý an toàn", `<div class="alert-box">${esc(r.reason)}</div>`);
     if (!r.ids.length) return config();
     state.active = a = {
       ...r,
+      ...(confirmed ? {v8PreviewMinutes:20} : {}),
       id: uid(),
       dailyPlanId: key,
       planId: p.id || "initial",
@@ -1106,15 +1103,19 @@ async function startSingle(eid) {
 
 function pauseSession() {
   let a = state.active;
+  if (!a || saveBusy || blockedWrite || a.status === "paused") return;
   a.paused = Date.now();
   a.status = "paused";
   refresh();
 }
 const undoButton = () =>
-  state.active.results.length ? btn("Hoàn tác hiệp", "undoSet()", "wide") : "";
+  state.active?.results.length ? btn("Hoàn tác hiệp", "undoSet()", "v8-plain") : "";
 async function undoSet() {
   let a = state.active;
-  if (!a.results.pop()) return;
+  if (!a || saveBusy || blockedWrite || !a.results.length) return;
+  const hold = workoutHold();
+  if (hold) return showWorkoutHold(hold);
+  a.results.pop();
   a.count--;
   a.rest = 0;
   if (!await save()) return;
@@ -1122,11 +1123,51 @@ async function undoSet() {
   work();
 }
 async function changeRest(skip){
-  if (!state.active) return;
-  state.active.rest=skip?0:state.active.rest+15000;
-  if(await save() && skip) work();
+  const a=state.active;
+  if (!a || saveBusy || blockedWrite || a.status==="paused") return;
+  const hold=workoutHold();
+  if (hold) return showWorkoutHold(hold);
+  if (a.rest<=Date.now()) return work();
+  if (skip) a.rest=0;
+  else {a.rest+=15000;a.duration=(a.duration||75)+15;}
+  if(await save()) {if(skip) work();else tick();}
 }
 async function flagFatigue(){state.flags[today]=!state.flags[today]; if(await save())render();}
+function activeSwapOptions(a) {
+  if (!a || a.extra || a.rest > Date.now() || a.count >= a.queue.length) return [];
+  const from=resolveEx(a.queue[a.count]);
+  if (a.results.some(x=>x.exerciseId===from.id || x.i===a.queue[a.count])) return [];
+  const p=profile();
+  return replaceCandidatesV2(from.id,a,p,{minutes:a.v8PreviewMinutes ?? p.min})
+    .filter(x=>x.logging_type===from.logging_type && !!x.per_side===!!from.per_side);
+}
+function openActiveSwap() {
+  const a=state.active;
+  if (!a || saveBusy || blockedWrite) return;
+  const hold=workoutHold();
+  if (hold) return showWorkoutHold(hold);
+  const choices=activeSwapOptions(a);
+  show("Đổi bài trong buổi", (choices.length
+    ? '<p>Chọn bài phù hợp dụng cụ và thời lượng còn lại. Không đổi các hiệp đã ghi.</p>' +
+      choices.map(x=>`<button type="button" class="item" onclick="pickActiveSwap('${esc(x.id)}',${a.count})"><b>${esc(x.name_vi)}</b></button>`).join("")
+    : '<p>Chưa có bài thay thế tương đương, hoặc bài này đã bắt đầu ghi hiệp.</p>') +
+    btn("Quay lại bài tập","work()","wide"));
+}
+async function pickActiveSwap(id,count) {
+  const a=state.active;
+  if (!a || a.status==="paused" || a.count!==count || saveBusy || blockedWrite) return;
+  const hold=workoutHold();
+  if (hold) return showWorkoutHold(hold);
+  const next=activeSwapOptions(a).find(x=>x.id===id);
+  if (!next) return openActiveSwap();
+  const item=a.queue[count], from=resolveEx(item);
+  const settings=[a.counts?.[from.id]||3,a.targetReps?.[from.id]||10,a.rests?.[from.id]||75,LIB_DATA.RULES.draft_defaults];
+  a.seconds+=calcExerciseSeconds(next,...settings)-calcExerciseSeconds(from,...settings);
+  for (const k of ["counts","rests","targetReps","repRanges"]) if(a[k] && Object.hasOwn(a[k],from.id)){a[k][id]=a[k][from.id];delete a[k][from.id];}
+  a.ids=a.ids.map(x=>resolveEx(x).id===from.id?id:x);
+  a.queue=a.queue.map((x,i)=>i>=count && resolveEx(x).id===from.id?id:x);
+  if(await save()){render();work();}
+}
 function work() {
   let a = state.active;
   if (!a) return;
@@ -1137,14 +1178,14 @@ function work() {
   if (a.rest > Date.now()) {
     show(
       "✓ Đã ghi hiệp " + a.count,
-      "<center id=clock></center>" +
+      '<div class="v8-rest"><div id="clock"></div>' +
         (a.queue[a.count]!=null ? '<div class="next-lift"><small>TIẾP THEO</small><b>' +
           esc(resolveEx(a.queue[a.count]).name_vi) + '</b><span>Hiệp ' +
           (a.count+1) + ' / ' + a.queue.length + '</span></div>' : "") +
-        btn("+15 giây", "changeRest(false)", "wide") +
+        '<div class="v8-live-safety">'+ btn("+15 giây", "changeRest(false)", "v8-plain") + btn("Tạm dừng","pauseSession()","v8-plain") + btn("Báo đau","reportWorkoutPain()","v8-plain pain-stop") + "</div>" +
         btn("Bỏ qua nghỉ", "changeRest(true)", "wide red") +
         undoButton() +
-        btn("Kết thúc sớm", "finish(true)", "wide"),
+        btn("Kết thúc sớm", "finish(true)", "v8-plain") + "</div>",
     );
     tick();
     return;
@@ -1163,8 +1204,12 @@ function tick() {
   let a = state.active,
     s = Math.ceil((a.rest - Date.now()) / 1000);
   if (s <= 0) return work();
-  $("#clock").innerHTML =
-    ring(s / (a.duration || 45)) + "<h1>" + s + " giây</h1>";
+  const clock=$("#clock");
+  if (clock.dataset.seconds === String(s)) return;
+  clock.dataset.seconds=String(s);
+  clock.innerHTML = ring(Math.max(0,Math.min(1,s / (a.duration || 75)))) +
+    `<strong class="v8-countdown" role="timer" aria-live="off">${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}</strong>`;
+
 }
 async function complete(count) {
   let a = state.active;
@@ -1189,7 +1234,7 @@ async function complete(count) {
   if (typeof item === "number") a.rests[item] = restVal;
   const kgVal = $("#kg") ? n("kg") : null;
   const repsVal = n("reps");
-  const repsRVal = $("#repsR") ? n("repsR") || repsVal : null;
+  const repsRVal = $("#repsR") ? n("repsR") : null;
   a.results.push({
     id: a.id + "-" + count,
     i: item,
@@ -1220,7 +1265,7 @@ function finishReceipt() {
 async function finish(early) {
   if (saveBusy || blockedWrite) return;
   let a = state.active;
-  if (!a) return;
+  if (!a || (!early && (a.count===0 || a.count!==a.queue.length))) return;
   if (
     early &&
     !confirm(a.count ? "Lưu kết quả một phần và kết thúc?" : "Bỏ qua buổi này?")
@@ -1231,7 +1276,8 @@ async function finish(early) {
       ? "partially_completed"
       : "skipped"
     : "completed";
-  a.min = Math.round((Date.now() - a.start - (a.pausedMs || 0)) / 60000);
+  const elapsed=Math.max(0,Date.now() - a.start - (a.pausedMs || 0) - (a.paused ? Date.now()-a.paused : 0));
+  a.min = Math.round(elapsed / 60000);
   if (BM_ATTENDANCE.isTraining(a)) a.attendanceDate = dateKey();
   state.logs.push(a);
   if (a.count > 0) {
@@ -1250,9 +1296,22 @@ async function finish(early) {
   state.active = null;
   const didSave = await save();
   if (!didSave) return;
-  lastFinishReceipt = didSave ? {date:dateKey(),status:a.status,count:a.count,total:a.queue.length} : null;
+  lastFinishReceipt = {date:dateKey(),status:a.status,count:a.count,total:a.queue.length};
   d.close();
   go(0);
+  const after = Array.from({length:7},(_,i)=>dateKey(i+1)).find(k=>{
+    const session=planned(profile(),k);
+    return !session.blocked && !session.isRestDay && session.ids.length>0;
+  });
+  const title=a.status==="completed"?"Đã lưu buổi tập":a.status==="partially_completed"?"Đã lưu một phần":"Đã bỏ qua buổi tập";
+  const secs=Math.floor(elapsed/1000);
+  show(title,`<div class="v8-finish"><dl>
+    <div><dt>Thời gian thực tế</dt><dd>${Math.floor(secs/60)} phút ${secs%60} giây</dd></div>
+    <div><dt>Hiệp đã ghi</dt><dd>${a.count}/${a.queue.length}</dd></div></dl>
+    <p>${a.count===a.queue.length?"Bạn đã ghi đủ các hiệp trong buổi.":a.count?"Các hiệp đã ghi vẫn có trong nhật ký.":"Chưa ghi hiệp nào cho buổi này."}</p>
+    ${after?`<p><b>Buổi dự kiến tiếp theo:</b> ${esc(dow[weekday(after)])} · ${esc(short(after))}</p>`:""}
+    ${btn("Về Hôm nay","closeModal()","wide red")}</div>`);
+
 }
 
 /* ==================== Nutrition & Progress ==================== */
@@ -1446,166 +1505,136 @@ function nutritionCard() {
     "</section>"
   );
 }
-function nutrition() {
-  let saved = [
-    ...new Map(state.food.map((f, i) => [f.name, i])).values(),
-  ].reverse();
-  return (
-    nutritionCard() +
-    "<section><h2>Nhật ký hôm nay</h2>" +
-    meals()
-      .map((f) => {
-        let i = state.food.indexOf(f);
-        return (
-          "<div class=row><div>" +
-          esc(f.meal) +
-          " · " +
-          esc(f.name) +
-          "<br><small>" +
-          fmt(f.value) +
-          " kcal</small></div>" +
-          btn("Sửa", "add(false," + i + ")") +
-          btn("Xóa", "removeRow('food'," + i + ")") +
-          "</div>"
-        );
-      })
-      .join("") +
-    "</section><section><h2>Món gần đây</h2>" +
-    saved
-      .map((i) =>
-        btn(
-          "+ " + esc(state.food[i].name),
-          "add(false," + i + ",true)",
-          "wide",
-        ),
-      )
-      .join("") +
-    btn("Ước tính BMI · REE · TDEE", "calculator()", "wide") +
-    btn("Nhật ký nước", "hydration()", "wide") +
-    "</section>"
-  );
+function v8DailyLabel(k) {
+  return new Intl.DateTimeFormat("vi-VN",{weekday:"long",day:"numeric",month:"long"}).format(new Date(k+"T12:00"));
 }
-function progress() {
-  let w = state.weights,
-    avg = average(w, dateKey()),
-    rows = w
-      .filter((r) => r.key >= dateKey(1 - range) && r.key <= dateKey())
-      .sort((a, b) => a.key.localeCompare(b.key)),
-    v = rows.map((r) => r.value);
-  let lo = Math.min(...v) - 1,
-    hi = Math.max(...v) + 1;
-  let pts = rows.map((r) => [
-    10 +
-      280 *
-        (1 +
-          (Date.parse(r.key) - Date.parse(dateKey())) / 86400000 / (range - 1)),
-    10 + (90 * (hi - r.value)) / (hi - lo),
-  ]);
-  let week = state.logs.filter((x) => x.key >= dateKey(-6));
-  const lastLog = [...state.logs].reverse().find((l) => (l.results || []).length);
-  const rev = lastLog ? coachSessionReviewV2(lastLog, profile(), state.logs) : null;
+function nutrition() {
+  const k=dateKey(), rows=meals(), p=profile();
+  const energy=rows.length?total(rows,"value"):null;
+  const macro=[["Đạm","p"],["Tinh bột","c"],["Chất béo","f"]].map(([label,key])=>{
+    const value=rows.length?total(rows,key):null;
+    return '<div><small>'+label+'</small><b>'+ (value===null?'—':fmt(value)+' g')+'</b></div>';
+  }).join("");
+  const missing=rows.some(x=>[x.p,x.c,x.f].some(v=>!Number.isFinite(v)));
+  const saved=[...new Map(state.food.map((f,i)=>[f.name,i])).values()].reverse();
+  const mealsHtml=[...rows].reverse().map((f)=>{
+    const i=state.food.indexOf(f);
+    const details=[f.g>0?fmt(f.g)+" g":"",Number.isFinite(f.value)?fmt(f.value)+" kcal":"Chưa có kcal"].filter(Boolean).join(" · ");
+    return '<details class="bm8-entry"><summary><span><small>'+esc(f.meal?'Bữa '+String(f.meal).toLocaleLowerCase("vi-VN"):"Nhật ký món")+'</small><b>'+esc(f.name)+'</b></span><span>'+esc(details)+'</span></summary><div class="bm8-actions">'+
+      btn("Sửa món","add(false,"+i+")")+btn("Xóa món","removeRow('food',"+i+")")+'</div></details>';
+  }).join("");
+  const ml=waterOn(state.drinks,k);
+  return '<div class="bm8-diary bm8-nutrition"><header class="bm8-plain-heading"><small>'+esc(v8DailyLabel(k))+'</small><h1>Dinh dưỡng</h1></header>'+
+    '<section class="bm8-flat" aria-label="Dinh dưỡng hôm nay"><small>Năng lượng đã ghi</small><div class="bm8-big">'+fmt(energy)+' <small>kcal</small></div>'+
+    '<div class="bm8-metrics">'+macro+'</div>'+
+    (missing?'<p class="bm8-muted">Một số món còn thiếu thông tin dinh dưỡng.</p>':'')+'</section>'+
+    '<section class="bm8-flat"><h2>Nhật ký hôm nay</h2>'+
+    (mealsHtml||'<p class="bm8-empty">Chưa có món nào. Món đầu tiên bạn thêm sẽ hiện ở đây.</p>')+
+    '<div class="bm8-water"><b>Nước uống</b><span>'+fmt(ml)+' ml</span>'+btn("+ 250 ml","water(250)","bm8-secondary")+'</div>'+
+    btn("Thêm món","add()","wide red bm8-primary")+'<p class="bm8-muted">Năng lượng và dinh dưỡng là số ước tính từ nhật ký.</p></section>'+
+    '<details class="bm8-extra"><summary>Món gần đây & tùy chọn</summary>'+
+    (saved.length?saved.map(i=>btn("+ "+esc(state.food[i].name),"add(false,"+i+",true)","wide")).join(""):"<p>Chưa có món đã lưu.</p>")+
+    '<p class="bm8-muted">'+(p.kcal?"Mục tiêu đã lưu: "+fmt(p.kcal)+" kcal/ngày.":"Chưa đặt mục tiêu năng lượng.")+'</p>'+
+    (rows.length?'<p class="bm8-muted">'+(missing?"Nếu biết, thêm thông tin còn thiếu khi sửa món để xem đủ ba nhóm chất.":"Bạn có thể mở một món đã ghi để xem lại khẩu phần.")+'</p>':'')+
+    btn("Chỉnh mục tiêu","config()","wide")+btn("Ước tính BMI · REE · TDEE","calculator()","wide")+btn("Nhật ký nước","hydration()","wide")+
+    '</details></div>';
+}
 
-  return (
-    (rev
-      ? `<section class="coach-card"><div class="row"><b>Tổng kết tuần & Nhóm cơ ưu tiên</b><small>${rev.headline}</small></div>` +
-        rev.muscleLines
-          .map(
-            (ml) =>
-              `<div class="coach-line"><span>${esc(ml.name)}</span><b>${ml.done} / ${ml.target} hiệp</b></div>`,
-          )
-          .join("") +
-        `</section>`
-      : "") +
-    "<section><div class=row><b>Trung bình 7 ngày</b>" +
-    btn(range + " ngày ↔", "range=range===7?30:7;render()") +
-    "</div><h1>" +
-    fmt(avg) +
-    " kg</h1>" +
-    (pts.length
-      ? "<small>" +
-        fmt(hi) +
-        ' kg</small><svg viewBox="0 0 300 110" width="100%"><polyline points="' +
-        pts.join(" ") +
-        '" stroke="#de2036" stroke-width="3" fill="none"/>' +
-        pts
-          .map(
-            ([x, y], i) =>
-              '<circle cx="' +
-              x +
-              '" cy="' +
-              y +
-              '" r="5" fill="#de2036" onclick="add(true,' +
-              w.indexOf(rows[i]) +
-              ')"/>',
-          )
-          .join("") +
-        "</svg><div class=row><small>" +
-        fmt(lo) +
-        " kg</small><small>" +
-        short(dateKey(1 - range)) +
-        " → " +
-        short(dateKey()) +
-        "</small></div>"
-      : "Chưa có số đo trong kỳ") +
-    btn("+ Ghi cân nặng", "add(true)", "wide red") +
-    w
-      .map(
-        (r, i) =>
-          "<div class=row>" +
-          short(r.key) +
-          " · " +
-          fmt(r.value) +
-          " kg" +
-          btn("Sửa", "add(true," + i + ")") +
-          btn("Xóa", "removeRow('weights'," + i + ")") +
-          "</div>",
-      )
-      .reverse()
-      .join("") +
-    "</section><section><h2>7 ngày vừa qua</h2>" +
-    week.filter((l) => !l.status || l.status === "completed").length +
-    " buổi hoàn thành · " +
-    fmt(volume(week.flatMap((l) => l.results || []))) +
-    " kg tổng tải</section>" +
-    state.logs
-      .map(
-        (l, i) =>
-          "<details><summary>" +
-          short(l.key) +
-          " · " +
-          esc(l.kind || "Buổi tập") +
-          " · " +
-          l.count +
-          " hiệp · " +
-          (l.status === "skipped"
-            ? "Bỏ qua"
-            : l.status === "partially_completed"
-              ? "Một phần"
-              : l.extra
-                ? "Bổ sung"
-                : "Hoàn thành") +
-          "</summary>" +
-          (l.results || [])
-            .map((r) => {
-              const exObj = resolveEx(r.exerciseId || r.i);
-              return (
-                "<p>" +
-                esc(exObj.name_vi) +
-                " · " +
-                (r.kg != null ? r.kg + " kg × " : "") +
-                r.reps +
-                (exObj.logging_type === "seconds" ? " giây" : exObj.logging_type === "minutes" ? " phút" : " lần") +
-                (r.rir != null ? " · RIR " + r.rir : "") +
-                "</p>"
-              );
-            })
-            .join("") +
-          btn("Xóa buổi", "removeRow('logs'," + i + ")") +
-          "</details>",
-      )
-      .reverse()
-      .join("")
-  );
+function v8ProgressData(k,period) {
+  const now=new Date(k+"T12:00");
+  const start=period==="month"?k.slice(0,8)+"01":dateKey(-weekday(k),now);
+  const finish=period==="month"?dateKey(0,new Date(now.getFullYear(),now.getMonth()+1,0,12)):dateKey(6-weekday(k),now);
+  const within=day=> typeof day==="string"&&day>=start&&day<=k;
+  const observed=state.logs.map((l,i)=>({l,i,day:l.attendanceDate||l.key})).filter(x=>within(x.day)).sort((a,b)=>b.day.localeCompare(a.day)||b.i-a.i);
+  const trained=observed.filter(x=>BM_ATTENDANCE.isTraining(x.l));
+  const stats=observed.filter(x=>(x.l.status==="completed"||x.l.status==="partially_completed")&&Array.isArray(x.l.results)&&x.l.results.length);
+  const activeIds=new Set();
+  const plannedKeys=new Map();
+  let scheduled=null;
+  if(period==="week"){
+    const versions=state.plans.length?state.plans:state.initial?[state.initial]:[];
+    let reliable=versions.length>0;
+    for(let i=0;i<7;i++){
+      const key=dateKey(i,new Date(start+"T12:00"));
+      const version=versions.filter(p=>p.key&&p.key<=key).at(-1);
+      if(!version||versions.filter(p=>p.key===key).length>1){reliable=false;continue;}
+      const slot=planned(version,key);
+      if(slot.blocked||(!slot.isRestDay&&!slot.ids.length)){reliable=false;continue;}
+      if(!slot.isRestDay&&slot.ids.length>0)plannedKeys.set(key,version.id||"initial");
+    }
+    for(const x of state.logs){
+      if(!BM_ATTENDANCE.isTraining(x)||x.extra||!x.dailyPlanId||!within(x.key))continue;
+      if(plannedKeys.get(x.key)!==x.planId)reliable=false;
+      else activeIds.add(x.key);
+    }
+    if(reliable&&plannedKeys.size)scheduled={done:activeIds.size,total:plannedKeys.size,pct:Math.round(activeIds.size*100/plannedKeys.size)};
+  }
+  return {start,finish,observed,trained,scheduled,
+    days:period==="week"?BM_ATTENDANCE.summarize(k,state.checkins,state.logs).weekTrained:new Set(trained.map(x=>x.day)).size,
+    sets:stats.reduce((n,x)=>n+x.l.results.length,0),
+    minutes:stats.length&&stats.every(x=>Number.isFinite(x.l.min)&&x.l.min>=0)?stats.reduce((n,x)=>n+x.l.min,0):null};
+}
+let v8ProgressPeriod="week";
+function v8SetProgressPeriod(period){
+  if(!["week","month"].includes(period))return;
+  v8ProgressPeriod=period;
+  render();
+  document.querySelector('.bm8-period [aria-pressed="true"]')?.focus({preventScroll:true});
+}
+function v8Waist(i=-1){
+  const old=state.waist[i];
+  form("Vòng eo",num("waist-cm","Vòng eo (cm)",old?.cm,1,500,"any",true),async()=>{
+    const cm=n("waist-cm");
+    if(!Number.isFinite(cm)||cm<1||cm>500)return;
+    if(blockedWrite||saveBusy)return;
+    const before=state.waist;
+    const row={id:old?.id||uid(),key:old?.key||dateKey(),cm};
+    state.waist=old?before.map((v,j)=>j===i?row:v):[...before,row];
+    if(!await save()){state.waist=before;return;}
+    d.close();render();
+  });
+}
+function v8MeasureList(rows,kind){
+  const weight=kind==="weights";
+  return rows.map((r,i)=>'<div class="bm8-measure"><span>'+short(r.key)+' · '+fmt(weight?r.value:r.cm)+(weight?' kg':' cm')+'</span>'+
+    '<div class="bm8-actions">'+btn("Sửa",weight?"add(true,"+i+")":"v8Waist("+i+")")+btn("Xóa","removeRow('"+kind+"',"+i+")")+'</div></div>').reverse().join("");
+}
+function progress(){
+  const now=dateKey(), data=v8ProgressData(now,v8ProgressPeriod), s=data.scheduled;
+  const last=data.trained[0]?.l;
+  const review=last?coachSessionReviewV2(last,profile(),state.logs):null;
+  const trend=state.weights.filter(r=>r.key>=data.start&&r.key<=now).sort((a,b)=>a.key.localeCompare(b.key));
+  const weightChange=trend.length>=2&&trend[0].key!==trend.at(-1).key?trend.at(-1).value-trend[0].value:null;
+  const row=({l,i,day})=>'<details class="bm8-entry"><summary><span><small>'+short(day)+'</small><b>'+esc(l.kind||"Buổi tập")+'</b></span><span>'+
+      (Number.isFinite(l.min)?fmt(l.min)+' phút · ':'')+(l.results?.length||0)+' hiệp <small>'+
+      (l.status==="skipped"?"Đã bỏ qua":l.status==="partially_completed"?"Một phần":l.extra?"Buổi bổ sung":l.status==="completed"?"Đã hoàn thành":"Nhật ký cũ")+
+      '</small></span></summary><div class="bm8-log-lines">'+(l.results||[]).map(r=>{
+        const ex=resolveEx(r.exerciseId||r.i);
+        return '<p>'+esc(ex.name_vi)+' · '+(r.kg!=null?fmt(r.kg)+' kg × ':'')+fmt(r.reps)+
+          (ex.logging_type==="seconds"?" giây":ex.logging_type==="minutes"?" phút":" lần")+(r.rir!=null?' · Còn '+fmt(r.rir)+' lần':'')+'</p>';
+      }).join("")+btn("Xóa buổi","removeRow('logs',"+i+")")+'</div></details>';
+  const finished=data.observed.filter(x=>x.l.status!=="skipped");
+  const rest=data.observed.filter(x=>x.l.status==="skipped");
+  const missed=v8ProgressPeriod==="week"&&s?Math.max(0,s.total-s.done):0;
+  return '<div class="bm8-diary bm8-progress"><header class="bm8-plain-heading"><small>'+short(data.start)+' – '+short(data.finish)+'</small><h1>Tiến độ</h1></header>'+
+    '<div class="bm8-period" role="group" aria-label="Chọn khoảng thời gian">'+["week","month"].map((k,i)=>'<button type="button" aria-pressed="'+(v8ProgressPeriod===k)+'" onclick="v8SetProgressPeriod(\''+k+'\')">'+(i?"Tháng":"Tuần")+'</button>').join("")+'</div>'+
+    '<section class="bm8-flat"><div class="bm8-progress-overview"><div><small>'+(s?"Buổi tập theo lịch":"Ngày tập đã ghi")+'</small><div class="bm8-big">'+
+    (s?s.done+' <small>/ '+s.total+'</small>':data.days+' <small>ngày</small>')+'</div></div>'+
+    (s?'<div class="bm8-progress-ring" role="progressbar" aria-label="Hoàn thành theo lịch" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+s.pct+'" style="--v8-pct:'+s.pct+'%"><b>'+s.pct+'%</b></div>':'')+'</div>'+
+    '<div class="bm8-metrics"><div><small>Thời gian</small><b>'+(data.minutes===null?'—':fmt(data.minutes)+' phút')+'</b></div><div><small>Đã ghi</small><b>'+data.sets+' hiệp</b></div><div><small>Ngày tập</small><b>'+data.days+' ngày</b></div></div></section>'+
+    '<section class="bm8-flat"><h2>Buổi đã tập</h2>'+(finished.length?finished.slice(0,4).map(row).join(""):'<p class="bm8-empty">Chưa có buổi tập trong khoảng này.</p>')+
+    (finished.length>4||rest.length?'<details class="bm8-extra"><summary>Nhật ký còn lại</summary>'+finished.slice(4).concat(rest).map(row).join("")+'</details>':'')+
+    (missed&&s?'<p class="bm8-empty">Còn '+missed+' buổi theo kế hoạch tuần chưa ghi nhận.</p>':'')+
+    '</section><details class="bm8-extra"><summary>Số đo & xu hướng</summary>'+
+    '<p class="bm8-muted">'+(weightChange===null?"Cần số đo từ ít nhất hai ngày để xem thay đổi.":"Thay đổi cân nặng trong kỳ: "+(weightChange>0?"+":"")+fmt(weightChange)+" kg.")+'</p>'+
+    btn("Ghi cân nặng","add(true)","wide")+btn("Ghi vòng eo","v8Waist()","wide")+v8MeasureList(state.weights,"weights")+v8MeasureList(state.waist,"waist")+
+    '</details><details class="bm8-extra"><summary>Điểm danh</summary>'+attendanceCard(true)+'</details>'+
+    '<details class="bm8-extra"><summary>Nhận xét & lịch sử kế hoạch</summary>'+
+    (review?'<p><b>'+esc(review.headline)+'</b></p><p>'+esc(review.recommendation)+'</p>'+
+      review.muscleLines.map(x=>'<p>'+esc(x.name)+' · '+x.done+'/'+x.target+' hiệp</p>').join(""):'<p>Chưa có buổi hoàn thành trong khoảng này để nhận xét.</p>')+
+    [...state.plans].reverse().map(p=>'<p>'+short(p.key)+' · '+esc(v8GoalLabel(p))+' · '+fmt(p.min)+' phút</p>').join("")+
+    '<details><summary>Chu kỳ tham khảo</summary>'+LIB_DATA.MESOCYCLE_8W.map(w=>'<p>Tuần '+w.week+' · '+esc(w.phase)+' · RIR '+esc(w.rir)+'</p>').join("")+'</details>'+
+    '</details></div>';
 }
 
 /* ==================== Home, Training, Coach Views ==================== */
@@ -1711,42 +1740,43 @@ function advice() {
     );
   }
 
-  let [ruleId, reason, label, action] = coach(p, foods, tired, state.active);
-  let refs = [today, p.id, ...foods.map((f) => f.id), !!tired, !!state.active],
-    id = JSON.stringify(refs);
-  let r = state.advice.find((x) => x.id === id);
-  if (!r) {
-    r = {
-      id,
-      ruleId,
-      ruleVersion: "2.0",
-      inputReferences: refs,
-      reason,
-      status: "pending",
-      createdAt: new Date().toISOString(),
-    };
-    state.advice.push(r);
-  }
-  let i = state.advice.indexOf(r);
-  return (
-    "<section><div class=row><b>BetterMe Coach</b><small>" +
-    ruleId +
-    "</small></div>" +
-    (r.status === "dismissed"
-      ? btn("Xem lại gợi ý", "respond(" + i + ",'pending')", "wide")
-      : "<p>" +
-        reason +
-        "</p>" +
-        btn(label + " →", "respond(" + i + ",'accepted');" + action, "on") +
-        btn("Bỏ qua", "respond(" + i + ",'dismissed')")) +
-    "</section>"
-  );
+  const tip=coachSuggestion();
+  return '<section class="coach-card"><h2>Gợi ý hôm nay</h2>'+
+    (tip.saved?.status==="dismissed"
+      ? btn("Xem lại gợi ý","actCoachTip('pending')","wide")
+      : tip.saved?.status==="accepted"
+        ? '<p>'+esc(tip.reason)+'</p>'+btn(esc(tip.label),"openCoachAction()","wide")
+        : '<p>'+esc(tip.reason)+'</p>'+btn(esc(tip.label),"actCoachTip('accepted')","wide")+btn("Bỏ qua","actCoachTip('dismissed')"))+
+    '</section>';
 }
-
-async function respond(i, status) {
-  state.advice[i].status = status;
-  if (!await save()) return;
+function coachSuggestion() {
+  const p=profile(), foods=meals(), tired=state.flags[dateKey()], active=state.active;
+  const [ruleId,reason,label,action]=coach(p,foods,tired,active);
+  const refs=[dateKey(),p.id,...foods.map(f=>f.id),!!tired,!!active];
+  const id=JSON.stringify(refs);
+  return {id,refs,ruleId,reason,label,action,saved:state.advice.find(r=>r.id===id)};
+}
+function openCoachAction() {
+  const a=coachSuggestion().action;
+  if(a==="start()")return start();
+  if(a==="config()")return config();
+  if(a==="add(false)")return add(false);
+  if(a==="go(2)")return go(2);
+  if(a==="go(3)")return go(3);
+}
+async function actCoachTip(status) {
+  if(saveBusy||blockedWrite||!["pending","accepted","dismissed"].includes(status))return;
+  const tip=coachSuggestion(), before=state.advice;
+  const record={...tip.saved,id:tip.id,ruleId:tip.ruleId,ruleVersion:"2.0",inputReferences:tip.refs,reason:tip.reason,status,createdAt:tip.saved?.createdAt||new Date().toISOString()};
+  state.advice=before.filter(x=>x.id!==tip.id).concat(record);
+  if(!await save()){state.advice=before;return;}
+  if(status==="accepted")return openCoachAction();
   render();
+  if(d.open)openCoach();
+}
+function openCoach() {
+  if(!profile())return quickSetup(0);
+  show("Gợi ý và tùy chỉnh",coachPage());
 }
 
 function attendanceCard(detail = false) {
@@ -1773,18 +1803,84 @@ async function checkInToday() {
   if (card) { card.tabIndex = -1; card.focus({preventScroll:true}); }
 }
 
-function home() {
-  const p=profile(), np=normalizeProfileV2(p);
-  return `<div class="bm-heading"><div><small>${esc(new Date().toLocaleDateString("vi-VN",{weekday:"long",month:"long",day:"numeric"}))}</small>
-    <h1>${state.identity?.name ? "Chào "+esc(state.identity.name) : "Hôm nay"}</h1></div><span class="bm-device">Lưu trên máy</span></div>
-    ${compactWorkoutCard(true)}${finishReceipt()}${attendanceCard()}${backupNudge()}
-    <details class="today-settings"><summary>Lịch tuần & tùy chỉnh</summary>${calendar()}${envBarHtml(np)}</details>
-    <details class="today-settings"><summary>Coach & dinh dưỡng</summary>${advice()}${nutritionCard()}</details>
-    <div class="tiles bm-secondary">
-      ${btn("<small>Nước uống</small><strong>"+fmt(waterOn(state.drinks,today))+" ml</strong><b>+250 ml</b>","water()")}
-      ${btn("<small>Cân nặng</small><strong>"+(state.weights.length?fmt(state.weights.at(-1).value)+" kg":"Chưa ghi")+"</strong><b>Ghi số đo</b>","add(true)")}
-    </div>`;
+let twentyPreview=null;
+function candidate20(p,key) {
+  const r=planSessionV2({...p,min:20},key,state.logs,{minutes:20});
+  return r&&!r.isRestDay&&!r.blocked&&r.queue?.length&&r.ids?.length&&r.seconds>0&&r.seconds<=1200?r:null;
 }
+function openTwenty() {
+  const key=dateKey(),p=profile();
+  if(!p||state.active||daily(key)||workoutHold(key)||blockedWrite)return;
+  const orig=planned(p,key);
+  if(orig.isRestDay||orig.blocked||orig.seconds<=1200)return;
+  const r=candidate20(p,key);
+  if(!r) return show("Chỉ có 20 phút?",'<p>Chưa có phương án phù hợp với dụng cụ hiện tại. Lịch tuần của bạn không đổi.</p>'+btn("Đóng","closeModal()","wide"));
+  twentyPreview={key,profileId:p.id,rev:repo.current.rev,r,queueKey:JSON.stringify(r.queue)};
+  show("Chỉ hôm nay · 20 phút",'<p>Buổi rút gọn dự kiến '+Math.ceil(r.seconds/60)+' phút. Lịch các ngày khác giữ nguyên.</p><ul>'+
+    r.ids.map(id=>'<li>'+esc(resolveEx(id).name_vi)+' · '+esc(r.counts[id])+' hiệp</li>').join("")+'</ul>'+
+    btn("Bắt đầu buổi rút gọn","acceptTwenty()","wide red")+btn("Giữ buổi ban đầu","twentyPreview=null;closeModal()","wide"));
+}
+function acceptTwenty() {
+  const p=profile(), x=twentyPreview, key=dateKey();
+  twentyPreview=null;
+  if(!x||!p||saveBusy||blockedWrite||state.active||daily(key)||workoutHold(key)||key!==x.key||p.id!==x.profileId||repo.current.rev!==x.rev)
+    return show("Lịch đã thay đổi",'<p>Mở lại buổi hôm nay để xem lịch mới nhất.</p>'+btn("Đóng","closeModal()","wide"));
+  const candidate=candidate20(p,key);
+  if(!candidate||JSON.stringify(candidate.queue)!==x.queueKey||candidate.seconds!==x.r.seconds)
+    return show("Lịch đã thay đổi",'<p>Xem lại buổi rút gọn trước khi bắt đầu.</p>'+btn("Đóng","closeModal()","wide"));
+  return start(false,x.r);
+}
+function openWeek() {selected=dateKey();showTraining("plan");}
+function openWeekDay(key) {selected=key;showTraining("plan");}
+function nextScheduled(p,key) {
+  for(let i=1;i<=7;i++){
+    const k=dateKey(i,new Date(key+"T12:00")), r=planned(p,k);
+    if(!r.isRestDay&&!r.blocked&&r.ids.length)return {key:k,name:r.kind};
+  }
+  return null;
+}
+function openTodayResult() {
+  const log=daily(dateKey()),p=profile();
+  if(!log)return;
+  const next=nextScheduled(p,dateKey());
+  show("Kết quả hôm nay",'<p><b>'+esc(log.kind||"Buổi tập")+'</b></p><p>'+esc(log.count||0)+' hiệp đã ghi'+
+    (Number.isFinite(log.min)&&log.min>=0?' · '+esc(log.min)+' phút':'')+'</p>'+
+    (next?'<p>Buổi tiếp theo: '+esc(next.name)+' · '+esc(short(next.key))+'</p>':'')+btn("Xem tiến độ","go(3)","wide red"));
+}
+function home() {
+  const p=profile(), key=dateKey(), a=state.active, done=daily(key), hold=workoutHold(key), r=planned(p,key);
+  const stats=BM_ATTENDANCE.summarize(key,state.checkins,state.logs), food=meals(), allKcal=food.length&&food.every(x=>Number.isFinite(x.value));
+  const startOfWeek=dateKey(-weekday(key),new Date(key+"T12:00"));
+  const week='<ol class="v8-week" aria-label="Tuần này">'+dow.map((x,i)=>{
+    const day=dateKey(i,new Date(startOfWeek+"T12:00")), completed=!!daily(day), current=day===key;
+    return '<li><button type="button" class="'+(current?'v8-current ':'')+(completed?'v8-done':'')+'" aria-label="'+esc(x+' '+short(day)+(current?' hôm nay':'')+(completed?' đã tập':''))+'" '+(current?'aria-current="date"':'')+' onclick="openWeekDay(&quot;'+day+'&quot;)"><small>'+x+'</small><strong>'+Number(day.slice(-2))+'</strong>'+(completed?'<span aria-hidden="true">✓</span>':'')+'</button></li>';
+  }).join("")+'</ol>';
+  let title, note, tag, action, photo=false, shorten=false;
+  if(blockedWrite){title="Dữ liệu cần xử lý";note="Chưa ghi đè nhật ký đã lưu.";tag="DỮ LIỆU TRÊN MÁY";action=btn("Xử lý dữ liệu","showStorageConflict()","wide red");}
+  else if(hold){title="Tạm dừng tập";note=hold;tag="LƯU Ý AN TOÀN";action=btn("Xem lưu ý","showWorkoutHold(workoutHold())","wide red");}
+  else if(a){const ready=a.count>=a.queue.length;
+    title=ready?"Chờ lưu buổi tập":resolveEx(a.queue[a.count]).name_vi;
+    tag=ready?"ĐỦ HIỆP":a.status==="paused"?"ĐÃ TẠM DỪNG":"ĐANG TẬP";
+    note=a.count+"/"+a.queue.length+" hiệp đã ghi";
+    action=btn(ready?"Lưu buổi tập":"Tiếp tục","start()","wide red");
+  }else if(done){title=done.kind||"Đã tập hôm nay";note=(done.count||0)+" hiệp đã ghi";tag="ĐÃ HOÀN THÀNH";action=btn("Xem kết quả","openTodayResult()","wide red");}
+  else if(r.isRestDay){const next=nextScheduled(p,key);title="Hôm nay nghỉ";note=next?next.name+" · "+short(next.key):"Chưa có buổi tiếp theo phù hợp.";tag="NGÀY NGHỈ";action=btn("Xem lịch tuần","openWeek()","wide red");}
+  else if(r.blocked||!r.ids.length){title="Chưa đủ bài phù hợp";note=r.reason||"Thử chọn thêm dụng cụ hoặc chỉnh thời lượng.";tag="KẾ HOẠCH TẬP";action=btn("Chỉnh lịch","quickSetup(0)","wide red");}
+  else {title=r.kind;note=Math.ceil(r.seconds/60)+" phút · "+r.ids.length+" bài";tag="BUỔI TẬP HÔM NAY";photo=true;shorten=r.seconds>1200;action=btn("Bắt đầu tập","start()","wide red");}
+  const name=state.identity?.name;
+  return '<div class="v8-home"><div class="bm-heading"><div><small>'+esc(new Date().toLocaleDateString("vi-VN",{weekday:"long",day:"numeric",month:"long"}))+'</small>'+
+    '<h1>'+(name&&name!=="Bạn"?"Chào "+esc(name):"Hôm nay")+'</h1></div></div>'+week+
+    '<section class="v8-hero" aria-label="Buổi tập hôm nay"><div class="v8-hero-text '+(photo?'v8-photo':'')+'">'+
+    (photo?'<img src="./media/v8/home.webp" alt="" width="512" height="512" onerror="this.hidden=true">':'')+
+    '<div><small>'+tag+'</small><h2>'+esc(title)+'</h2><p>'+esc(note)+'</p></div></div>'+action+'</section>'+
+    '<dl class="v8-metrics"><div><dt>Tuần này</dt><dd>'+stats.weekTrained+' ngày tập</dd></div><div><dt>Đã ghi</dt><dd>'+
+    (allKcal?fmt(food.reduce((n,x)=>n+x.value,0))+' kcal':'Chưa ghi món')+
+    '</dd></div><div><dt>Nước</dt><dd>'+fmt(waterOn(state.drinks,key)/1000)+' l</dd></div></dl>'+
+    (shorten?'<button class="v8-text-control" type="button" onclick="openTwenty()">Chỉ có 20 phút? <small>Xem buổi rút gọn cho hôm nay</small></button>':'')+
+    '<details class="today-settings"><summary>Điểm danh và gợi ý</summary>'+attendanceCard()+
+    (!hold&&!blockedWrite?advice():"")+'</details>'+backupNudge()+'</div>';
+}
+
 function training() {
   const p = profile();
   const np = normalizeProfileV2(p);
@@ -1838,7 +1934,7 @@ function training() {
     compactWorkoutCard() +
     '<section class="bm-week"><h2>Lịch trong tuần</h2>'+calendar()+
     '<details class="today-settings"><summary>Thời lượng và thiết bị</summary>'+
-    '<div class="chips">'+[20,30,45,60].map(t=>btn(t+' phút','setQuickMin('+t+')',p.min===t?'on':'')).join("")+'</div>'+envBarHtml(np)+'</details></section>'+
+    '<div class="chips">'+[20,30,45,60].map(t=>btn(t+' phút','setQuickMin('+t+')',p.min===t?'on':'')).join("")+'</div>'+envBarHtml(np)+btn('Gợi ý và tình trạng hôm nay','openCoach()','wide')+'</details></section>'+
 
     `<details open><summary>Danh sách buổi tập (${r.ids.length} bài)</summary>` +
     (r.ids.length ? list(r.ids) : `<p><small>${esc(r.reason || "Không có bài tập.")}</small></p>`) +
@@ -1912,21 +2008,25 @@ function renderLibList() {
   const count=$("#libCount");if(count)count.textContent=rows.length+"/"+DB.length+" bài";
 }
 
+function v8GoalLabel(p) {
+  const goals={fitness:"Vận động đều",hypertrophy:"Tăng cơ",strength:"Tăng sức mạnh",fat_loss:"Giảm mỡ"};
+  return goals[normalizeProfileV2(p).goalKey]||p.goal||"Kế hoạch tập";
+}
 function coachPage() {
   const p = profile();
   const np = normalizeProfileV2(p);
   return (
     advice() +
     "<section><h2>" +
-    esc(p.goal) +
+    esc(v8GoalLabel(p)) +
     " · " +
-    esc(LIB_DATA.FOCUS_PRESETS[np.focus]?.label || "Cân đối") +
+    esc(np.focus==="v_taper"?"Vai và lưng":LIB_DATA.FOCUS_PRESETS[np.focus]?.label || "Toàn thân") +
     "</h2><small>Gợi ý theo quy tắc trên thiết bị · " +
     state.plans.length +
     " phiên bản đã lưu · Môi trường: " +
     esc(LIB_DATA.ENVIRONMENTS[np.environment]?.label || "Gym") +
     "</small>" +
-    btn("Mở Body Focus (5 bước)", "bodyFocusWizard(0)", "wide red") +
+    btn("Nhóm cơ ưu tiên · nâng cao", "bodyFocusWizard(0)", "wide") +
     btn("Chỉnh nhanh mục tiêu & lịch", "config()", "wide") +
     btn(
       state.flags[today] ? "Đã báo mệt · Hoàn tác" : "Hôm nay tôi thấy mệt",
@@ -1948,7 +2048,7 @@ function coachPage() {
           "<p><small>" +
           short(pl.key) +
           " · " +
-          esc(pl.goal) +
+          esc(v8GoalLabel(pl)) +
           " · " +
           esc(LIB_DATA.FOCUS_PRESETS[pl.focus]?.label || "Cân đối") +
           " · " +
@@ -2001,9 +2101,7 @@ function render() {
     return;
   }
   m.innerHTML =
-    (page ? "<h1>" + tabs[page] + "</h1>" : "") +
-    (page === 3 ? attendanceCard(true) : "") +
-    [home, training, nutrition, progress, coachPage][page]();
+    (page===1 ? "<h1>Tập luyện</h1>" : "") + [home, training, nutrition, progress][page]();
   let cal = $(".week");
   if (cal) {
     let x;
@@ -2043,6 +2141,7 @@ function sync() {
 document.addEventListener("visibilitychange", sync);
 setInterval(sync, 500);
 render();
+if(!profile()&&!d.open)quickSetup(0);
 // Private hosted preview: no offline cache; respect the sign-in gate.
 
 function planned(p, k, opts = {}) {

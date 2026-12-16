@@ -38,7 +38,7 @@ test("eight side pairs, legacy squat choice, no fallback to another exercise or 
    assert.doesNotMatch(html,/<source|\sautoplay[\s=>]|<video[^>]+\ssrc=/);
  }
  assert.match(fs.readFileSync(path.join(dist,"index.html"), "utf8"), /media-src 'self';/);
- assert.match(code, /\$\{live \? logger\(idOrIdx\) : ""\}\s*\$\{motionGuide\(exObj\)\}/);
+ assert.match(code, /motionGuide\(exObj, true\)/);
 });
 test("exercise details have video and written cues instead of the still-image lesson", () => {
  const html = [];
@@ -59,7 +59,7 @@ test("exercise details have video and written cues instead of the still-image le
    assert.match(markup, /Cách tập/);
    assert.doesNotMatch(markup, /<img |Ảnh hướng dẫn|pose-track/);
  }
- assert.match(html[1], /LOG_SET_CONTROL[\s\S]*<video/);
+ assert.match(html[1], /<video[\s\S]*LOG_SET_CONTROL/);
  assert.doesNotMatch(code, /imageGuide\(|mountImageGuide\(|plate\.webp|static-pose-thumb/);
  assert.match(code, /failure\.hidden = false;\s*d\.querySelector\("\.exercise-cues"\)\?\.setAttribute\("open", ""\)/);
 });

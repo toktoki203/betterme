@@ -1,0 +1,31 @@
+/* V8 player: one thumb-sized action, no global motion or layout changes. */
+.v8-player,.v8-rest,.v8-finish{min-width:0;display:grid;gap:12px}
+.v8-play-top{display:grid;gap:8px}
+.v8-play-top progress{width:100%;height:7px;accent-color:#df1d38}
+.v8-player details,.v8-play-top .motion-guide{margin:0}
+.v8-play-top .motion-guide video{width:100%;height:clamp(105px,23svh,215px);object-fit:contain;background:#eef0f3}
+.v8-play-top .motion-guide summary,.v8-player details summary{min-height:44px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.v8-play-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.v8-play-meta>b{color:var(--accent);font-size:14px}
+.v8-player .row small{overflow-wrap:anywhere}
+.v8-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.v8-stepper{min-width:0}
+.v8-stepper>label{margin:0 0 6px;font-size:13px;display:block}
+.v8-stepper>div{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;background:var(--soft,#f5f5f7);border-radius:12px;min-width:0}
+.v8-stepper input,.v8-stepper button,.v8-plain{min-height:44px}
+.v8-stepper button{font-size:21px;padding:0;border:none;background:none;color:inherit;min-width:44px}
+.v8-stepper input{width:100%;min-width:0;margin:0;padding:0 2px;text-align:center;appearance:textfield;font-variant-numeric:tabular-nums;background:none;border:0;font-weight:700;font-size:17px}
+.v8-stepper input::-webkit-inner-spin-button,.v8-stepper input::-webkit-outer-spin-button{appearance:none}
+.v8-player .v8-live-actions{display:grid;gap:6px}
+.v8-live-actions .wide.red,.v8-rest .wide.red,.v8-finish .wide.red{font-size:16px;min-height:54px}
+.v8-live-safety{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.v8-plain{padding:7px 9px;border:0;background:transparent;color:inherit;text-align:start;font-size:14px}
+.v8-rest #clock{display:grid;place-items:center;position:relative;padding:12px;min-height:102px}
+.v8-rest .v8-countdown{font-size:31px;font-variant-numeric:tabular-nums}
+.v8-finish dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.v8-finish dl>div{padding:12px;border-radius:12px;background:var(--soft,#f5f5f7)}
+.v8-finish dd{font-weight:700;margin:4px 0 0}
+@media(max-width:350px){.v8-steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.v8-player button,.v8-rest button,.v8-finish button{animation:none!important;transition:none!important;transform:none!important}}
+.v8-rest #clock > *{grid-area:1/1}
+.v8-rest #clock .ring{width:140px;height:140px;margin:auto}

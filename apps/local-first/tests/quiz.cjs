@@ -16,10 +16,10 @@ function fixture({existing=false,conflict=false,fail=false,active=false}={}){
   planned:(p,k)=>engine.planSessionV2(p,k,state.logs), showStorageConflict:msg=>reads.push({title:"conflict",body:msg}),
   repo:{current:{rev:5},write:async(data,rev)=>{writes.push({data,rev});if(fail)throw Error("disk");return {ok:!conflict};}},
  });
- vm.runInContext(code+"\nthis.run = {quizIdentity, quizPlan, quickPreview, confirmQuick, quickSetup, presets, quizGoals, setupEnv}; this.draft = v => {qDraft=v;};", c);
+ vm.runInContext(code+"\nthis.run = {quizIdentity, quizPlan, quickPreview, confirmQuick, quickSetup, quizDraftFrom, quizWeekBudget, validQuizEquipment, presets, quizGoals, setupEnv}; this.draft = v => {qDraft=v;};", c);
  return {...c.run,c,state,reads,writes,draft:c.draft};
 }
-const baseline={name:"Minh",age:23,env:"basic",goal:"fitness",schedule:"2x20",level:"new"};
+const baseline={name:"Minh",age:23,env:"basic",goal:"fitness",schedule:"2x20",level:"new",health:"no"};
 test("adult profile and optional legacy identity do not change storage schema",()=>{
  const f=fixture();
  assert.equal(f.quizIdentity("  Minh  An  ",23).name,"Minh An");
@@ -33,7 +33,7 @@ test("preview for each goal and place has viable tested schedules, and respects 
  for(const goal of Object.keys(f.quizGoals))for(const env of Object.keys(f.setupEnv)){
    const keys=[];
    for(const schedule of Object.keys(f.presets)){
-     const p=f.quizPlan({...baseline,goal,env,schedule},null,false,dateKey(),"quiz",lib.ENVIRONMENTS.gym.default_equipment);
+     const p=f.quizPlan({...baseline,goal,env,schedule,equipment:lib.ENVIRONMENTS.gym.default_equipment},null,false,dateKey(),"quiz",lib.ENVIRONMENTS.gym.default_equipment);
      const planned=engine.planWeekV2(p).days.filter(d=>!d.isRestDay);
      assert.equal(planned.length,p.days.length);
      if(planned.every(d=>!d.blocked&&d.ids.length&&d.seconds<=p.min*60))keys.push(schedule);
@@ -96,4 +96,45 @@ test("reject duplicate, invalid, too few or too many weekdays and invalid durati
    f.quickPreview(false);await f.confirmQuick();
    assert.equal(f.writes.length,0);
  }
+});
+
+test("V8 opens on illustrated goals and preserves four-step contract",()=>{
+ const f=fixture(); f.quickSetup(0);
+ const h=f.reads.at(-1).body;
+ assert.match(h,/Mục tiêu · 1\/4/);
+ assert.equal((h.match(/name="goal"/g)||[]).length,4);
+ assert.equal((h.match(/name="level"/g)||[]).length,3);
+ assert.match(h,/Khôi phục bản sao lưu/);
+ assert.doesNotMatch(h,/name="age"/);
+});
+test("V8 prefill does not silently replace advanced day or duration values",()=>{
+ const f=fixture();
+ const draft=f.quizDraftFrom({environment:"gym",goal:"hypertrophy",focus:"v_taper",quizExperience:"returning",days:[0,1,2,4,6],min:60,equipment:["db","rope"]},{name:"Minh",age:34});
+ assert.equal(draft.goal,"hypertrophy"); assert.equal(draft.focus,"v_taper");
+ assert.equal(draft.level,"returning"); assert.equal(draft.health,"");
+ assert.deepEqual([...draft.days],[0,1,2,4,6]); assert.equal(draft.minutes,"");
+ assert.deepEqual([...draft.equipment],["db","rope"]);
+ assert.equal(draft.priorAdvanced,true);
+ assert.equal(f.quizWeekBudget([0,2,4],"30"),"3 buổi · 90 phút/tuần");
+});
+test("V8 materializes only selected catalog IDs; never all gym equipment",async()=>{
+ const f=fixture(); const draft={...baseline,name:"",env:"gym",equipment:[]};
+ f.draft(draft); f.quickPreview(false); await f.confirmQuick(); assert.equal(f.writes.length,0);
+ assert.deepEqual([...f.validQuizEquipment(["db","no_such_gear","db","bench"])],["db","bench"]);
+ f.draft({...draft,env:"basic",equipment:["db","cable"]});
+ f.quickPreview(false); await f.confirmQuick();
+ assert.deepEqual([...f.c.state.plans[0].equipment],["wall","chair"]);
+ assert.equal(f.c.state.identity.name,"Bạn");
+});
+
+test("V8 unanswered health gate and existing hold cannot be bypassed",async()=>{
+ const unanswered=fixture();
+ unanswered.draft({...baseline,health:""});
+ unanswered.quickPreview(false); await unanswered.confirmQuick();
+ assert.equal(unanswered.writes.length,0);
+ const held=fixture({existing:true});
+ held.state.plans[0].specialCondition=true;
+ held.draft(baseline); held.quickPreview(false); await held.confirmQuick();
+ assert.equal(held.c.state.plans.at(-1).specialCondition,true);
+ assert.doesNotMatch(held.reads.at(-1).body,/Dùng lịch này/);
 });

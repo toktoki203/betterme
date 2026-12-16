@@ -1,0 +1,65 @@
+/* BetterMe V8: scannable four-step wizard, responsive and native controls. */
+dialog[open]:has(>.q-v8){background:var(--card);color:var(--ink)}
+section.q-v8,.q-v8 .qfoot{background:var(--card);color:var(--ink)}
+.q-v8{--accent:#c81532}
+.q-v8 .qtop{grid-template-columns:minmax(44px,1fr) 2fr minmax(44px,1fr);gap:4px}
+.q-v8 .qtop .qclose{justify-self:end}.q-v8 .qtop .qback,.q-v8 .qtop .q-logo{justify-self:start}
+.q-logo{font-style:italic;color:var(--bm-brand-ink);font-size:18px;padding-left:10px}
+.q-v8 .qtop strong{font-size:14px;color:var(--bm-dim)}
+.q-v8 .qbody{padding-top:20px;animation-duration:.26s}
+.q-v8 [role=progressbar] i{animation-duration:.28s}
+.q-v8 h2{margin-bottom:14px;color:var(--ink)}
+.q-v8 :is(p,small){color:var(--bm-dim)}
+.q-v8 #quiz-form{gap:10px}
+.q-v8 #quiz-form>label,.q-v8 .pick b{color:var(--ink)}
+.q-v8 #quiz-form input:is([type=text],[type=number]){background:var(--soft);border-color:var(--bm-line)}
+.q-v8 fieldset{margin:0}.q-v8 legend{font-size:16px;padding-bottom:6px}
+.q-sr{position:absolute!important;width:1px;max-height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.q-goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.q-goal{position:relative;display:grid;grid-template-rows:auto 1fr;min-width:0;background:var(--soft);color:var(--ink);border:2px solid transparent;border-radius:15px;overflow:hidden;cursor:pointer}
+.q-goal input,.q-chips input,.q-focus-choices input,.q-gear-grid input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.q-goal-photo{height:clamp(69px,12dvh,130px);background-color:var(--soft);background-image:url("../media/v8/sports-food.jpg");background-size:200% 300%;filter:grayscale(1)}
+.q-goal b{display:flex;align-items:center;min-height:35px;padding:5px 8px;font-size:15px;line-height:1.15}
+.q-goal:has(:checked),.q-gear-grid label:has(:checked){border-color:var(--accent);background:var(--bm-accent-soft)}
+.q-goal:has(:checked)::after,.q-gear-grid label:has(:checked)::after{position:absolute;top:5px;right:5px;content:'✓';display:grid;place-items:center;border-radius:50%;width:22px;height:22px;font-size:14px;background:var(--accent);color:white;pointer-events:none}
+.q-v8 label:has(input:focus-visible){outline:2px solid currentColor;outline-offset:2px}
+.q-chips,.q-focus-choices{display:flex;gap:7px}.q-chips label,.q-focus-choices label{flex:1;min-width:0;position:relative}
+.q-chips label span,.q-focus-choices label span{display:grid;place-items:center;min-height:44px;text-align:center;border-radius:13px;background:var(--soft);padding:3px 6px;font-size:14px;line-height:1.2}
+.q-chips :checked+span,.q-focus-choices :checked+span{background:var(--ink);color:var(--card);font-weight:700}
+.q-v8 .pick{min-height:52px;border-radius:14px;border-color:var(--bm-line)}
+.q-v8 .pick img{width:50px;height:50px;object-fit:contain;background:var(--soft)}
+.q-v8 .pick:has(:checked){background:var(--bm-accent-soft);box-shadow:none}
+.q-v8 :is(.q-focus-link,.q-equipment-link){display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:6px 0;background:none;border:none;border-bottom:1px solid var(--bm-line);text-align:left;margin:0;gap:8px}
+.q-v8 :is(.q-focus-link,.q-equipment-link) span{color:var(--bm-brand-ink)}
+.q-v8 .qdays{grid-auto-flow:row;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin-inline:-14px}
+.q-v8 .qdays span{margin-inline:2px;min-height:54px;padding:9px 0;gap:5px;font-size:14px}
+.q-v8 output{display:block;font-size:19px;margin:5px 0;line-height:1.2}
+.q-budget{border-top:1px solid var(--bm-line);padding-top:12px}
+.q-v8 .qfoot{padding-top:7px}
+.q-v8 .q-quiet{background:none;border:none;min-height:44px;padding:4px 8px;margin:0;color:var(--ink)}
+.q-v8 .quiz-summary{background:var(--soft);color:var(--ink)}
+.q-v8 .quiz-week li{border-color:var(--bm-line)}
+.q-v8 .quiz-week small{display:block}.q-v8 .quiz-week summary{gap:9px}
+.q-v8 .quiz-edits,.q-v8 .q-edits{border:0;background:none;box-shadow:none;padding:0}
+.q-v8 .q-edits summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+dialog.q-drawer[open]{position:fixed;inset:auto 0 0;display:flex;flex-direction:column;box-sizing:border-box;width:min(100%,520px);max-width:100%;max-height:92dvh;margin:0 auto;padding:12px 16px max(10px,env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink);animation:q-drawer-in .3s ease-out;overflow:hidden}
+.q-drawer::backdrop{background:#17192273}
+@keyframes q-drawer-in{from{transform:translateY(18%);opacity:.65}}
+.q-drawer-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.q-drawer-head h2{font-size:24px;margin:0}
+.q-drawer-head button{min-width:44px;min-height:44px;background:none;border:0;font-size:26px}
+.q-drawer form{display:flex;flex-direction:column;min-height:0}
+.q-drawer-scroll{overflow:auto;overscroll-behavior:contain}
+.q-drawer-foot{padding-top:8px}
+.q-drawer-foot [role=alert]{color:var(--bm-brand-ink)}
+.q-gear-grid{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.q-gear-grid label{position:relative;display:grid;place-items:center;min-height:65px;min-width:0;border:2px solid transparent;border-radius:12px;background:var(--soft);padding:4px;text-align:center;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+.q-gear-grid svg{display:block;width:32px;height:23px;margin:0 auto 2px;fill:none;stroke:currentColor}
+.q-drawer summary{min-height:44px;padding-block:10px;cursor:pointer}
+.q-body-figure{position:relative;width:min(100%,300px);margin:0 auto 7px}
+.q-body-figure img{display:block;width:100%;max-height:38dvh;object-fit:contain;background:white}
+.q-body-neutral img{filter:grayscale(1)}
+.q-hotspot{position:absolute;top:18%;width:32%;height:26%;margin:0;padding:0;min-height:44px;background:transparent;border:0}
+.q-hotspot.front{left:15%}.q-hotspot.rear{right:15%}
+@media(max-width:374px){.q-gear-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){dialog.q-drawer[open]{animation:none!important}}
