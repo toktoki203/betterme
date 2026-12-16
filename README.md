@@ -1,5 +1,8 @@
 # BetterMe • Mobile App V2 (Performance Minimalism × Native iOS)
 
+> **Bản web đang chạy:** [BetterMe Local-first v6](apps/local-first/) có quiz tạo lịch 7 ngày, video cho 54 bài và hồ sơ lưu trên máy. PWA dưới đây là bản riêng ở thư mục gốc.
+
+
 Ứng dụng PWA tiếng Việt tối ưu theo trải nghiệm **Native Mobile Fitness Product** (tham chiếu ngôn ngữ thiết kế của **Fitbod, Hevy, MacroFactor, Apple Health & Gentler Streak**). Chạy hoàn toàn offline trên trình duyệt với **Guest Mode** không cần tài khoản.
 
 Mở qua HTTPS hoặc chạy `python3 -m http.server 8000` rồi truy cập http://localhost:8000.

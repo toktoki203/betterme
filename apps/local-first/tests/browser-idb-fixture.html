@@ -1,0 +1,19 @@
+<!doctype html><title>BetterMe QA: tranh chấp ghi</title><main id="status">Đang kiểm tra</main><script src="src/local-db.js"></script><script>
+(async()=>{
+  const state={version:2,plans:[],logs:[],food:[],weights:[],drinks:[],advice:[],waist:[],flags:{},active:null,checkins:[]};
+  const b=await BM_LOCAL.createRepository("betterme-qa-conflicts"), a=await BM_LOCAL.createRepository("betterme-qa-conflicts"), base=b.current.rev;
+  // Two independent connections, same browser database; use this temporary preview route only.
+  const A=await a.write({...state,checkins:["2026-12-15"]},base);
+  const B=await b.write(state,base);
+  const kept=(await b.readLatest()).state.checkins.length===1;
+  const rev=(await b.readLatest()).rev;
+  const restore=await b.write(state,rev);
+  const stale=await a.write({...state,checkins:["2026-12-15"]});
+  const unchanged=(await b.readLatest()).state.checkins.length===0;
+  if(!A.ok||!B.conflict||!kept||!restore.ok||!stale.conflict||!unchanged)throw Error("Conflict check failed");
+  const c=await BM_LOCAL.createRepository("betterme-qa-conflicts");const d=await BM_LOCAL.createRepository("betterme-qa-conflicts");
+  const rs=await Promise.all([c.write(state),d.write(state)]);
+  if(rs.filter(x=>x.ok).length!==1||rs.filter(x=>x.conflict).length!==1)throw Error("Race check failed");
+  document.querySelector("main").textContent="PASS: stale preview rejected; new check-in preserved; fresh restore committed; stale writer rejected; exactly one simultaneous write committed.";
+})().catch(e=>document.querySelector("main").textContent="FAIL: "+e.message);
+</script>

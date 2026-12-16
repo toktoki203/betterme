@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><title>BetterMe · Hồ sơ trên máy</title><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="manifest" href="./manifest.webmanifest" /><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 520px;
+      background: #f4f5f7;
+      color: #181a21;
+      font:
+        15px/1.45 -apple-system,
+        BlinkMacSystemFont,
+        Arial,
+        sans-serif;
+      padding: env(safe-area-inset-top) 16px
+        calc(116px + env(safe-area-inset-bottom));
+    }
+    button,
+    input {
+      font: inherit;
+      border: none;
+      border-radius: 15px;
+      padding: 11px 13px;
+      color: inherit;
+      background: #eff0f4;
+      min-height: 45px;
+      min-width: 0;
+      font-weight: 600;
+      transition: transform 0.22s cubic-bezier(0.2, 1.7, 0.4, 1);
+      cursor: pointer;
+    }
+    button:active {
+      transform: scale(0.96);
+    }
+    input {
+      width: 100%;
+    }
+    header,
+    .row,
+    nav,
+    .flex {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    header,
+    .row {
+      justify-content: space-between;
+    }
+    header {
+      padding: 20px 0 12px;
+    }
+    header svg {
+      width: 107px;
+    }
+    small,
+    label {
+      font-size: 13px;
+      color: #636671;
+    }
+    h1,
+    h2,
+    p {
+      margin: 5px 0 12px;
+    }
+    h1 {
+      font-size: 29px;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.6px;
+    }
+    section,
+    details {
+      background: white;
+      border-radius: 24px;
+      padding: 17px;
+      margin: 12px 0;
+      box-shadow: 0 3px 12px #21273405;
+    }
+    summary {
+      cursor: pointer;
+      padding: 6px 0;
+      font-weight: 700;
+    }
+    summary::marker {
+      color: #de2036;
+    }
+    nav {
+      position: fixed;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(96%, 510px);
+      background: #ffffffdb;
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 6px 35px #12213323;
+      border: 1px solid white;
+      padding: 5px;
+      border-radius: 30px;
+      gap: 0;
+      z-index: 2;
+    }
+    nav button {
+      background: none;
+      padding: 7px 0;
+      font-size: clamp(10px, 2.9vw, 12px);
+      border-radius: 24px;
+      flex: 1;
+    }
+    nav svg {
+      display: block;
+      width: 23px;
+      margin: 0 auto 3px;
+    }
+    .on {
+      background: #ffebed;
+      color: #bd142b;
+    }
+    .hero {
+      background: linear-gradient(120deg, #171920 25%, #343843);
+      color: white;
+      padding: 18px;
+      border-radius: 28px;
+    }
+    .hero small {
+      color: #ced1db;
+    }
+    .hero h1 {
+      line-height: 1.08;
+      margin: 9px 0 12px;
+    }
+    .red {
+      background: #de2036;
+      color: white;
+    }
+    .wide {
+      width: 100%;
+      margin-top: 12px;
+      min-height: 50px;
+    }
+    .hero button:not(.red) {
+      background: #ffffff19;
+      color: white;
+      font-size: 14px;
+    }
+    .hero .map {
+      width: 43%;
+      flex: none;
+    }
+    .map svg {
+      display: block;
+      width: 100%;
+      max-height: 199px;
+    }
+    .tag {
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      font-weight: bold;
+      color: #ff909d;
+    }
+    .dot {
+      color: #ff5266;
+    }
+    .flex > * {
+      flex: 1;
+    }
+    .muted {
+      color: #757884;
+    }
+    .bar {
+      background: #eeeef2;
+      height: 7px;
+      border-radius: 9px;
+      margin: 8px 0 13px;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      background: #e52840;
+      border-radius: 9px;
+      transition: width 0.45s;
+    }
+    dialog {
+      margin: auto auto 0;
+      width: min(100%, 520px);
+      border: 0;
+      border-radius: 29px 29px 0 0;
+      background: #fffffff5;
+      color: inherit;
+      padding: 0 19px calc(24px + env(safe-area-inset-bottom));
+      max-height: 90dvh;
+      backdrop-filter: blur(18px);
+    }
+    dialog::backdrop {
+      background: #0e121963;
+    }
+    dialog[open] {
+      animation: up 0.29s ease-out;
+    }
+    @keyframes up {
+      from {
+        opacity: 0.2;
+        translate: 0 16px;
+      }
+    }
+    .handle {
+      padding: 12px;
+      touch-action: none;
+    }
+    .handle:before {
+      content: "";
+      display: block;
+      margin: auto;
+      width: 44px;
+      height: 5px;
+      border-radius: 5px;
+      background: #ccc;
+    }
+    .sticky {
+      position: sticky;
+      top: 0;
+      background: white;
+      z-index: 1;
+      padding-bottom: 10px;
+    }
+    .demo {
+      background: #f4f5f7;
+      border-radius: 20px;
+      touch-action: pan-y;
+      margin: 12px 0;
+      text-align: center;
+    }
+    .demo svg {
+      width: 100%;
+      max-height: 205px;
+      display: block;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      width: 100%;
+      background: none;
+      padding: 10px 0;
+      gap: 12px;
+      border-radius: 0;
+      border-bottom: 1px solid #eee;
+    }
+    .item span {
+      flex: 1;
+    }
+    .item svg {
+      width: 65px;
+      background: #f4f5f7;
+      border-radius: 12px;
+    }
+    .item small {
+      display: block;
+      font-weight: 400;
+    }
+    .ring {
+      transform: rotate(-90deg);
+      width: 78px;
+      flex: none;
+    }
+    .ring circle + circle {
+      transition: stroke-dasharray 0.5s;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 12px 0;
+    }
+    .grid button {
+      font-size: 14px;
+      padding: 8px 3px;
+    }
+    .slide {
+      animation: up 0.3s;
+    }
+    button:disabled {
+      opacity: 0.45;
+    }
+    .done {
+      background: #d7f8ea;
+      color: #076a4b;
+    }
+    .done:before {
+      content: "✓ ";
+      display: inline-block;
+      animation: up 0.3s;
+    }
+    body:has(dialog[open]) {
+      overflow: hidden;
+    }
+    @media (max-width: 360px) {
+      body {
+        padding-inline: 10px;
+      }
+      .hero {
+        padding: 14px;
+      }
+      .hero h1 {
+        font-size: 24px;
+      }
+      button {
+        padding-inline: 9px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }</style
+  ><link rel="stylesheet" href="./src/ui.css?v=lf6" />
+  <header>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 74">
+      <rect width="220" height="74" rx="19" fill="#de2036" />
+      <text
+        x="106"
+        y="53"
+        text-anchor="middle"
+        font-family="Arial,sans-serif"
+        font-weight="900"
+        font-style="italic"
+        font-size="49"
+        letter-spacing="-3"
+        fill="white"
+      >
+        BetterMe
+      </text></svg
+    ><small><button onclick="openProfile()">Hồ sơ</button> <button class="on" onclick="guestMenu()">Dữ liệu máy</button></small>
+  </header>
+  <main></main>
+  <div id="miniBar" hidden aria-label="Buổi tập đang dở"></div>
+  <nav aria-label="Điều hướng chính"></nav>
+  <dialog></dialog>
+  <script src="./src/rig.js"></script>
+  <script src="./content/v1/catalog.js"></script>
+  <script src="./content/v1/repo-motion.js?v=6abd7c8"></script>
+  <script src="./src/engine.js"></script>
+  <script src="./src/local-db.js?v=lf6"></script>
+  <script src="./src/attendance.js"></script>
+  <script src="./src/local-ui.js?v=lf6"></script>
+  <script src="./src/guest.js?v=lf6"></script>
+</html>
