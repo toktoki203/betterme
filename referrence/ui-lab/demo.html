@@ -1,0 +1,22 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BetterMe · Thử bố cục</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeeef0;color:#181a21;font:15px system-ui;text-align:center}main{margin:auto;width:min(97vw,45dvh,440px)}header,nav{display:flex;align-items:center;justify-content:space-between;margin:6px 0}section{aspect-ratio:1/2;background-size:300% 100%;position:relative;container-type:inline-size}button{border:0;background:white;border-radius:10px;color:#181a21;padding:8px;font:inherit;cursor:pointer;min-height:40px}section button{position:absolute;left:6%;width:88%;padding:0;background:transparent;min-height:0;font:bold 4cqw system-ui}button:focus-visible,button:hover,.tips section button{outline:2px dashed #0576c9;outline-offset:1px}dialog{border:0;border-radius:20px;width:min(345px,95vw);padding:20px}dialog button{background:#eee;margin:4px}dialog::backdrop{background:#1119}small{display:block;color:#555;margin:8px}b{font-size:14px}
+</style><main><header><b id="label"></b><button onclick="document.body.classList.toggle('tips')">Vùng chạm</button></header><section id="screen"></section><nav><button onclick="go((i+5)%6)">← Trước</button><button onclick="go(0)">Về đầu</button><button onclick="go((i+1)%6)">Sau →</button></nav><small>Mô phỏng bằng ảnh · Không lưu dữ liệu</small></main>
+<dialog id="dlg"><p id="msg"></p><div id="choices"></div><button onclick="dlg.close()">Đóng</button></dialog>
+<script>
+let i=0,goal=0,muscles=['Vai','Lưng'],plan=45,added=false
+function add(name,fn,parent){let b=document.createElement('button');b.setAttribute('aria-label',name);b.onclick=fn;parent.append(b);return b}
+function hit(name,y,h,fn){let b=add(name,fn,screenEl);b.style.top=y+'%';b.style.height=h+'%';return b}
+function modal(message,actions={}){msg.textContent=message;choices.replaceChildren();for(let [name,f] of Object.entries(actions))add(name,()=>{dlg.close();f()},choices).textContent=name;dlg.showModal()}
+const screenEl=document.querySelector('section')
+function pick(){modal('Chọn tối đa 3 nhóm cơ',Object.fromEntries(['Vai','Lưng','Ngực','Đùi','Bụng'].map(n=>[(muscles.includes(n)?'✓ ':'')+n,()=>{if(muscles.includes(n))muscles=muscles.filter(m=>m!==n);else if(muscles.length<3)muscles.push(n);else return modal('Đã chọn 3 nhóm. Hãy bỏ một nhóm trước.');go(2);pick()}])))}
+function go(n){i=n;label.textContent=(n+1)+'/6 · '+['Chào mừng','Mục tiêu','Nhóm cơ','Bài tập','Tiến độ','Coach'][n];screenEl.replaceChildren();screenEl.style.backgroundImage='url('+(n<3?'onboarding':'daily')+'.jpg)';screenEl.style.backgroundPosition=(n%3*50)+'% center'
+if(n>0&&n<4){let back=hit('Quay lại',5,7,()=>go(n-1));back.style.width='12%'}
+if(!n){hit('Bắt đầu',83,8,()=>go(1));hit('Dùng thử',91,5,()=>go(3))}
+if(n===1){['Tăng sức mạnh','Tăng cơ','Giảm mỡ','Duy trì thể lực'].forEach((v,j)=>{let b=hit(v,30+j*9.2,9,()=>{goal=j;go(1)});b.style.background='linear-gradient(90deg,transparent 86%,white 86%)';b.style.textAlign='right';b.style.color='#de2036';b.style.fontSize='6cqw';b.textContent=goal===j?'◉':'○';b.setAttribute('aria-pressed',j===goal)});hit('Tiếp tục',86,7,()=>go(2))}
+if(n===2){hit('Chọn nhóm',27,48,pick);let b=hit('Sửa nhóm',75,7,pick);b.style.background='white';b.style.color='#bd142b';b.textContent=muscles.join('  ·  ')||'Chọn nhóm cơ';hit('Tiếp tục',86,7,()=>go(3))}
+if(n===3){hit('Mô phỏng video',63,8,()=>modal('Đây là ảnh tĩnh. Bản thật dùng video từ thư viện BetterMe.'));hit('Thêm bài',88,7,()=>{let m=added?'Bài này đã có trong buổi tập.':'Đã thêm Kéo cáp ngồi vào buổi tập mẫu.';added=true;modal(m,{'Xem tiến độ':()=>go(4)})})}
+if(n===4){hit('Ghi số đo',88,7,()=>modal('Chọn số đo để thử luồng. Không nhập dữ liệu thật.',{'Cân nặng':()=>modal('Đã chọn cân nặng. Biểu đồ là ảnh mẫu.'),'Vòng eo':()=>modal('Đã chọn vòng eo. Không ghi dữ liệu.')}))}
+if(n===5){hit('Xem thay đổi',83,7,()=>modal(plan===30?'Đã áp dụng 30 phút cho hôm nay.':'45 → 30 phút · 5 → 4 bài. Bỏ Cuốn tay trước, giữ các bài chính.',{'Áp dụng hôm nay':()=>{plan=30;modal('Đã chọn 30 phút. Lịch mặc định vẫn 45 phút.')}}));hit('Giữ lịch cũ',90,5,()=>{plan=45;modal('Giữ buổi 45 phút.')})}}
+go(0)
+</script></html>

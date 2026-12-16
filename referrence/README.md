@@ -42,3 +42,10 @@
 - Dùng [ui.css](../src/ui.css), giữ đỏ #DE2036 cho thao tác chính, nền trắng, chữ #181A21, lề 16–22 px. Dùng khoảng trắng và đường phân cách giữa hàng. Ưu tiên một hành động chính trên mỗi màn hình.
 - Mục tiêu vùng chạm 44 × 44 CSS px kể cả khi icon nhỏ hơn. Giữ khoảng an toàn dưới cùng. Cho phép đóng bằng nút và vuốt. Trả focus về nút đã mở bảng. Khi bật giảm chuyển động, bỏ hiệu ứng dịch chuyển.
 - Chạy lại [kiểm thử nghiệp vụ](../tests/core.cjs) và [kiểm thử mobile](../tests/mobile.cjs) sau khi triển khai. Kiểm tra thêm Safari iPhone và PWA đã cài, cả khi offline. Các tình huống trên là tiêu chí đề xuất, chưa phải kết quả chạy thử.
+
+
+## [Thử 6 màn hình và đọc prompt cải tiến](ui-lab/README.md)
+
+![Onboarding BetterMe](ui-lab/onboarding.jpg)
+
+![Bài tập, Tiến độ và Coach](ui-lab/daily.jpg)
